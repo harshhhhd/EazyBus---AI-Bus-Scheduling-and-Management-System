@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DTC BusFlow — Route Finder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #EDE9E3;
+      --surface-0: #FFFFFF;
+      --surface-1: #FAF8F5;
+      --surface-2: #F2EEE8;
+      --surface-3: #E8E3DB;
+      --border-s:  rgba(110,98,84,0.10);
+      --border-m:  rgba(110,98,84,0.18);
+      --text-1:    #18140F;
+      --text-2:    #58504A;
+      --text-3:    #9A9088;
+      --text-4:    #C8C0B8;
+      --orange:    #E8521A;
+      --orange-lt: #F07840;
+      --orange-dim:rgba(232,82,26,0.09);
+      --green:     #1A9E6E;
+      --blue:      #2563EB;
+      --purple:    #7C3AED;
+      --red:       #DC2626;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.05),0 2px 6px rgba(0,0,0,0.03);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.07),0 1px 4px rgba(0,0,0,0.04);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.10),0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(150deg, #F0EDE7 0%, #E8E4DC 50%, #DDD8D0 100%);
+      background-attachment: fixed;
+      color: var(--text-1);
+    }
+    body::before {
+      content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+      background: radial-gradient(ellipse 60% 40% at 15% 10%, rgba(232,82,26,0.04) 0%, transparent 60%);
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface-0);
+      border-bottom: 1px solid var(--border-s);
+      box-shadow: var(--shadow-sm);
+      padding: 0 32px;
+      display: flex; align-items: center; gap: 16px;
+      height: 58px;
+    }
+    .topbar-logo {
+      width:34px;height:34px;border-radius:9px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--orange),var(--orange-lt));
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 3px 10px rgba(232,82,26,0.2);
+    }
+    .topbar-logo svg { width:17px;height:17px;fill:#fff; }
+    .topbar-title { font-family:'Open Sans',sans-serif;font-size:15px;font-weight:800;color:var(--text-1);letter-spacing:-.3px; }
+    .topbar-sub   { font-size:11px;color:var(--text-3);margin-left:2px; }
+    .back-btn {
+      display:flex;align-items:center;gap:5px;padding:6px 12px;
+      border-radius:7px;border:1px solid var(--border-m);
+      background:var(--surface-1);color:var(--text-2);
+      font-size:12px;font-weight:500;text-decoration:none;transition:all .2s;
+    }
+    .back-btn:hover { background:var(--orange-dim);border-color:rgba(232,82,26,0.2);color:var(--orange); }
+    .back-btn svg { width:13px;height:13px;fill:currentColor; }
+    .topbar-right { margin-left:auto;display:flex;align-items:center;gap:8px; }
+    .route-count-pill {
+      padding:4px 12px;border-radius:100px;
+      background:var(--orange-dim);border:1px solid rgba(232,82,26,0.18);
+      font-size:11px;font-weight:600;color:var(--orange);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .page { position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:28px 24px 60px; }
+
+    /* ── SEARCH HERO ── */
+    .search-hero {
+      background:var(--surface-0);border:1px solid var(--border-s);
+      border-radius:16px;padding:28px 32px;
+      box-shadow:var(--shadow-md);margin-bottom:28px;
+    }
+    .hero-title {
+      font-family:'Open Sans',sans-serif;font-size:22px;font-weight:800;
+      letter-spacing:-.5px;color:var(--text-1);margin-bottom:4px;
+    }
+    .hero-sub { font-size:13px;color:var(--text-3);margin-bottom:24px; }
+
+    .search-grid { display:grid;grid-template-columns:1fr 40px 1fr 160px;gap:10px;align-items:end; }
+
+    .field-wrap { position:relative; }
+    .field-label {
+      display:flex;align-items:center;gap:6px;
+      font-size:10px;font-weight:600;color:var(--text-3);
+      text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;
+    }
+    .field-label .dot { width:8px;height:8px;border-radius:50%;flex-shrink:0; }
+
+    .stop-input {
+      width:100%;padding:11px 36px 11px 14px;
+      background:var(--surface-1);border:1.5px solid var(--border-m);
+      border-radius:10px;color:var(--text-1);
+      font-family:'Open Sans',sans-serif;font-size:13px;
+      outline:none;transition:all .2s;
+    }
+    .stop-input:focus { border-color:rgba(232,82,26,0.45);background:var(--surface-0);box-shadow:0 0 0 3px rgba(232,82,26,0.07); }
+    .stop-input::placeholder { color:var(--text-4); }
+    .input-clear {
+      position:absolute;right:10px;top:50%;transform:translateY(-50%);
+      background:none;border:none;color:var(--text-4);cursor:pointer;
+      font-size:14px;padding:2px;display:none;transition:color .2s;
+    }
+    .input-clear:hover { color:var(--red); }
+    .input-clear.show { display:block; }
+
+    /* dropdown */
+    .stop-dd {
+      position:absolute;top:calc(100%+4px);left:0;right:0;z-index:300;
+      background:var(--surface-0);border:1px solid var(--border-m);
+      border-radius:11px;max-height:200px;overflow-y:auto;
+      box-shadow:var(--shadow-lg);display:none;
+    }
+    .stop-dd.open { display:block; }
+    .stop-dd::-webkit-scrollbar { width:3px; }
+    .stop-dd::-webkit-scrollbar-thumb { background:rgba(110,98,84,0.15);border-radius:2px; }
+    .dd-item {
+      padding:9px 14px;font-size:12px;color:var(--text-1);
+      cursor:pointer;border-bottom:1px solid var(--border-s);transition:background .12s;
+    }
+    .dd-item:last-child { border-bottom:none; }
+    .dd-item:hover { background:var(--orange-dim);color:var(--orange); }
+    .dd-empty { padding:12px 14px;font-size:12px;color:var(--text-3);text-align:center; }
+
+    /* swap button */
+    .swap-wrap { display:flex;align-items:flex-end;padding-bottom:2px; }
+    .swap-btn {
+      width:38px;height:38px;border-radius:9px;border:1.5px solid var(--border-m);
+      background:var(--surface-1);color:var(--text-3);cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      font-size:16px;transition:all .2s;
+    }
+    .swap-btn:hover { background:var(--orange-dim);border-color:rgba(232,82,26,0.25);color:var(--orange); }
+
+    /* find button */
+    .find-wrap { display:flex;align-items:flex-end; }
+    .find-btn {
+      width:100%;height:42px;border-radius:10px;border:none;cursor:pointer;
+      background:linear-gradient(135deg,var(--orange),#D44512);color:#fff;
+      font-family:'Open Sans',sans-serif;font-size:13px;font-weight:600;
+      box-shadow:0 4px 16px rgba(232,82,26,0.28);transition:all .2s;
+      display:flex;align-items:center;justify-content:center;gap:7px;
+    }
+    .find-btn:hover { box-shadow:0 6px 22px rgba(232,82,26,0.4);transform:translateY(-1px); }
+    .find-btn:disabled { opacity:.55;cursor:not-allowed;transform:none; }
+    .find-btn svg { width:15px;height:15px;fill:currentColor; }
+
+    /* spinner */
+    .spinner { width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite; }
+    @keyframes spin { to{transform:rotate(360deg)} }
+
+    /* ── RESULTS ── */
+    .results-header {
+      display:flex;align-items:center;gap:12px;margin-bottom:16px;
+    }
+    .results-title { font-family:'Open Sans',sans-serif;font-size:16px;font-weight:800;color:var(--text-1);letter-spacing:-.3px; }
+    .results-sub   { font-size:12px;color:var(--text-3); }
+    .sort-btn {
+      margin-left:auto;padding:5px 12px;border-radius:7px;
+      background:var(--surface-0);border:1px solid var(--border-m);
+      color:var(--text-2);font-size:11px;font-weight:500;cursor:pointer;
+      transition:all .2s;display:flex;align-items:center;gap:5px;
+    }
+    .sort-btn.active { background:var(--orange-dim);border-color:rgba(232,82,26,0.2);color:var(--orange); }
+    .sort-btn svg { width:11px;height:11px;fill:currentColor; }
+
+    /* route result card */
+    .route-card {
+      background:var(--surface-0);border:1px solid var(--border-s);
+      border-radius:14px;padding:0;overflow:hidden;
+      box-shadow:var(--shadow-sm);margin-bottom:14px;
+      transition:box-shadow .2s,border-color .2s;
+    }
+    .route-card:hover { box-shadow:var(--shadow-md);border-color:var(--border-m); }
+    .route-card.shortest { border-color:rgba(26,158,110,0.35);box-shadow:0 4px 20px rgba(26,158,110,0.1); }
+
+    .card-header {
+      display:flex;align-items:center;gap:12px;padding:16px 20px;
+      border-bottom:1px solid var(--border-s);cursor:pointer;
+      background:var(--surface-0);transition:background .15s;
+    }
+    .card-header:hover { background:var(--surface-1); }
+
+    /* badges */
+    .badge {
+      display:inline-flex;align-items:center;gap:4px;
+      border-radius:100px;padding:3px 10px;font-size:10px;font-weight:700;
+      letter-spacing:.3px;text-transform:uppercase;flex-shrink:0;
+    }
+    .badge-shortest { background:rgba(26,158,110,0.1);color:var(--green);border:1px solid rgba(26,158,110,0.25); }
+    .badge-alt      { background:rgba(37,99,235,0.08);color:var(--blue);border:1px solid rgba(37,99,235,0.2); }
+    .badge-long     { background:rgba(110,98,84,0.08);color:var(--text-3);border:1px solid var(--border-m); }
+    .badge-dot      { width:5px;height:5px;border-radius:50%;background:currentColor; }
+
+    .card-summary { flex:1;min-width:0; }
+    .card-dist { font-family:'Open Sans',sans-serif;font-size:18px;font-weight:800;color:var(--text-1);line-height:1; }
+    .card-meta { font-size:11px;color:var(--text-3);margin-top:3px; }
+
+    .card-transfers {
+      font-size:11px;color:var(--text-3);
+      display:flex;align-items:center;gap:4px;flex-shrink:0;
+    }
+    .card-transfers svg { width:12px;height:12px;fill:currentColor; }
+
+    .expand-icon { width:18px;height:18px;flex-shrink:0;color:var(--text-4);transition:transform .25s; }
+    .expand-icon.open { transform:rotate(180deg); }
+
+    /* segments */
+    .card-body { display:none;padding:0 20px 20px; }
+    .card-body.open { display:block; }
+
+    .segment { margin-top:16px; }
+    .seg-header {
+      display:flex;align-items:center;gap:10px;margin-bottom:12px;
+    }
+    .seg-route-badge {
+      display:flex;align-items:center;gap:6px;padding:4px 12px;
+      border-radius:8px;background:var(--orange-dim);border:1px solid rgba(232,82,26,0.2);
+      font-family:'Open Sans',sans-serif;font-size:12px;font-weight:800;color:var(--orange);
+    }
+    .seg-route-badge svg { width:14px;height:14px;fill:var(--orange); }
+    .seg-from-to { font-size:12px;color:var(--text-2);font-weight:500; }
+    .seg-stops-count { margin-left:auto;font-size:11px;color:var(--text-3); }
+
+    /* stop list */
+    .stop-list { display:flex;flex-direction:column;gap:0;padding-left:4px; }
+    .stop-row {
+      display:flex;align-items:flex-start;gap:10px;
+      padding:4px 0;position:relative;
+    }
+    .stop-row::before {
+      content:'';position:absolute;left:5px;top:16px;bottom:-4px;
+      width:1.5px;background:var(--border-m);
+    }
+    .stop-row:last-child::before { display:none; }
+    .stop-bullet {
+      width:11px;height:11px;border-radius:50%;flex-shrink:0;
+      margin-top:2px;border:2px solid;position:relative;z-index:1;background:var(--surface-0);
+    }
+    .stop-bullet.first  { background:var(--green);border-color:var(--green); }
+    .stop-bullet.last   { background:var(--blue);border-color:var(--blue); }
+    .stop-bullet.normal { background:var(--surface-0);border-color:var(--text-4); }
+    .stop-name { font-size:12px;color:var(--text-1);line-height:1.35; }
+    .stop-time { font-size:10px;color:var(--text-3);margin-top:1px; }
+
+    .more-stops {
+      display:flex;align-items:center;gap:6px;padding:3px 0 3px 21px;
+      font-size:11px;color:var(--text-3);cursor:pointer;
+      transition:color .15s;
+    }
+    .more-stops:hover { color:var(--orange); }
+
+    /* changeover banner */
+    .changeover-banner {
+      display:flex;align-items:center;gap:8px;
+      margin:12px 0;padding:9px 14px;
+      background:rgba(245,184,0,0.07);border:1px solid rgba(180,83,9,0.18);
+      border-radius:9px;
+    }
+    .changeover-banner svg { width:14px;height:14px;fill:#B45309;flex-shrink:0; }
+    .changeover-text { font-size:12px;color:#B45309;font-weight:500; }
+    .changeover-stop { font-weight:700; }
+
+    /* empty / loading states */
+    .state-box { text-align:center;padding:64px 24px;background:var(--surface-0);border:1px solid var(--border-s);border-radius:14px;box-shadow:var(--shadow-sm); }
+    .state-icon { font-size:44px;margin-bottom:12px; }
+    .state-title { font-family:'Open Sans',sans-serif;font-size:17px;font-weight:800;color:var(--text-1);margin-bottom:6px; }
+    .state-sub   { font-size:13px;color:var(--text-3);max-width:340px;margin:0 auto; }
+
+    /* mobile */
+    @media(max-width:700px){
+      .search-grid { grid-template-columns:1fr;gap:8px; }
+      .swap-wrap,.find-wrap { display:none; }
+      .topbar { padding:0 16px; }
+      .page { padding:16px 14px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg>
+  </div>
+  <div>
+    <div class="topbar-title">Route Finder</div>
+    <div class="topbar-sub">South Delhi · DTC</div>
+  </div>
+  <div class="topbar-right">
+    <span class="route-count-pill">645 routes · 510 stops</span>
+    <a href="/admin" class="back-btn">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Dashboard
+    </a>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- SEARCH HERO -->
+  <div class="search-hero">
+    <div class="hero-title">Find Your Bus Route</div>
+    <div class="hero-sub">Enter source and destination stops — we'll find all possible routes using A* shortest path algorithm.</div>
+
+    <div class="search-grid">
+
+      <!-- Source -->
+      <div class="field-wrap" id="src-wrap">
+        <div class="field-label">
+          <div class="dot" style="background:var(--green)"></div>
+          Source Stop
+        </div>
+        <input class="stop-input" id="src-input" placeholder="e.g. IIT Gate, RK Puram…"
+          autocomplete="off" oninput="filterStops('src')" onfocus="openDd('src')" onblur="closeDd('src',280)"/>
+        <button class="input-clear" id="src-clear" onclick="clearStop('src')">✕</button>
+        <div class="stop-dd" id="src-dd"></div>
+      </div>
+
+      <!-- Swap -->
+      <div class="swap-wrap">
+        <button class="swap-btn" onclick="swapStops()" title="Swap source and destination">⇄</button>
+      </div>
+
+      <!-- Destination -->
+      <div class="field-wrap" id="dst-wrap">
+        <div class="field-label">
+          <div class="dot" style="background:var(--blue)"></div>
+          Destination Stop
+        </div>
+        <input class="stop-input" id="dst-input" placeholder="e.g. Badarpur Border, Nehru Place…"
+          autocomplete="off" oninput="filterStops('dst')" onfocus="openDd('dst')" onblur="closeDd('dst',280)"/>
+        <button class="input-clear" id="dst-clear" onclick="clearStop('dst')">✕</button>
+        <div class="stop-dd" id="dst-dd"></div>
+      </div>
+
+      <!-- Find button -->
+      <div class="find-wrap">
+        <button class="find-btn" id="find-btn" onclick="findRoutes()">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          Find Routes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS AREA -->
+  <div id="results-area">
+    <div class="state-box" id="initial-state">
+      <div class="state-icon">🚌</div>
+      <div class="state-title">Search for a route</div>
+      <div class="state-sub">Enter your source and destination stop above to find all available bus routes between them, sorted by fewest stops.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── State ─────────────────────────────────────────────────────
+let allStops   = [];
+let srcStopId  = null, dstStopId  = null;
+let srcName    = '',   dstName    = '';
+let lastResults = [];
+let sortByStops = true;  // sort by fewest stops by default
+
+// ── Load stops ────────────────────────────────────────────────
+fetch('/api/all-stops')
+  .then(r => r.json())
+  .then(data => {
+    allStops = data.stops.sort((a,b) => a.name.localeCompare(b.name));
+  });
+
+// ── Stop selector ─────────────────────────────────────────────
+function filterStops(w) {
+  const q = document.getElementById(w+'-input').value.toLowerCase().trim();
+  const dd = document.getElementById(w+'-dd');
+  if (w==='src') srcStopId=null; else dstStopId=null;
+  const res = q.length < 1
+    ? allStops.slice(0,50)
+    : allStops.filter(s=>s.name.toLowerCase().includes(q)).slice(0,50);
+  dd.innerHTML = res.length
+    ? res.map(s=>`<div class="dd-item" onmousedown="selectStop('${w}','${s.stop_id}',\`${s.name.replace(/`/g,"'")}\`)">${s.name}</div>`).join('')
+    : '<div class="dd-empty">No stops found</div>';
+  dd.classList.add('open');
+  document.getElementById(w+'-clear').classList.toggle('show', document.getElementById(w+'-input').value.length>0);
+}
+
+function openDd(w)  { filterStops(w); }
+function closeDd(w,d){ setTimeout(()=>document.getElementById(w+'-dd').classList.remove('open'),d); }
+
+function selectStop(w, id, name) {
+  document.getElementById(w+'-input').value = name;
+  document.getElementById(w+'-dd').classList.remove('open');
+  document.getElementById(w+'-clear').classList.add('show');
+  if (w==='src') { srcStopId=id; srcName=name; }
+  else            { dstStopId=id; dstName=name; }
+}
+
+function clearStop(w) {
+  document.getElementById(w+'-input').value='';
+  document.getElementById(w+'-clear').classList.remove('show');
+  if(w==='src') { srcStopId=null; srcName=''; } else { dstStopId=null; dstName=''; }
+  resetResults();
+}
+
+function swapStops() {
+  const sv=document.getElementById('src-input').value, dv=document.getElementById('dst-input').value;
+  document.getElementById('src-input').value=dv; document.getElementById('dst-input').value=sv;
+  document.getElementById('src-clear').classList.toggle('show',dv.length>0);
+  document.getElementById('dst-clear').classList.toggle('show',sv.length>0);
+  const tmp=srcStopId; srcStopId=dstStopId; dstStopId=tmp;
+  const tn=srcName; srcName=dstName; dstName=tn;
+}
+
+// ── Find routes ───────────────────────────────────────────────
+async function findRoutes() {
+  if (!srcStopId || !dstStopId) { showError('Please select both source and destination stops.'); return; }
+  if (srcStopId===dstStopId)   { showError('Source and destination cannot be the same stop.'); return; }
+
+  const btn=document.getElementById('find-btn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> Searching…';
+
+  try {
+    const res = await fetch(`/api/astar?src=${srcStopId}&dst=${dstStopId}&k=8`);
+    const data = await res.json();
+    if (data.error) { showError(data.error); return; }
+    lastResults = data.paths || [];
+    renderResults();
+  } catch(e) { showError('Connection error: '+e.message); }
+  finally {
+    btn.disabled=false;
+    btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg> Find Routes';
+  }
+}
+
+// ── Render results ────────────────────────────────────────────
+function renderResults() {
+  const area = document.getElementById('results-area');
+  if (!lastResults.length) {
+    area.innerHTML=`<div class="state-box"><div class="state-icon">🚫</div><div class="state-title">No routes found</div><div class="state-sub">No bus route connects these two stops directly or with transfers.</div></div>`;
+    return;
+  }
+
+  // Sort by fewest stops by default; toggle switches to fewest transfers
+  const sorted = sortByStops
+    ? [...lastResults].sort((a,b) => {
+        const sa = a.segs?.reduce((t,s)=>t+s.stops.length,0) || 0;
+        const sb = b.segs?.reduce((t,s)=>t+s.stops.length,0) || 0;
+        return sa - sb;
+      })
+    : [...lastResults].sort((a,b) => a.transfers - b.transfers);
+
+  let html = `
+    <div class="results-header">
+      <div>
+        <div class="results-title">Routes Found</div>
+        <div class="results-sub">${sorted.length} route${sorted.length>1?'s':''} from <b>${srcName}</b> to <b>${dstName}</b></div>
+      </div>
+      <button class="sort-btn ${sortByStops?'active':''}" onclick="toggleSort()">
+        <svg viewBox="0 0 24 24"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg>
+        Sort: ${sortByStops?'Fewest Stops':'Fewest Transfers'}
+      </button>
+    </div>`;
+
+  sorted.forEach((path, pi) => {
+    const transfers = path.transfers;
+    const totalStops = path.segs?.reduce((a,s)=>a+s.stops.length,0) || 0;
+    const isShortest = pi === 0;   // first after sort = best
+    const badgeClass = isShortest ? 'badge-shortest' : pi < 3 ? 'badge-alt' : 'badge-long';
+    const badgeText  = isShortest ? '⚡ Shortest' : `Alt ${pi+1}`;
+
+    html += `
+    <div class="route-card ${isShortest?'shortest':''}">
+      <div class="card-header" onclick="toggleCard(${pi})">
+        <span class="badge ${badgeClass}"><span class="badge-dot"></span>${badgeText}</span>
+        <div class="card-summary">
+          <div class="card-dist">${totalStops} stops</div>
+        </div>
+        <div class="card-transfers">
+          <svg viewBox="0 0 24 24"><path d="M16 6l4 4-4 4V9h-3V7h3V6zm-8 12l-4-4 4-4v3h3v2H8v3z"/></svg>
+          ${transfers===0?'Direct':''+transfers+' transfer'+(transfers>1?'s':'')}
+        </div>
+        <svg class="expand-icon" id="icon-${pi}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="card-body" id="body-${pi}">
+        ${renderSegments(path)}
+      </div>
+    </div>`;
+  });
+
+  area.innerHTML = html;
+  // Auto-open shortest path
+  if (sorted.length > 0) toggleCard(0);
+}
+
+function renderSegments(path) {
+  // Support both old format (stop_details) and new (segs)
+  if (path.segs) return renderSegsFormat(path.segs);
+  // Fallback: flat stop list
+  if (path.stop_details) {
+    return `<div class="segment">
+      <div class="seg-header">
+        <div class="seg-route-badge"><svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg>
+          Route ${(path.routes||[]).join(', ')||'—'}</div>
+        <span class="seg-stops-count">${path.stop_details.length} stops</span>
+      </div>
+      ${renderStopList(path.stop_details, 0, path.stop_details.length-1)}
+    </div>`;
+  }
+  return '';
+}
+
+function renderSegsFormat(segs) {
+  let html='';
+  segs.forEach((seg, si) => {
+    if (si>0 && seg.changeover) {
+      html+=`<div class="changeover-banner">
+        <svg viewBox="0 0 24 24"><path d="M16 6l4 4-4 4V9h-3V7h3V6zm-8 12l-4-4 4-4v3h3v2H8v3z"/></svg>
+        <div class="changeover-text">Change to <span class="changeover-stop">Route ${seg.route_id}</span> at <span class="changeover-stop">${seg.changeover}</span></div>
+      </div>`;
+    }
+    const stops = seg.stops;
+    html+=`<div class="segment">
+      <div class="seg-header">
+        <div class="seg-route-badge">
+          <svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10z"/></svg>
+          Route ${seg.route_id}
+        </div>
+        <span class="seg-from-to">${stops[0].name} → ${stops[stops.length-1].name}</span>
+        <span class="seg-stops-count">${stops.length} stops</span>
+      </div>
+      ${renderStopList(stops, 0, stops.length-1)}
+    </div>`;
+  });
+  return html;
+}
+
+function renderStopList(stops, firstIdx, lastIdx) {
+  const SHOW = 5;
+  let html='<div class="stop-list">';
+  const showAll = stops.length <= SHOW + 2;
+  
+  stops.forEach((s, i) => {
+    const isFirst = i===0, isLast = i===stops.length-1;
+    const bullet  = isFirst?'first':isLast?'last':'normal';
+    const name    = s.name || s.stop_name || '—';
+    const time    = s.time ? s.time.slice(0,5) : '';
+
+    if (!showAll && i>=3 && i<stops.length-2) {
+      if (i===3) html+=`<div class="more-stops" onclick="expandStops(this,${JSON.stringify(stops).replace(/"/g,'&quot;')})">${stops.length-4} more stops — tap to expand ▾</div>`;
+      return;
+    }
+    html+=`<div class="stop-row">
+      <div class="stop-bullet ${bullet}"></div>
+      <div><div class="stop-name">${name}</div>${time?`<div class="stop-time">${time}</div>`:''}</div>
+    </div>`;
+  });
+  html+='</div>';
+  return html;
+}
+
+function expandStops(el, stops) {
+  const parent=el.parentElement;
+  // Remove the "more" div and insert all stops
+  const allHtml = stops.map((s,i)=>{
+    const isFirst=i===0,isLast=i===stops.length-1;
+    const b=isFirst?'first':isLast?'last':'normal';
+    return `<div class="stop-row"><div class="stop-bullet ${b}"></div><div><div class="stop-name">${s.name||s.stop_name||'—'}</div>${s.time?`<div class="stop-time">${s.time.slice(0,5)}</div>`:''}</div></div>`;
+  }).join('');
+  parent.innerHTML=allHtml;
+}
+
+function toggleCard(idx) {
+  const body=document.getElementById('body-'+idx);
+  const icon=document.getElementById('icon-'+idx);
+  if (!body) return;
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  icon?.classList.toggle('open',!isOpen);
+}
+
+function toggleSort() {
+  sortByStops=!sortByStops;
+  if (lastResults.length) renderResults();
+}
+
+function resetResults() {
+  lastResults=[];
+  document.getElementById('results-area').innerHTML=`<div class="state-box" id="initial-state"><div class="state-icon">🚌</div><div class="state-title">Search for a route</div><div class="state-sub">Enter your source and destination stop above to find all available bus routes between them, sorted by fewest stops.</div></div>`;
+}
+
+function showError(msg) {
+  document.getElementById('results-area').innerHTML=`<div class="state-box"><div class="state-icon">⚠️</div><div class="state-title">Couldn't find routes</div><div class="state-sub">${msg}</div></div>`;
+}
+</script>
+</body>
+</html>

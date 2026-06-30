@@ -1,0 +1,95 @@
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual Environments
+venv/
+env/
+ENV/
+.venv/
+
+# Python Environment Files
+.env
+.python-version
+
+# ==========================
+# Flask
+# ==========================
+instance/
+.webassets-cache/
+
+# ==========================
+# Node.js
+# ==========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build folders
+dist/
+build/
+
+# ==========================
+# VS Code
+# ==========================
+.vscode/
+.history/
+
+# ==========================
+# JetBrains IDEs
+# ==========================
+.idea/
+
+# ==========================
+# Operating System
+# ==========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================
+# Logs
+# ==========================
+logs/
+*.log
+
+# ==========================
+# Testing
+# ==========================
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+
+# ==========================
+# Cache
+# ==========================
+.cache/
+
+# ==========================
+# Generated Files (Optional)
+# Uncomment these if these
+# files are generated and
+# should not be tracked.
+# ==========================
+
+# clusters.json
+# kmeans_steps.json
+
+# south_delhi_optimized.csv
+# south_delhi_filtered.csv
+# dtc_driver_data.csv
+
+# ==========================
+# Temporary Files
+# ==========================
+*.tmp
+*.temp
+*.bak

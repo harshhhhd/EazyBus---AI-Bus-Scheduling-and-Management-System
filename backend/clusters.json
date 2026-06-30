@@ -1,0 +1,3674 @@
+{
+  "clusters": [
+    {
+      "hub_id": 1,
+      "hub_name": "RK Puram / Munirka",
+      "center": [
+        28.565052275045872,
+        77.1759911612844
+      ],
+      "radius": 2493,
+      "stop_count": 109,
+      "stops_assigned": [
+        "RK Puram Sec-12",
+        "RK Puram Sec-12",
+        "RK Puram Sec-12",
+        "RK Puram Sec-10",
+        "Munirka Family Planning",
+        "Munirka DDA Flats",
+        "Munirka Family Planning",
+        "Munirka DDA Flats",
+        "Vasant Vihar Depot",
+        "Vasant Vihar Poorvi Marg",
+        "Shanti Niketan / RK Puram Sec 8",
+        "Shanti Niketan / RK Puram Sec 9",
+        "Vasant Vihar Depot",
+        "RK Puram Sec 1",
+        "Munirka Village (T)",
+        "Vasant Vihar F Block Poorvi Marg",
+        "Modern School  Vasant Vihar F Block",
+        "CPWD Colony Vasant Vihar",
+        "RK Puram Sec 13",
+        "Munirka Family Planning",
+        "Munirka Village (T)",
+        "RK Puram Sec 1",
+        "RK Puram Sec-1",
+        "RK Puram Sec-12(Sangam Cinema)",
+        "RK Puram Sec 9",
+        "RK Puram Crossing",
+        "RK Puram Sec-1",
+        "RK Puram Sec-1",
+        "Sarojini Nagar Depot",
+        "M Block Sarojini Nagar",
+        "Vasant Vihar",
+        "RK Puram Sec-7",
+        "RK Puram Sec-3",
+        "Vasant Vihar Depot",
+        "M Block Sarojini Nagar",
+        "Sarojini Nagar Depot",
+        "CPWD Colony Vasant Vihar",
+        "Modern School Vasant Vihar F Block",
+        "Vasant Vihar F Block Poorvi Marg",
+        "I Block Sarojini Nagar",
+        "Sarojini Nagar Depot",
+        "RK Puram Sec 13",
+        "CPWD Colony Vasant Vihar",
+        "Modern School Vasant Vihar F Block",
+        "Vasant Vihar F Block Poorvi Marg",
+        "RK Puram Sec 5",
+        "RK Puram Sec 1-4",
+        "RK Puram Sec-10",
+        "Munirka Village (T)",
+        "Munirka DDA Flats",
+        "Munirka DDA Flats",
+        "Vasant Vihar Depot",
+        "Munirka Family Planning",
+        "DDA FLATS MUNIRKA",
+        "Munirka Village (T)",
+        "RK Puram Sec-12(Sangam Cinema)",
+        "Munirka DDA Flats",
+        "RK Puram Sec 1",
+        "RK Puram Sec-1",
+        "Sarojini Nagar Depot",
+        "M Block Sarojini Nagar",
+        "RK Puram Sec-12",
+        "RK Puram Sec-3",
+        "RK Puram Sec-1",
+        "RK Puram Sec-12",
+        "RK Puram Crossing",
+        "RK Puram Sec 1",
+        "Vasant Vihar Depot",
+        "RK Puram Sec-7",
+        "M Block Sarojini Nagar",
+        "Safdarjung E",
+        "RK Puram Sec 3",
+        "Munirka Family Planning",
+        "Munirka DDA Flats",
+        "Vasant Vihar Depot",
+        "Safdarjung Enclave",
+        "Vasant Vihar Poorvi Marg",
+        "Vasant Vihar F Block Poorvi Marg",
+        "Modern School  Vasant Vihar F Block",
+        "CPWD Colony Vasant Vihar",
+        "RK Puram Sec 4",
+        "RK Puram Sec 4 (Kendriya Vidhyalaya)",
+        "CPWD Colony Vasant Vihar",
+        "Munirka Village (T)",
+        "Shanti Niketan / RK Puram Sec 8",
+        "Shanti Niketan / RK Puram Sec 9",
+        "Sec-8 RK Puram",
+        "RK Puram Sec-10",
+        "RK Puram Sec-1",
+        "RK Puram Sec 3",
+        "I Block Sarojini Nagar",
+        "Munirka Family Planning",
+        "RK Puram Sec-9",
+        "RK Puram Sec 4 (Kendriya Vidhyalaya)",
+        "RK Puram Sec 4",
+        "Vasant Vihar",
+        "RK Puram Sec-12",
+        "Sarojini Nagar Depot",
+        "I Block Sarojini Nagar",
+        "I Block Sarojini Nagar",
+        "Pashchimi Marg Vasant Vihar",
+        "RK Puram Sec 6",
+        "I Block Sarojini Nagar",
+        "Safdarjung Enclave",
+        "RK Puram Sec 2",
+        "RK Puram Sec 6",
+        "Pashchimi Marg Vasant Vihar",
+        "RK Puram Sec 9",
+        "RK Puram Sec 8"
+      ],
+      "stops": [
+        {
+          "id": "1715",
+          "name": "RK Puram Sec-12",
+          "lat": 28.570381,
+          "lon": 77.182761
+        },
+        {
+          "id": "1716",
+          "name": "RK Puram Sec-12",
+          "lat": 28.5723,
+          "lon": 77.1798
+        },
+        {
+          "id": "1717",
+          "name": "RK Puram Sec-12",
+          "lat": 28.5752,
+          "lon": 77.1778
+        },
+        {
+          "id": "1057",
+          "name": "RK Puram Sec-10",
+          "lat": 28.570222,
+          "lon": 77.17311
+        },
+        {
+          "id": "1063",
+          "name": "Munirka Family Planning",
+          "lat": 28.556991,
+          "lon": 77.174527
+        },
+        {
+          "id": "1064",
+          "name": "Munirka DDA Flats",
+          "lat": 28.555501,
+          "lon": 77.17666
+        },
+        {
+          "id": "2404",
+          "name": "Munirka Family Planning",
+          "lat": 28.553757,
+          "lon": 77.178902
+        },
+        {
+          "id": "2405",
+          "name": "Munirka DDA Flats",
+          "lat": 28.555401,
+          "lon": 77.176406
+        },
+        {
+          "id": "2407",
+          "name": "Vasant Vihar Depot",
+          "lat": 28.558295,
+          "lon": 77.172165
+        },
+        {
+          "id": "4124",
+          "name": "Vasant Vihar Poorvi Marg",
+          "lat": 28.5613,
+          "lon": 77.169
+        },
+        {
+          "id": "3041",
+          "name": "Shanti Niketan / RK Puram Sec 8",
+          "lat": 28.573033,
+          "lon": 77.1634
+        },
+        {
+          "id": "2373",
+          "name": "Shanti Niketan / RK Puram Sec 9",
+          "lat": 28.57478249,
+          "lon": 77.16876999
+        },
+        {
+          "id": "1224",
+          "name": "Vasant Vihar Depot",
+          "lat": 28.558899,
+          "lon": 77.171968
+        },
+        {
+          "id": "2827",
+          "name": "RK Puram Sec 1",
+          "lat": 28.562952,
+          "lon": 77.178481
+        },
+        {
+          "id": "1062",
+          "name": "Munirka Village (T)",
+          "lat": 28.558583,
+          "lon": 77.173811
+        },
+        {
+          "id": "3062",
+          "name": "Vasant Vihar F Block Poorvi Marg",
+          "lat": 28.560417,
+          "lon": 77.1611
+        },
+        {
+          "id": "3063",
+          "name": "Modern School  Vasant Vihar F Block",
+          "lat": 28.559967,
+          "lon": 77.157317
+        },
+        {
+          "id": "3065",
+          "name": "CPWD Colony Vasant Vihar",
+          "lat": 28.554792,
+          "lon": 77.164694
+        },
+        {
+          "id": "2106",
+          "name": "RK Puram Sec 13",
+          "lat": 28.57133,
+          "lon": 77.181727
+        },
+        {
+          "id": "2406",
+          "name": "Munirka Family Planning",
+          "lat": 28.556815,
+          "lon": 77.174211
+        },
+        {
+          "id": "2973",
+          "name": "Munirka Village (T)",
+          "lat": 28.558804,
+          "lon": 77.173749
+        },
+        {
+          "id": "1060",
+          "name": "RK Puram Sec 1",
+          "lat": 28.563268,
+          "lon": 77.178557
+        },
+        {
+          "id": "2204",
+          "name": "RK Puram Sec-1",
+          "lat": 28.564139,
+          "lon": 77.178605
+        },
+        {
+          "id": "3974",
+          "name": "RK Puram Sec-12(Sangam Cinema)",
+          "lat": 28.573611,
+          "lon": 77.173534
+        },
+        {
+          "id": "4187",
+          "name": "RK Puram Sec 9",
+          "lat": 28.575644,
+          "lon": 77.172368
+        },
+        {
+          "id": "3050",
+          "name": "RK Puram Crossing",
+          "lat": 28.568315,
+          "lon": 77.18357
+        },
+        {
+          "id": "3051",
+          "name": "RK Puram Sec-1",
+          "lat": 28.56436,
+          "lon": 77.18025
+        },
+        {
+          "id": "3603",
+          "name": "RK Puram Sec-1",
+          "lat": 28.564222,
+          "lon": 77.179815
+        },
+        {
+          "id": "3043",
+          "name": "Sarojini Nagar Depot",
+          "lat": 28.574858,
+          "lon": 77.189833
+        },
+        {
+          "id": "3044",
+          "name": "M Block Sarojini Nagar",
+          "lat": 28.578472,
+          "lon": 77.189692
+        },
+        {
+          "id": "2408",
+          "name": "Vasant Vihar",
+          "lat": 28.562822,
+          "lon": 77.167991
+        },
+        {
+          "id": "22589",
+          "name": "RK Puram Sec-7",
+          "lat": 28.571333,
+          "lon": 77.170761
+        },
+        {
+          "id": "2377",
+          "name": "RK Puram Sec-3",
+          "lat": 28.55678,
+          "lon": 77.184877
+        },
+        {
+          "id": "22633",
+          "name": "Vasant Vihar Depot",
+          "lat": 28.559806,
+          "lon": 77.170427
+        },
+        {
+          "id": "3164",
+          "name": "M Block Sarojini Nagar",
+          "lat": 28.578454,
+          "lon": 77.189969
+        },
+        {
+          "id": "3165",
+          "name": "Sarojini Nagar Depot",
+          "lat": 28.573407,
+          "lon": 77.189995
+        },
+        {
+          "id": "3731",
+          "name": "CPWD Colony Vasant Vihar",
+          "lat": 28.554992,
+          "lon": 77.164466
+        },
+        {
+          "id": "3733",
+          "name": "Modern School Vasant Vihar F Block",
+          "lat": 28.55995,
+          "lon": 77.157267
+        },
+        {
+          "id": "3734",
+          "name": "Vasant Vihar F Block Poorvi Marg",
+          "lat": 28.560383,
+          "lon": 77.16135
+        },
+        {
+          "id": "13961",
+          "name": "I Block Sarojini Nagar",
+          "lat": 28.5793728,
+          "lon": 77.1923393
+        },
+        {
+          "id": "14200",
+          "name": "Sarojini Nagar Depot",
+          "lat": 28.57325,
+          "lon": 77.189949
+        },
+        {
+          "id": "11912",
+          "name": "RK Puram Sec 13",
+          "lat": 28.57133,
+          "lon": 77.181727
+        },
+        {
+          "id": "13227",
+          "name": "CPWD Colony Vasant Vihar",
+          "lat": 28.554992,
+          "lon": 77.164466
+        },
+        {
+          "id": "13229",
+          "name": "Modern School Vasant Vihar F Block",
+          "lat": 28.55995,
+          "lon": 77.157267
+        },
+        {
+          "id": "13230",
+          "name": "Vasant Vihar F Block Poorvi Marg",
+          "lat": 28.560383,
+          "lon": 77.16135
+        },
+        {
+          "id": "15758",
+          "name": "RK Puram Sec 5",
+          "lat": 28.562918,
+          "lon": 77.167923
+        },
+        {
+          "id": "13865",
+          "name": "RK Puram Sec 1-4",
+          "lat": 28.563066,
+          "lon": 77.18
+        },
+        {
+          "id": "10989",
+          "name": "RK Puram Sec-10",
+          "lat": 28.570222,
+          "lon": 77.17311
+        },
+        {
+          "id": "10994",
+          "name": "Munirka Village (T)",
+          "lat": 28.558583,
+          "lon": 77.173811
+        },
+        {
+          "id": "10996",
+          "name": "Munirka DDA Flats",
+          "lat": 28.555501,
+          "lon": 77.17666
+        },
+        {
+          "id": "14580",
+          "name": "Munirka DDA Flats",
+          "lat": 28.555517,
+          "lon": 77.17672
+        },
+        {
+          "id": "11142",
+          "name": "Vasant Vihar Depot",
+          "lat": 28.558899,
+          "lon": 77.171968
+        },
+        {
+          "id": "10995",
+          "name": "Munirka Family Planning",
+          "lat": 28.556991,
+          "lon": 77.174527
+        },
+        {
+          "id": "14625",
+          "name": "DDA FLATS MUNIRKA",
+          "lat": 28.554234,
+          "lon": 77.177132
+        },
+        {
+          "id": "12653",
+          "name": "Munirka Village (T)",
+          "lat": 28.558804,
+          "lon": 77.173749
+        },
+        {
+          "id": "13371",
+          "name": "RK Puram Sec-12(Sangam Cinema)",
+          "lat": 28.573611,
+          "lon": 77.173534
+        },
+        {
+          "id": "12185",
+          "name": "Munirka DDA Flats",
+          "lat": 28.555401,
+          "lon": 77.176406
+        },
+        {
+          "id": "10992",
+          "name": "RK Puram Sec 1",
+          "lat": 28.563268,
+          "lon": 77.178557
+        },
+        {
+          "id": "12000",
+          "name": "RK Puram Sec-1",
+          "lat": 28.564139,
+          "lon": 77.178605
+        },
+        {
+          "id": "12707",
+          "name": "Sarojini Nagar Depot",
+          "lat": 28.574858,
+          "lon": 77.189833
+        },
+        {
+          "id": "12708",
+          "name": "M Block Sarojini Nagar",
+          "lat": 28.578472,
+          "lon": 77.189692
+        },
+        {
+          "id": "11577",
+          "name": "RK Puram Sec-12",
+          "lat": 28.570381,
+          "lon": 77.182761
+        },
+        {
+          "id": "12159",
+          "name": "RK Puram Sec-3",
+          "lat": 28.55678,
+          "lon": 77.184877
+        },
+        {
+          "id": "12715",
+          "name": "RK Puram Sec-1",
+          "lat": 28.56436,
+          "lon": 77.18025
+        },
+        {
+          "id": "11578",
+          "name": "RK Puram Sec-12",
+          "lat": 28.5723,
+          "lon": 77.1798
+        },
+        {
+          "id": "12714",
+          "name": "RK Puram Crossing",
+          "lat": 28.568315,
+          "lon": 77.18357
+        },
+        {
+          "id": "12533",
+          "name": "RK Puram Sec 1",
+          "lat": 28.562952,
+          "lon": 77.178481
+        },
+        {
+          "id": "12187",
+          "name": "Vasant Vihar Depot",
+          "lat": 28.558295,
+          "lon": 77.172165
+        },
+        {
+          "id": "14764",
+          "name": "RK Puram Sec-7",
+          "lat": 28.57065,
+          "lon": 77.169159
+        },
+        {
+          "id": "12802",
+          "name": "M Block Sarojini Nagar",
+          "lat": 28.578454,
+          "lon": 77.189969
+        },
+        {
+          "id": "14790",
+          "name": "Safdarjung E",
+          "lat": 28.566475,
+          "lon": 77.189278
+        },
+        {
+          "id": "15845",
+          "name": "RK Puram Sec 3",
+          "lat": 28.556467,
+          "lon": 77.186569
+        },
+        {
+          "id": "12184",
+          "name": "Munirka Family Planning",
+          "lat": 28.553757,
+          "lon": 77.178902
+        },
+        {
+          "id": "15116",
+          "name": "Munirka DDA Flats",
+          "lat": 28.555433,
+          "lon": 77.176353
+        },
+        {
+          "id": "14808",
+          "name": "Vasant Vihar Depot",
+          "lat": 28.558332,
+          "lon": 77.17215
+        },
+        {
+          "id": "14815",
+          "name": "Safdarjung Enclave",
+          "lat": 28.563242,
+          "lon": 77.188705
+        },
+        {
+          "id": "13485",
+          "name": "Vasant Vihar Poorvi Marg",
+          "lat": 28.5613,
+          "lon": 77.169
+        },
+        {
+          "id": "12726",
+          "name": "Vasant Vihar F Block Poorvi Marg",
+          "lat": 28.560417,
+          "lon": 77.1611
+        },
+        {
+          "id": "12727",
+          "name": "Modern School  Vasant Vihar F Block",
+          "lat": 28.559967,
+          "lon": 77.157317
+        },
+        {
+          "id": "12729",
+          "name": "CPWD Colony Vasant Vihar",
+          "lat": 28.554792,
+          "lon": 77.164694
+        },
+        {
+          "id": "15676",
+          "name": "RK Puram Sec 4",
+          "lat": 28.561668,
+          "lon": 77.180809
+        },
+        {
+          "id": "15950",
+          "name": "RK Puram Sec 4 (Kendriya Vidhyalaya)",
+          "lat": 28.561899,
+          "lon": 77.177139
+        },
+        {
+          "id": "14820",
+          "name": "CPWD Colony Vasant Vihar",
+          "lat": 28.554911,
+          "lon": 77.164551
+        },
+        {
+          "id": "14824",
+          "name": "Munirka Village (T)",
+          "lat": 28.558933,
+          "lon": 77.173828
+        },
+        {
+          "id": "12705",
+          "name": "Shanti Niketan / RK Puram Sec 8",
+          "lat": 28.573033,
+          "lon": 77.1634
+        },
+        {
+          "id": "12157",
+          "name": "Shanti Niketan / RK Puram Sec 9",
+          "lat": 28.57478249,
+          "lon": 77.16876999
+        },
+        {
+          "id": "13669",
+          "name": "Sec-8 RK Puram",
+          "lat": 28.569756,
+          "lon": 77.166
+        },
+        {
+          "id": "15284",
+          "name": "RK Puram Sec-10",
+          "lat": 28.5702,
+          "lon": 77.173164
+        },
+        {
+          "id": "13126",
+          "name": "RK Puram Sec-1",
+          "lat": 28.564222,
+          "lon": 77.179815
+        },
+        {
+          "id": "15889",
+          "name": "RK Puram Sec 3",
+          "lat": 28.556868,
+          "lon": 77.186569
+        },
+        {
+          "id": "15825",
+          "name": "I Block Sarojini Nagar",
+          "lat": 28.579397,
+          "lon": 77.192268
+        },
+        {
+          "id": "12186",
+          "name": "Munirka Family Planning",
+          "lat": 28.556815,
+          "lon": 77.174211
+        },
+        {
+          "id": "15368",
+          "name": "RK Puram Sec-9",
+          "lat": 28.571301,
+          "lon": 77.1707
+        },
+        {
+          "id": "15693",
+          "name": "RK Puram Sec 4 (Kendriya Vidhyalaya)",
+          "lat": 28.561867,
+          "lon": 77.176971
+        },
+        {
+          "id": "15801",
+          "name": "RK Puram Sec 4",
+          "lat": 28.561691,
+          "lon": 77.180969
+        },
+        {
+          "id": "12188",
+          "name": "Vasant Vihar",
+          "lat": 28.562822,
+          "lon": 77.167991
+        },
+        {
+          "id": "11579",
+          "name": "RK Puram Sec-12",
+          "lat": 28.5752,
+          "lon": 77.1778
+        },
+        {
+          "id": "12803",
+          "name": "Sarojini Nagar Depot",
+          "lat": 28.573407,
+          "lon": 77.189995
+        },
+        {
+          "id": "5077",
+          "name": "I Block Sarojini Nagar",
+          "lat": 28.5793728,
+          "lon": 77.1923393
+        },
+        {
+          "id": "4965",
+          "name": "I Block Sarojini Nagar",
+          "lat": 28.5796707,
+          "lon": 77.19305
+        },
+        {
+          "id": "15691",
+          "name": "Pashchimi Marg Vasant Vihar",
+          "lat": 28.569984,
+          "lon": 77.163643
+        },
+        {
+          "id": "15692",
+          "name": "RK Puram Sec 6",
+          "lat": 28.565248,
+          "lon": 77.166893
+        },
+        {
+          "id": "13907",
+          "name": "I Block Sarojini Nagar",
+          "lat": 28.5796707,
+          "lon": 77.19305
+        },
+        {
+          "id": "12162",
+          "name": "Safdarjung Enclave",
+          "lat": 28.566235,
+          "lon": 77.191513
+        },
+        {
+          "id": "15829",
+          "name": "RK Puram Sec 2",
+          "lat": 28.558002,
+          "lon": 77.187126
+        },
+        {
+          "id": "15951",
+          "name": "RK Puram Sec 6",
+          "lat": 28.565149,
+          "lon": 77.166779
+        },
+        {
+          "id": "15952",
+          "name": "Pashchimi Marg Vasant Vihar",
+          "lat": 28.56955,
+          "lon": 77.163582
+        },
+        {
+          "id": "13517",
+          "name": "RK Puram Sec 9",
+          "lat": 28.575644,
+          "lon": 77.172368
+        },
+        {
+          "id": "15964",
+          "name": "RK Puram Sec 8",
+          "lat": 28.57243,
+          "lon": 77.169632
+        }
+      ]
+    },
+    {
+      "hub_id": 2,
+      "hub_name": "Nehru Place / Kalkaji",
+      "center": [
+        28.54452258490566,
+        77.25558513207547
+      ],
+      "radius": 3004,
+      "stop_count": 106,
+      "stops_assigned": [
+        "Nehru Place Terminal",
+        "Nehru Place Terminal",
+        "Nehru Place",
+        "Nehru Place Terminal",
+        "Kalkaji Mandir (MaaAnandmayeeMarg)",
+        "Kalkaji Depot",
+        "Sri Niwaspuri / PG DAV College Lajpat Nagar",
+        "Lajpat Nagar Ring Road",
+        "Lajpat Nagar (Ring Road)",
+        "Lajpat Nagar Ring Road",
+        "Lajpat Nagar (Ring Road)",
+        "Lajpat Nagar Crossing",
+        "Kalkaji Mandir",
+        "Nehru Place",
+        "Lajpat Nagar Ring Road",
+        "Okhla Tank",
+        "Kalkaji Depot",
+        "Kalkaji Mandir (MaaAnandmayeeMarg)",
+        "Kalka Ji Depot Govindpuri",
+        "Govindpuri Gali No 5",
+        "Govindpuri Extn Gali No. 16",
+        "DDA Flats Kalkaji",
+        "DDA Market Kalkaji",
+        "DDA Kalkaji Extn",
+        "DDA Flats Kalkaji",
+        "Govindpuri Gali No 5",
+        "Kalkaji Mandir",
+        "Lajpat Nagar Crossing",
+        "M Block Greater Kailash- II",
+        "Chandan Market Greater Kailash- II",
+        "S Block Greater Kailash- II",
+        "S Block Greater Kailash- II",
+        "Chandan Market Greater Kailash- II",
+        "M Block Greater Kailash- II",
+        "E Block Greater Kailash- II",
+        "Okhla Tank",
+        "Kalkaji Xing",
+        "Nehru Place",
+        "DDA Flats KalkaJi",
+        "Kalkaji Extension Pocket A-13",
+        "Govindpuri Ext Gali No 16",
+        "Nehru Place Terminal",
+        "Kalkaji Mandir",
+        "Kalkaji Depot",
+        "Lajpat Nagar (Ring Road)",
+        "Lajpat Nagar Crossing",
+        "Kalkaji Mandir (MaaAnandmayeeMarg)",
+        "Nehru Place",
+        "Nehru Place",
+        "Nehru Place Terminal",
+        "Okhla Tank",
+        "Sri Niwaspuri / PG DAV College Lajpat Nagar",
+        "Lajpat Nagar",
+        "Kalkaji Mandir (MaaAnandmayeeMarg)",
+        "Lajpat Nagar Ring Road",
+        "Nehru Place",
+        "Govindpuri Extn Gali No. 16",
+        "DDA Market Kalkaji",
+        "DDA Flats KalkaJi",
+        "Kalkaji Mandir",
+        "Nehru Place Terminal",
+        "Govindpuri No.3",
+        "DDA Flats Kalkaji",
+        "Kalkaji BBlock",
+        "Db C Kalkaji",
+        "Nehru Place Apartments",
+        "lajpat nagar double story",
+        "Nehru Place Terminal",
+        "Lajpat Nagar Crossing",
+        "Govindpuri Ext Gali No 16",
+        "Db C Kalkaji",
+        "Nehru Place Crossing / Paras Cinema",
+        "Kalkaji Depot",
+        "M Block Greater Kailash- II",
+        "Chandan Market Greater Kailash- II",
+        "S Block Greater Kailash- II",
+        "Nehru Place Terminal",
+        "DDA Kalkaji Extn",
+        "Lajpat Nagar Ring Road",
+        "Okhla Tank",
+        "Kalkaji Xing",
+        "DDA Kalkaji Extension",
+        "Nehru Place Apartment",
+        "Lajpat Nagar Ring Road",
+        "S Block Greater Kailash- II",
+        "Chandan Market Greater Kailash- II",
+        "M Block Greater Kailash- II",
+        "E Block Greater Kailash- II",
+        "Lajpat Nagar (Ring Road)",
+        "Okhla Sabzi Mandi",
+        "Okhla Sabzi Mandi",
+        "L Block Gurudwara Kalkaji",
+        "Kalkaji BBlock",
+        "Nehru Place Crossing / Paras Cinema",
+        "DDA Kalkaji Extension",
+        "Okhla Industrial Area",
+        "Nehru Place Apartments",
+        "L Block Gurudwara Kalkaji",
+        "DDA Flats Kalkaji",
+        "Govindpuri Gali No 5",
+        "Kalkaji B Block",
+        "Lajpat Nagar",
+        "Govindpuri Gali No 5",
+        "DDA Flats Kalkaji",
+        "Acharya Narendra Dev College Govindpuri",
+        "DDA Flats Kalkaji"
+      ],
+      "stops": [
+        {
+          "id": "1517",
+          "name": "Nehru Place Terminal",
+          "lat": 28.548578,
+          "lon": 77.255659
+        },
+        {
+          "id": "1701",
+          "name": "Nehru Place Terminal",
+          "lat": 28.54735,
+          "lon": 77.253991
+        },
+        {
+          "id": "1702",
+          "name": "Nehru Place",
+          "lat": 28.54755,
+          "lon": 77.249444
+        },
+        {
+          "id": "1233",
+          "name": "Nehru Place Terminal",
+          "lat": 28.548383,
+          "lon": 77.255294
+        },
+        {
+          "id": "468",
+          "name": "Kalkaji Mandir (MaaAnandmayeeMarg)",
+          "lat": 28.5479,
+          "lon": 77.263
+        },
+        {
+          "id": "470",
+          "name": "Kalkaji Depot",
+          "lat": 28.5375,
+          "lon": 77.2674
+        },
+        {
+          "id": "664",
+          "name": "Sri Niwaspuri / PG DAV College Lajpat Nagar",
+          "lat": 28.56675,
+          "lon": 77.253117
+        },
+        {
+          "id": "337",
+          "name": "Lajpat Nagar Ring Road",
+          "lat": 28.565391,
+          "lon": 77.248511
+        },
+        {
+          "id": "2467",
+          "name": "Lajpat Nagar (Ring Road)",
+          "lat": 28.565482,
+          "lon": 77.245621
+        },
+        {
+          "id": "459",
+          "name": "Lajpat Nagar Ring Road",
+          "lat": 28.565781,
+          "lon": 77.249098
+        },
+        {
+          "id": "458",
+          "name": "Lajpat Nagar (Ring Road)",
+          "lat": 28.565202,
+          "lon": 77.242598
+        },
+        {
+          "id": "460",
+          "name": "Lajpat Nagar Crossing",
+          "lat": 28.564183,
+          "lon": 77.250367
+        },
+        {
+          "id": "467",
+          "name": "Kalkaji Mandir",
+          "lat": 28.55205,
+          "lon": 77.2645
+        },
+        {
+          "id": "1802",
+          "name": "Nehru Place",
+          "lat": 28.547317,
+          "lon": 77.254033
+        },
+        {
+          "id": "3383",
+          "name": "Lajpat Nagar Ring Road",
+          "lat": 28.564891,
+          "lon": 77.242826
+        },
+        {
+          "id": "2678",
+          "name": "Okhla Tank",
+          "lat": 28.548375,
+          "lon": 77.276524
+        },
+        {
+          "id": "1570",
+          "name": "Kalkaji Depot",
+          "lat": 28.539467,
+          "lon": 77.266233
+        },
+        {
+          "id": "1080",
+          "name": "Kalkaji Mandir (MaaAnandmayeeMarg)",
+          "lat": 28.547767,
+          "lon": 77.262833
+        },
+        {
+          "id": "4604",
+          "name": "Kalka Ji Depot Govindpuri",
+          "lat": 28.5383,
+          "lon": 77.2658
+        },
+        {
+          "id": "1519",
+          "name": "Govindpuri Gali No 5",
+          "lat": 28.537554,
+          "lon": 77.261339
+        },
+        {
+          "id": "1521",
+          "name": "Govindpuri Extn Gali No. 16",
+          "lat": 28.5329,
+          "lon": 77.2596
+        },
+        {
+          "id": "1522",
+          "name": "DDA Flats Kalkaji",
+          "lat": 28.531895,
+          "lon": 77.259197
+        },
+        {
+          "id": "1523",
+          "name": "DDA Market Kalkaji",
+          "lat": 28.529982,
+          "lon": 77.258506
+        },
+        {
+          "id": "2120",
+          "name": "DDA Kalkaji Extn",
+          "lat": 28.526817,
+          "lon": 77.2669
+        },
+        {
+          "id": "2122",
+          "name": "DDA Flats Kalkaji",
+          "lat": 28.5254,
+          "lon": 77.2568
+        },
+        {
+          "id": "1076",
+          "name": "Govindpuri Gali No 5",
+          "lat": 28.537641,
+          "lon": 77.261185
+        },
+        {
+          "id": "1081",
+          "name": "Kalkaji Mandir",
+          "lat": 28.551166,
+          "lon": 77.263849
+        },
+        {
+          "id": "1088",
+          "name": "Lajpat Nagar Crossing",
+          "lat": 28.5643,
+          "lon": 77.2501
+        },
+        {
+          "id": "4044",
+          "name": "M Block Greater Kailash- II",
+          "lat": 28.534913,
+          "lon": 77.243555
+        },
+        {
+          "id": "4118",
+          "name": "Chandan Market Greater Kailash- II",
+          "lat": 28.531605,
+          "lon": 77.245826
+        },
+        {
+          "id": "4119",
+          "name": "S Block Greater Kailash- II",
+          "lat": 28.528958,
+          "lon": 77.245044
+        },
+        {
+          "id": "2776",
+          "name": "S Block Greater Kailash- II",
+          "lat": 28.52922,
+          "lon": 77.245027
+        },
+        {
+          "id": "2777",
+          "name": "Chandan Market Greater Kailash- II",
+          "lat": 28.531741,
+          "lon": 77.245673
+        },
+        {
+          "id": "2778",
+          "name": "M Block Greater Kailash- II",
+          "lat": 28.534662,
+          "lon": 77.243609
+        },
+        {
+          "id": "2779",
+          "name": "E Block Greater Kailash- II",
+          "lat": 28.537437,
+          "lon": 77.240908
+        },
+        {
+          "id": "316",
+          "name": "Okhla Tank",
+          "lat": 28.548007,
+          "lon": 77.276605
+        },
+        {
+          "id": "319",
+          "name": "Kalkaji Xing",
+          "lat": 28.55795,
+          "lon": 77.26895
+        },
+        {
+          "id": "1516",
+          "name": "Nehru Place",
+          "lat": 28.5486,
+          "lon": 77.2492
+        },
+        {
+          "id": "1524",
+          "name": "DDA Flats KalkaJi",
+          "lat": 28.528315,
+          "lon": 77.257817
+        },
+        {
+          "id": "4108",
+          "name": "Kalkaji Extension Pocket A-13",
+          "lat": 28.527083,
+          "lon": 77.266983
+        },
+        {
+          "id": "1074",
+          "name": "Govindpuri Ext Gali No 16",
+          "lat": 28.533575,
+          "lon": 77.259665
+        },
+        {
+          "id": "11150",
+          "name": "Nehru Place Terminal",
+          "lat": 28.548383,
+          "lon": 77.255294
+        },
+        {
+          "id": "11013",
+          "name": "Kalkaji Mandir",
+          "lat": 28.551166,
+          "lon": 77.263849
+        },
+        {
+          "id": "10434",
+          "name": "Kalkaji Depot",
+          "lat": 28.5375,
+          "lon": 77.2674
+        },
+        {
+          "id": "10422",
+          "name": "Lajpat Nagar (Ring Road)",
+          "lat": 28.565202,
+          "lon": 77.242598
+        },
+        {
+          "id": "10424",
+          "name": "Lajpat Nagar Crossing",
+          "lat": 28.564183,
+          "lon": 77.250367
+        },
+        {
+          "id": "11012",
+          "name": "Kalkaji Mandir (MaaAnandmayeeMarg)",
+          "lat": 28.547767,
+          "lon": 77.262833
+        },
+        {
+          "id": "11657",
+          "name": "Nehru Place",
+          "lat": 28.547317,
+          "lon": 77.254033
+        },
+        {
+          "id": "11565",
+          "name": "Nehru Place",
+          "lat": 28.54755,
+          "lon": 77.249444
+        },
+        {
+          "id": "15681",
+          "name": "Nehru Place Terminal",
+          "lat": 28.547985,
+          "lon": 77.255188
+        },
+        {
+          "id": "12407",
+          "name": "Okhla Tank",
+          "lat": 28.548375,
+          "lon": 77.276524
+        },
+        {
+          "id": "10620",
+          "name": "Sri Niwaspuri / PG DAV College Lajpat Nagar",
+          "lat": 28.56675,
+          "lon": 77.253117
+        },
+        {
+          "id": "13288",
+          "name": "Lajpat Nagar",
+          "lat": 28.56661,
+          "lon": 77.246376
+        },
+        {
+          "id": "10432",
+          "name": "Kalkaji Mandir (MaaAnandmayeeMarg)",
+          "lat": 28.5479,
+          "lon": 77.263
+        },
+        {
+          "id": "10311",
+          "name": "Lajpat Nagar Ring Road",
+          "lat": 28.565391,
+          "lon": 77.248511
+        },
+        {
+          "id": "11401",
+          "name": "Nehru Place",
+          "lat": 28.5486,
+          "lon": 77.2492
+        },
+        {
+          "id": "11406",
+          "name": "Govindpuri Extn Gali No. 16",
+          "lat": 28.5329,
+          "lon": 77.2596
+        },
+        {
+          "id": "11408",
+          "name": "DDA Market Kalkaji",
+          "lat": 28.529982,
+          "lon": 77.258506
+        },
+        {
+          "id": "11409",
+          "name": "DDA Flats KalkaJi",
+          "lat": 28.528315,
+          "lon": 77.257817
+        },
+        {
+          "id": "10431",
+          "name": "Kalkaji Mandir",
+          "lat": 28.55205,
+          "lon": 77.2645
+        },
+        {
+          "id": "11564",
+          "name": "Nehru Place Terminal",
+          "lat": 28.54735,
+          "lon": 77.253991
+        },
+        {
+          "id": "14547",
+          "name": "Govindpuri No.3",
+          "lat": 28.5352,
+          "lon": 77.263496
+        },
+        {
+          "id": "11926",
+          "name": "DDA Flats Kalkaji",
+          "lat": 28.5254,
+          "lon": 77.2568
+        },
+        {
+          "id": "13404",
+          "name": "Kalkaji BBlock",
+          "lat": 28.5435,
+          "lon": 77.2515
+        },
+        {
+          "id": "14551",
+          "name": "Db C Kalkaji",
+          "lat": 28.541267,
+          "lon": 77.255783
+        },
+        {
+          "id": "13319",
+          "name": "Nehru Place Apartments",
+          "lat": 28.5439,
+          "lon": 77.2461
+        },
+        {
+          "id": "14584",
+          "name": "lajpat nagar double story",
+          "lat": 28.568907,
+          "lon": 77.243828
+        },
+        {
+          "id": "11402",
+          "name": "Nehru Place Terminal",
+          "lat": 28.548578,
+          "lon": 77.255659
+        },
+        {
+          "id": "11020",
+          "name": "Lajpat Nagar Crossing",
+          "lat": 28.5643,
+          "lon": 77.2501
+        },
+        {
+          "id": "11006",
+          "name": "Govindpuri Ext Gali No 16",
+          "lat": 28.533575,
+          "lon": 77.259665
+        },
+        {
+          "id": "14624",
+          "name": "Db C Kalkaji",
+          "lat": 28.541262,
+          "lon": 77.255859
+        },
+        {
+          "id": "13545",
+          "name": "Nehru Place Crossing / Paras Cinema",
+          "lat": 28.5453,
+          "lon": 77.2505
+        },
+        {
+          "id": "11450",
+          "name": "Kalkaji Depot",
+          "lat": 28.539467,
+          "lon": 77.266233
+        },
+        {
+          "id": "13430",
+          "name": "M Block Greater Kailash- II",
+          "lat": 28.534913,
+          "lon": 77.243555
+        },
+        {
+          "id": "13480",
+          "name": "Chandan Market Greater Kailash- II",
+          "lat": 28.531605,
+          "lon": 77.245826
+        },
+        {
+          "id": "13481",
+          "name": "S Block Greater Kailash- II",
+          "lat": 28.528958,
+          "lon": 77.245044
+        },
+        {
+          "id": "14728",
+          "name": "Nehru Place Terminal",
+          "lat": 28.548512,
+          "lon": 77.257156
+        },
+        {
+          "id": "11924",
+          "name": "DDA Kalkaji Extn",
+          "lat": 28.526817,
+          "lon": 77.2669
+        },
+        {
+          "id": "12969",
+          "name": "Lajpat Nagar Ring Road",
+          "lat": 28.564891,
+          "lon": 77.242826
+        },
+        {
+          "id": "10293",
+          "name": "Okhla Tank",
+          "lat": 28.548007,
+          "lon": 77.276605
+        },
+        {
+          "id": "10296",
+          "name": "Kalkaji Xing",
+          "lat": 28.55795,
+          "lon": 77.26895
+        },
+        {
+          "id": "11448",
+          "name": "DDA Kalkaji Extension",
+          "lat": 28.527,
+          "lon": 77.267
+        },
+        {
+          "id": "15280",
+          "name": "Nehru Place Apartment",
+          "lat": 28.54388,
+          "lon": 77.245956
+        },
+        {
+          "id": "10423",
+          "name": "Lajpat Nagar Ring Road",
+          "lat": 28.565781,
+          "lon": 77.249098
+        },
+        {
+          "id": "12491",
+          "name": "S Block Greater Kailash- II",
+          "lat": 28.52922,
+          "lon": 77.245027
+        },
+        {
+          "id": "12492",
+          "name": "Chandan Market Greater Kailash- II",
+          "lat": 28.531741,
+          "lon": 77.245673
+        },
+        {
+          "id": "12493",
+          "name": "M Block Greater Kailash- II",
+          "lat": 28.534662,
+          "lon": 77.243609
+        },
+        {
+          "id": "12494",
+          "name": "E Block Greater Kailash- II",
+          "lat": 28.537437,
+          "lon": 77.240908
+        },
+        {
+          "id": "12234",
+          "name": "Lajpat Nagar (Ring Road)",
+          "lat": 28.565482,
+          "lon": 77.245621
+        },
+        {
+          "id": "15531",
+          "name": "Okhla Sabzi Mandi",
+          "lat": 28.558416,
+          "lon": 77.263008
+        },
+        {
+          "id": "15537",
+          "name": "Okhla Sabzi Mandi",
+          "lat": 28.558279,
+          "lon": 77.262856
+        },
+        {
+          "id": "4012",
+          "name": "L Block Gurudwara Kalkaji",
+          "lat": 28.54004,
+          "lon": 77.258381
+        },
+        {
+          "id": "4014",
+          "name": "Kalkaji BBlock",
+          "lat": 28.5435,
+          "lon": 77.2515
+        },
+        {
+          "id": "4219",
+          "name": "Nehru Place Crossing / Paras Cinema",
+          "lat": 28.5453,
+          "lon": 77.2505
+        },
+        {
+          "id": "1567",
+          "name": "DDA Kalkaji Extension",
+          "lat": 28.527,
+          "lon": 77.267
+        },
+        {
+          "id": "20134",
+          "name": "Okhla Industrial Area",
+          "lat": 28.5333,
+          "lon": 77.2687
+        },
+        {
+          "id": "3890",
+          "name": "Nehru Place Apartments",
+          "lat": 28.5439,
+          "lon": 77.2461
+        },
+        {
+          "id": "13402",
+          "name": "L Block Gurudwara Kalkaji",
+          "lat": 28.54004,
+          "lon": 77.258381
+        },
+        {
+          "id": "11002",
+          "name": "DDA Flats Kalkaji",
+          "lat": 28.528442,
+          "lon": 77.255737
+        },
+        {
+          "id": "11008",
+          "name": "Govindpuri Gali No 5",
+          "lat": 28.537641,
+          "lon": 77.261185
+        },
+        {
+          "id": "15912",
+          "name": "Kalkaji B Block",
+          "lat": 28.543701,
+          "lon": 77.251495
+        },
+        {
+          "id": "14039",
+          "name": "Lajpat Nagar",
+          "lat": 28.566999,
+          "lon": 77.246696
+        },
+        {
+          "id": "11404",
+          "name": "Govindpuri Gali No 5",
+          "lat": 28.537554,
+          "lon": 77.261339
+        },
+        {
+          "id": "11407",
+          "name": "DDA Flats Kalkaji",
+          "lat": 28.531895,
+          "lon": 77.259197
+        },
+        {
+          "id": "4779",
+          "name": "Acharya Narendra Dev College Govindpuri",
+          "lat": 28.538467,
+          "lon": 77.263233
+        },
+        {
+          "id": "22692",
+          "name": "DDA Flats Kalkaji",
+          "lat": 28.528194,
+          "lon": 77.256104
+        }
+      ]
+    },
+    {
+      "hub_id": 3,
+      "hub_name": "Saket / Malviya Nagar",
+      "center": [
+        28.524180262210525,
+        77.22305392968421
+      ],
+      "radius": 3267,
+      "stop_count": 95,
+      "stops_assigned": [
+        "Hamdard Nagar / Sangam Vihar",
+        "Chirag Delhi",
+        "Sheikh Sarai Phase II",
+        "Khanpur Ambedkar Nagar",
+        "Ambedkar Nagar Terminal / DIPSAR",
+        "Saket Crossing",
+        "Saket Metro Sation",
+        "Panchsheel Enclave",
+        "Saidul-A-Jab / Saket Metro Station",
+        "Saket Crossing",
+        "DIPSAR Ambedkar Nagar College of Pharmacy",
+        "Ambedkar Nagar Depot",
+        "Ambedkar Nagar Terminal",
+        "Khanpur Extension / Devli Xing",
+        "Hamdard Nagar / Sangam Vihar",
+        "Begumpur (Malviya Nagar)",
+        "Malviya Nagar",
+        "Saket A Block (Malviya Nagar Metro Station)",
+        "Sheikh Sarai Phase II",
+        "Khanpur Village",
+        "Ambedkar Nagar Depot",
+        "Ambedkar Nagar Terminal",
+        "Sheikh Sarai Phase II",
+        "Chirag Delhi",
+        "Panchsheel Enclave",
+        "Malviya Nagar",
+        "Begumpur (Malviya Nagar)",
+        "Ambedkar Nagar Terminal",
+        "Saket M Block",
+        "Saket Terminal",
+        "Saket J Block",
+        "Khanpur Ambedkar Nagar",
+        "Sheikh Sarai Phase II",
+        "Saket A block(Malviya Nagar Metro Station)",
+        "Khanpur Extension / Devli Crossing",
+        "Sheikh Sarai More",
+        "Saket J Block",
+        "Saket Terminal",
+        "Saket M Block",
+        "Saket Xing",
+        "Ambedkar Nagar Terminal",
+        "Ambedkar Nagar Depot",
+        "Hamdard Nagar / Sangam Vihar",
+        "Saket Crossing",
+        "DIPSAR Ambedkar Nagar College of Pharmacy",
+        "Ambedkar Nagar Terminal",
+        "Hamdard Nagar / Sangam Vihar",
+        "Ambedkar Nagar Depot",
+        "Ambedkar Nagar Terminal / DIPSAR",
+        "Begumpur (Malviya Nagar)",
+        "Malviya Nagar",
+        "Panchsheel Enclave",
+        "Chirag Delhi",
+        "Sheikh Sarai Phase II",
+        "Saket Crossing",
+        "Khanpur Ambedkar Nagar",
+        "Saket A Block (Malviya Nagar Metro Station)",
+        "Sheikh Sarai Phase II",
+        "Khanpur Extension / Devli Xing",
+        "Khanpur Extension / Devli Crossing",
+        "Sheikh Sarai More",
+        "Chirag Delhi",
+        "Saket M Block",
+        "Saket Terminal",
+        "Saket J Block",
+        "Malviya Nagar",
+        "Saket J Block",
+        "Ambedkar Nagar Sec-4 virat Cinema",
+        "Saidul-A-Jab / Saket Metro Station",
+        "Saket Metro Sation",
+        "Sheikh Sarai Phase II",
+        "Panchsheel Enclave",
+        "Sheikh Sarai More",
+        "Saket A block(Malviya Nagar Metro Station)",
+        "Ambedkar Nagar Depot",
+        "ambedkar nagar sec-5",
+        "Saket Terminal",
+        "Begumpur (Malviya Nagar)",
+        "saket market",
+        "University Of Pharmacy Khanpur",
+        "Saket Metro Sation",
+        "Saket M Block",
+        "Khanpur Village",
+        "Saket JBlock",
+        "Saket JBlock",
+        "Ambedkar Nagar Sec- 5 (T)",
+        "Ambedkar Nagar Sec-4 (Virat Cinema)",
+        "Saket JBlock",
+        "Ambedkar Nagar Sec-4 (Virat Cinema)",
+        "Ambedkar Nagar Sec- 5 (T)",
+        "Khanpur Ambedkar Nagar",
+        "Saket Terminal",
+        "Saket District Centre",
+        "Saket M-Block",
+        "Saket M-Block"
+      ],
+      "stops": [
+        {
+          "id": "1529",
+          "name": "Hamdard Nagar / Sangam Vihar",
+          "lat": 28.511838,
+          "lon": 77.249778
+        },
+        {
+          "id": "3097",
+          "name": "Chirag Delhi",
+          "lat": 28.53898092,
+          "lon": 77.23230398
+        },
+        {
+          "id": "3098",
+          "name": "Sheikh Sarai Phase II",
+          "lat": 28.53371245,
+          "lon": 77.23220962
+        },
+        {
+          "id": "20341",
+          "name": "Khanpur Ambedkar Nagar",
+          "lat": 28.51621073,
+          "lon": 77.22695847
+        },
+        {
+          "id": "2484",
+          "name": "Ambedkar Nagar Terminal / DIPSAR",
+          "lat": 28.516101,
+          "lon": 77.223607
+        },
+        {
+          "id": "2486",
+          "name": "Saket Crossing",
+          "lat": 28.5176,
+          "lon": 77.216583
+        },
+        {
+          "id": "2488",
+          "name": "Saket Metro Sation",
+          "lat": 28.520338,
+          "lon": 77.202869
+        },
+        {
+          "id": "20054",
+          "name": "Panchsheel Enclave",
+          "lat": 28.54306111,
+          "lon": 77.23140967
+        },
+        {
+          "id": "4081",
+          "name": "Saidul-A-Jab / Saket Metro Station",
+          "lat": 28.520753,
+          "lon": 77.20203
+        },
+        {
+          "id": "3960",
+          "name": "Saket Crossing",
+          "lat": 28.5179,
+          "lon": 77.216283
+        },
+        {
+          "id": "3962",
+          "name": "DIPSAR Ambedkar Nagar College of Pharmacy",
+          "lat": 28.516189,
+          "lon": 77.224793
+        },
+        {
+          "id": "868",
+          "name": "Ambedkar Nagar Depot",
+          "lat": 28.515267,
+          "lon": 77.2284
+        },
+        {
+          "id": "867",
+          "name": "Ambedkar Nagar Terminal",
+          "lat": 28.5150204,
+          "lon": 77.2295507
+        },
+        {
+          "id": "869",
+          "name": "Khanpur Extension / Devli Xing",
+          "lat": 28.514,
+          "lon": 77.2344
+        },
+        {
+          "id": "872",
+          "name": "Hamdard Nagar / Sangam Vihar",
+          "lat": 28.512167,
+          "lon": 77.248667
+        },
+        {
+          "id": "3419",
+          "name": "Begumpur (Malviya Nagar)",
+          "lat": 28.536531,
+          "lon": 77.209733
+        },
+        {
+          "id": "853",
+          "name": "Malviya Nagar",
+          "lat": 28.535406,
+          "lon": 77.208553
+        },
+        {
+          "id": "857",
+          "name": "Saket A Block (Malviya Nagar Metro Station)",
+          "lat": 28.528,
+          "lon": 77.205
+        },
+        {
+          "id": "864",
+          "name": "Sheikh Sarai Phase II",
+          "lat": 28.53305,
+          "lon": 77.230667
+        },
+        {
+          "id": "4182",
+          "name": "Khanpur Village",
+          "lat": 28.5137,
+          "lon": 77.2349
+        },
+        {
+          "id": "2483",
+          "name": "Ambedkar Nagar Depot",
+          "lat": 28.5151,
+          "lon": 77.2286
+        },
+        {
+          "id": "4586",
+          "name": "Ambedkar Nagar Terminal",
+          "lat": 28.515949,
+          "lon": 77.225685
+        },
+        {
+          "id": "22564",
+          "name": "Sheikh Sarai Phase II",
+          "lat": 28.53368738,
+          "lon": 77.231822
+        },
+        {
+          "id": "3493",
+          "name": "Chirag Delhi",
+          "lat": 28.53925027,
+          "lon": 77.23198435
+        },
+        {
+          "id": "20033",
+          "name": "Panchsheel Enclave",
+          "lat": 28.54304648,
+          "lon": 77.23107505
+        },
+        {
+          "id": "3418",
+          "name": "Malviya Nagar",
+          "lat": 28.5356,
+          "lon": 77.2085
+        },
+        {
+          "id": "852",
+          "name": "Begumpur (Malviya Nagar)",
+          "lat": 28.53700863,
+          "lon": 77.20989818
+        },
+        {
+          "id": "22541",
+          "name": "Ambedkar Nagar Terminal",
+          "lat": 28.515949,
+          "lon": 77.225686
+        },
+        {
+          "id": "3957",
+          "name": "Saket M Block",
+          "lat": 28.528453,
+          "lon": 77.215185
+        },
+        {
+          "id": "3958",
+          "name": "Saket Terminal",
+          "lat": 28.52287,
+          "lon": 77.216678
+        },
+        {
+          "id": "3959",
+          "name": "Saket J Block",
+          "lat": 28.519486,
+          "lon": 77.215852
+        },
+        {
+          "id": "3405",
+          "name": "Khanpur Ambedkar Nagar",
+          "lat": 28.51624057,
+          "lon": 77.2266045
+        },
+        {
+          "id": "3407",
+          "name": "Sheikh Sarai Phase II",
+          "lat": 28.533688,
+          "lon": 77.231819
+        },
+        {
+          "id": "3414",
+          "name": "Saket A block(Malviya Nagar Metro Station)",
+          "lat": 28.5278,
+          "lon": 77.2052
+        },
+        {
+          "id": "2482",
+          "name": "Khanpur Extension / Devli Crossing",
+          "lat": 28.513663,
+          "lon": 77.234905
+        },
+        {
+          "id": "4196",
+          "name": "Sheikh Sarai More",
+          "lat": 28.5328,
+          "lon": 77.2306
+        },
+        {
+          "id": "4183",
+          "name": "Saket J Block",
+          "lat": 28.51973,
+          "lon": 77.215675
+        },
+        {
+          "id": "4184",
+          "name": "Saket Terminal",
+          "lat": 28.522809,
+          "lon": 77.216407
+        },
+        {
+          "id": "4185",
+          "name": "Saket M Block",
+          "lat": 28.528215,
+          "lon": 77.214988
+        },
+        {
+          "id": "14158",
+          "name": "Saket Xing",
+          "lat": 28.517811,
+          "lon": 77.216309
+        },
+        {
+          "id": "10811",
+          "name": "Ambedkar Nagar Terminal",
+          "lat": 28.5150204,
+          "lon": 77.2295507
+        },
+        {
+          "id": "10812",
+          "name": "Ambedkar Nagar Depot",
+          "lat": 28.515267,
+          "lon": 77.2284
+        },
+        {
+          "id": "10816",
+          "name": "Hamdard Nagar / Sangam Vihar",
+          "lat": 28.512167,
+          "lon": 77.248667
+        },
+        {
+          "id": "13364",
+          "name": "Saket Crossing",
+          "lat": 28.5179,
+          "lon": 77.216283
+        },
+        {
+          "id": "13366",
+          "name": "DIPSAR Ambedkar Nagar College of Pharmacy",
+          "lat": 28.516189,
+          "lon": 77.224793
+        },
+        {
+          "id": "13745",
+          "name": "Ambedkar Nagar Terminal",
+          "lat": 28.515949,
+          "lon": 77.225685
+        },
+        {
+          "id": "11414",
+          "name": "Hamdard Nagar / Sangam Vihar",
+          "lat": 28.511838,
+          "lon": 77.249778
+        },
+        {
+          "id": "12247",
+          "name": "Ambedkar Nagar Depot",
+          "lat": 28.5151,
+          "lon": 77.2286
+        },
+        {
+          "id": "12248",
+          "name": "Ambedkar Nagar Terminal / DIPSAR",
+          "lat": 28.516101,
+          "lon": 77.223607
+        },
+        {
+          "id": "12997",
+          "name": "Begumpur (Malviya Nagar)",
+          "lat": 28.536531,
+          "lon": 77.209733
+        },
+        {
+          "id": "10797",
+          "name": "Malviya Nagar",
+          "lat": 28.535406,
+          "lon": 77.208553
+        },
+        {
+          "id": "14539",
+          "name": "Panchsheel Enclave",
+          "lat": 28.543003,
+          "lon": 77.231308
+        },
+        {
+          "id": "12758",
+          "name": "Chirag Delhi",
+          "lat": 28.53898092,
+          "lon": 77.23230398
+        },
+        {
+          "id": "12759",
+          "name": "Sheikh Sarai Phase II",
+          "lat": 28.53371245,
+          "lon": 77.23220962
+        },
+        {
+          "id": "12250",
+          "name": "Saket Crossing",
+          "lat": 28.5176,
+          "lon": 77.216583
+        },
+        {
+          "id": "12983",
+          "name": "Khanpur Ambedkar Nagar",
+          "lat": 28.51624057,
+          "lon": 77.2266045
+        },
+        {
+          "id": "10801",
+          "name": "Saket A Block (Malviya Nagar Metro Station)",
+          "lat": 28.528,
+          "lon": 77.205
+        },
+        {
+          "id": "10808",
+          "name": "Sheikh Sarai Phase II",
+          "lat": 28.53305,
+          "lon": 77.230667
+        },
+        {
+          "id": "10813",
+          "name": "Khanpur Extension / Devli Xing",
+          "lat": 28.514,
+          "lon": 77.2344
+        },
+        {
+          "id": "12246",
+          "name": "Khanpur Extension / Devli Crossing",
+          "lat": 28.513663,
+          "lon": 77.234905
+        },
+        {
+          "id": "14602",
+          "name": "Sheikh Sarai More",
+          "lat": 28.532961,
+          "lon": 77.230568
+        },
+        {
+          "id": "13052",
+          "name": "Chirag Delhi",
+          "lat": 28.53925027,
+          "lon": 77.23198435
+        },
+        {
+          "id": "13361",
+          "name": "Saket M Block",
+          "lat": 28.528453,
+          "lon": 77.215185
+        },
+        {
+          "id": "13362",
+          "name": "Saket Terminal",
+          "lat": 28.52287,
+          "lon": 77.216678
+        },
+        {
+          "id": "13513",
+          "name": "Saket J Block",
+          "lat": 28.51973,
+          "lon": 77.215675
+        },
+        {
+          "id": "12996",
+          "name": "Malviya Nagar",
+          "lat": 28.5356,
+          "lon": 77.2085
+        },
+        {
+          "id": "13363",
+          "name": "Saket J Block",
+          "lat": 28.519486,
+          "lon": 77.215852
+        },
+        {
+          "id": "14636",
+          "name": "Ambedkar Nagar Sec-4 virat Cinema",
+          "lat": 28.528183,
+          "lon": 77.231415
+        },
+        {
+          "id": "13454",
+          "name": "Saidul-A-Jab / Saket Metro Station",
+          "lat": 28.520753,
+          "lon": 77.20203
+        },
+        {
+          "id": "22720",
+          "name": "Saket Metro Sation",
+          "lat": 28.520599,
+          "lon": 77.203003
+        },
+        {
+          "id": "12985",
+          "name": "Sheikh Sarai Phase II",
+          "lat": 28.533688,
+          "lon": 77.231819
+        },
+        {
+          "id": "14653",
+          "name": "Panchsheel Enclave",
+          "lat": 28.54303,
+          "lon": 77.23111
+        },
+        {
+          "id": "13523",
+          "name": "Sheikh Sarai More",
+          "lat": 28.5328,
+          "lon": 77.2306
+        },
+        {
+          "id": "12992",
+          "name": "Saket A block(Malviya Nagar Metro Station)",
+          "lat": 28.5278,
+          "lon": 77.2052
+        },
+        {
+          "id": "14723",
+          "name": "Ambedkar Nagar Depot",
+          "lat": 28.51528,
+          "lon": 77.228363
+        },
+        {
+          "id": "14754",
+          "name": "ambedkar nagar sec-5",
+          "lat": 28.51829,
+          "lon": 77.232208
+        },
+        {
+          "id": "13514",
+          "name": "Saket Terminal",
+          "lat": 28.522809,
+          "lon": 77.216407
+        },
+        {
+          "id": "10796",
+          "name": "Begumpur (Malviya Nagar)",
+          "lat": 28.53700863,
+          "lon": 77.20989818
+        },
+        {
+          "id": "15290",
+          "name": "saket market",
+          "lat": 28.525097,
+          "lon": 77.207085
+        },
+        {
+          "id": "13891",
+          "name": "University Of Pharmacy Khanpur",
+          "lat": 28.516199,
+          "lon": 77.223396
+        },
+        {
+          "id": "12252",
+          "name": "Saket Metro Sation",
+          "lat": 28.520338,
+          "lon": 77.202869
+        },
+        {
+          "id": "13515",
+          "name": "Saket M Block",
+          "lat": 28.528215,
+          "lon": 77.214988
+        },
+        {
+          "id": "13512",
+          "name": "Khanpur Village",
+          "lat": 28.5137,
+          "lon": 77.2349
+        },
+        {
+          "id": "4873",
+          "name": "Saket JBlock",
+          "lat": 28.5196,
+          "lon": 77.2159
+        },
+        {
+          "id": "4732",
+          "name": "Saket JBlock",
+          "lat": 28.5197,
+          "lon": 77.2158
+        },
+        {
+          "id": "13539",
+          "name": "Ambedkar Nagar Sec- 5 (T)",
+          "lat": 28.522779,
+          "lon": 77.238678
+        },
+        {
+          "id": "13810",
+          "name": "Ambedkar Nagar Sec-4 (Virat Cinema)",
+          "lat": 28.523899,
+          "lon": 77.237801
+        },
+        {
+          "id": "13869",
+          "name": "Saket JBlock",
+          "lat": 28.5196,
+          "lon": 77.2159
+        },
+        {
+          "id": "13857",
+          "name": "Ambedkar Nagar Sec-4 (Virat Cinema)",
+          "lat": 28.5238,
+          "lon": 77.238098
+        },
+        {
+          "id": "13554",
+          "name": "Ambedkar Nagar Sec- 5 (T)",
+          "lat": 28.52277,
+          "lon": 77.239037
+        },
+        {
+          "id": "14047",
+          "name": "Khanpur Ambedkar Nagar",
+          "lat": 28.51621073,
+          "lon": 77.22695847
+        },
+        {
+          "id": "13811",
+          "name": "Saket Terminal",
+          "lat": 28.5228,
+          "lon": 77.216499
+        },
+        {
+          "id": "15958",
+          "name": "Saket District Centre",
+          "lat": 28.526527,
+          "lon": 77.215614
+        },
+        {
+          "id": "13812",
+          "name": "Saket M-Block",
+          "lat": 28.528099,
+          "lon": 77.215103
+        },
+        {
+          "id": "13868",
+          "name": "Saket M-Block",
+          "lat": 28.5285,
+          "lon": 77.215202
+        }
+      ]
+    },
+    {
+      "hub_id": 4,
+      "hub_name": "Hauz Khas / Green Park",
+      "center": [
+        28.559064210602408,
+        77.21043427566265
+      ],
+      "radius": 3418,
+      "stop_count": 83,
+      "stops_assigned": [
+        "Andrews Ganj",
+        "South Extension",
+        "IIT Gate",
+        "Panchsheel Club / Sarvpriya Vihar",
+        "Green Park",
+        "Hauz Khas",
+        "IIT Gate",
+        "IIT Gate",
+        "IIT Gate",
+        "IIT Gate (Aurobindo Marg)",
+        "Hauz Khas",
+        "Green Park",
+        "South Extension",
+        "South Extension",
+        "Andrews Ganj",
+        "Defence Colony (Lajpat Nagar Mtr Stn)",
+        "Siri Fort Road",
+        "Andrews Ganj Shiv Mandir / Ansal Plaza",
+        "Khel Gaon / Siri Fort Road",
+        "Panchsheel Club",
+        "Hauz Khas Terminal",
+        "Panchsheel Club (Sarv Priya Vihar)",
+        "IIT Gate",
+        "Panchsheel Club",
+        "Andrews Ganj Shiv Mandir / Ansal Plaza",
+        "Panchsheel Club",
+        "Siri Fort Road",
+        "Panchsheel Enclave",
+        "Panchsheel Club",
+        "Andrews Ganj",
+        "Sarojini Nagar Market (B H Singh Marg)",
+        "South Extension",
+        "South Extension",
+        "HAUZ KHAS TERMINAL",
+        "Hauz Khas",
+        "Green Park",
+        "Hauz Khas",
+        "Andrews Ganj",
+        "Andrews Ganj Shiv Mandir / Ansal Plaza",
+        "Khel Gaon / Siri Fort Road",
+        "Panchsheel Club",
+        "Defence Colony (Lajpat Nagar Mtr Stn)",
+        "moolchand hospital",
+        "Siri Fort Road",
+        "IIT Gate",
+        "Panchsheel Club / Sarvpriya Vihar",
+        "Police Station Sarojini Nagar",
+        "AB Block Sarojini Nagar",
+        "PS Sarojini Nagar",
+        "AB Block Sarojini Nagar",
+        "Green Park",
+        "IIT Gate",
+        "South Extension",
+        "IIT Gate (Aurobindo Marg)",
+        "Panchsheel Club (Sarv Priya Vihar)",
+        "IIT Gate",
+        "Sarojini Nagar Market (B H Singh Marg)",
+        "Safdarjung Terminal",
+        "Siri Fort Road",
+        "Andrews Ganj",
+        "South Extension-2",
+        "Sarojini Nagar Market",
+        "IIT Gate",
+        "Panchsheel Club",
+        "Andrews Ganj Shiv Mandir / Ansal Plaza",
+        "IIT Gate",
+        "Sarojini Nagar Market",
+        "Hauz Khas Terminal",
+        "AB Block Sarojini Nagar",
+        "PS Sarojini Nagar",
+        "Sarojini Nagar Market",
+        "Sarojini Nagar Market (B H Singh Marg)",
+        "IIT Gate",
+        "IIT Gate",
+        "Safdarjung Terminal",
+        "Sarojini Nagar Market (B H Singh Marg)",
+        "Sarojini Nagar Market",
+        "Police Station Sarojini Nagar",
+        "AB Block Sarojini Nagar",
+        "Safdarjung Terminal",
+        "Moolchand Hospital",
+        "Siri Fort Road",
+        "IIT Gate"
+      ],
+      "stops": [
+        {
+          "id": "1708",
+          "name": "Andrews Ganj",
+          "lat": 28.566027,
+          "lon": 77.229627
+        },
+        {
+          "id": "1709",
+          "name": "South Extension",
+          "lat": 28.568367,
+          "lon": 77.22315
+        },
+        {
+          "id": "1015",
+          "name": "IIT Gate",
+          "lat": 28.543571,
+          "lon": 77.20071
+        },
+        {
+          "id": "850",
+          "name": "Panchsheel Club / Sarvpriya Vihar",
+          "lat": 28.543924,
+          "lon": 77.205014
+        },
+        {
+          "id": "846",
+          "name": "Green Park",
+          "lat": 28.5572,
+          "lon": 77.2068
+        },
+        {
+          "id": "847",
+          "name": "Hauz Khas",
+          "lat": 28.5529,
+          "lon": 77.2051
+        },
+        {
+          "id": "849",
+          "name": "IIT Gate",
+          "lat": 28.5462,
+          "lon": 77.2025
+        },
+        {
+          "id": "3741",
+          "name": "IIT Gate",
+          "lat": 28.546098,
+          "lon": 77.195698
+        },
+        {
+          "id": "1068",
+          "name": "IIT Gate",
+          "lat": 28.545957,
+          "lon": 77.196984
+        },
+        {
+          "id": "1016",
+          "name": "IIT Gate (Aurobindo Marg)",
+          "lat": 28.54585,
+          "lon": 77.201967
+        },
+        {
+          "id": "1018",
+          "name": "Hauz Khas",
+          "lat": 28.553,
+          "lon": 77.2049
+        },
+        {
+          "id": "1019",
+          "name": "Green Park",
+          "lat": 28.558583,
+          "lon": 77.206733
+        },
+        {
+          "id": "1406",
+          "name": "South Extension",
+          "lat": 28.569014,
+          "lon": 77.216908
+        },
+        {
+          "id": "1407",
+          "name": "South Extension",
+          "lat": 28.568824,
+          "lon": 77.220684
+        },
+        {
+          "id": "456",
+          "name": "Andrews Ganj",
+          "lat": 28.565987,
+          "lon": 77.230567
+        },
+        {
+          "id": "1509",
+          "name": "Defence Colony (Lajpat Nagar Mtr Stn)",
+          "lat": 28.573217,
+          "lon": 77.237783
+        },
+        {
+          "id": "3095",
+          "name": "Siri Fort Road",
+          "lat": 28.55322825,
+          "lon": 77.22833998
+        },
+        {
+          "id": "4035",
+          "name": "Andrews Ganj Shiv Mandir / Ansal Plaza",
+          "lat": 28.565333,
+          "lon": 77.224667
+        },
+        {
+          "id": "4040",
+          "name": "Khel Gaon / Siri Fort Road",
+          "lat": 28.5507,
+          "lon": 77.210817
+        },
+        {
+          "id": "4042",
+          "name": "Panchsheel Club",
+          "lat": 28.546,
+          "lon": 77.2093
+        },
+        {
+          "id": "4356",
+          "name": "Hauz Khas Terminal",
+          "lat": 28.5433891,
+          "lon": 77.2075401
+        },
+        {
+          "id": "1809",
+          "name": "Panchsheel Club (Sarv Priya Vihar)",
+          "lat": 28.54372,
+          "lon": 77.205142
+        },
+        {
+          "id": "4258",
+          "name": "IIT Gate",
+          "lat": 28.542778,
+          "lon": 77.200665
+        },
+        {
+          "id": "2782",
+          "name": "Panchsheel Club",
+          "lat": 28.544567,
+          "lon": 77.208833
+        },
+        {
+          "id": "2788",
+          "name": "Andrews Ganj Shiv Mandir / Ansal Plaza",
+          "lat": 28.56545,
+          "lon": 77.2245
+        },
+        {
+          "id": "4369",
+          "name": "Panchsheel Club",
+          "lat": 28.543236,
+          "lon": 77.213571
+        },
+        {
+          "id": "3389",
+          "name": "Siri Fort Road",
+          "lat": 28.55281904,
+          "lon": 77.22796341
+        },
+        {
+          "id": "1808",
+          "name": "Panchsheel Enclave",
+          "lat": 28.5432641,
+          "lon": 77.2098923
+        },
+        {
+          "id": "1225",
+          "name": "Panchsheel Club",
+          "lat": 28.543183,
+          "lon": 77.213617
+        },
+        {
+          "id": "10420",
+          "name": "Andrews Ganj",
+          "lat": 28.565987,
+          "lon": 77.230567
+        },
+        {
+          "id": "13960",
+          "name": "Sarojini Nagar Market (B H Singh Marg)",
+          "lat": 28.5795469,
+          "lon": 77.1964554
+        },
+        {
+          "id": "11295",
+          "name": "South Extension",
+          "lat": 28.569014,
+          "lon": 77.216908
+        },
+        {
+          "id": "11296",
+          "name": "South Extension",
+          "lat": 28.568824,
+          "lon": 77.220684
+        },
+        {
+          "id": "14465",
+          "name": "HAUZ KHAS TERMINAL",
+          "lat": 28.546167,
+          "lon": 77.19558
+        },
+        {
+          "id": "10951",
+          "name": "Hauz Khas",
+          "lat": 28.553,
+          "lon": 77.2049
+        },
+        {
+          "id": "10952",
+          "name": "Green Park",
+          "lat": 28.558583,
+          "lon": 77.206733
+        },
+        {
+          "id": "10791",
+          "name": "Hauz Khas",
+          "lat": 28.5529,
+          "lon": 77.2051
+        },
+        {
+          "id": "14508",
+          "name": "Andrews Ganj",
+          "lat": 28.565968,
+          "lon": 77.230598
+        },
+        {
+          "id": "13421",
+          "name": "Andrews Ganj Shiv Mandir / Ansal Plaza",
+          "lat": 28.565333,
+          "lon": 77.224667
+        },
+        {
+          "id": "13426",
+          "name": "Khel Gaon / Siri Fort Road",
+          "lat": 28.5507,
+          "lon": 77.210817
+        },
+        {
+          "id": "13428",
+          "name": "Panchsheel Club",
+          "lat": 28.546,
+          "lon": 77.2093
+        },
+        {
+          "id": "11395",
+          "name": "Defence Colony (Lajpat Nagar Mtr Stn)",
+          "lat": 28.573217,
+          "lon": 77.237783
+        },
+        {
+          "id": "14537",
+          "name": "moolchand hospital",
+          "lat": 28.56555,
+          "lon": 77.235153
+        },
+        {
+          "id": "12756",
+          "name": "Siri Fort Road",
+          "lat": 28.55322825,
+          "lon": 77.22833998
+        },
+        {
+          "id": "11000",
+          "name": "IIT Gate",
+          "lat": 28.545957,
+          "lon": 77.196984
+        },
+        {
+          "id": "10794",
+          "name": "Panchsheel Club / Sarvpriya Vihar",
+          "lat": 28.543924,
+          "lon": 77.205014
+        },
+        {
+          "id": "13537",
+          "name": "Police Station Sarojini Nagar",
+          "lat": 28.575489,
+          "lon": 77.199081
+        },
+        {
+          "id": "11665",
+          "name": "AB Block Sarojini Nagar",
+          "lat": 28.570583,
+          "lon": 77.199117
+        },
+        {
+          "id": "11666",
+          "name": "PS Sarojini Nagar",
+          "lat": 28.5752,
+          "lon": 77.199017
+        },
+        {
+          "id": "13538",
+          "name": "AB Block Sarojini Nagar",
+          "lat": 28.57125,
+          "lon": 77.199283
+        },
+        {
+          "id": "10790",
+          "name": "Green Park",
+          "lat": 28.5572,
+          "lon": 77.2068
+        },
+        {
+          "id": "10793",
+          "name": "IIT Gate",
+          "lat": 28.5462,
+          "lon": 77.2025
+        },
+        {
+          "id": "11571",
+          "name": "South Extension",
+          "lat": 28.568367,
+          "lon": 77.22315
+        },
+        {
+          "id": "10949",
+          "name": "IIT Gate (Aurobindo Marg)",
+          "lat": 28.54585,
+          "lon": 77.201967
+        },
+        {
+          "id": "11663",
+          "name": "Panchsheel Club (Sarv Priya Vihar)",
+          "lat": 28.54372,
+          "lon": 77.205142
+        },
+        {
+          "id": "13573",
+          "name": "IIT Gate",
+          "lat": 28.542778,
+          "lon": 77.200665
+        },
+        {
+          "id": "13908",
+          "name": "Sarojini Nagar Market (B H Singh Marg)",
+          "lat": 28.5797924,
+          "lon": 77.1978464
+        },
+        {
+          "id": "14633",
+          "name": "Safdarjung Terminal",
+          "lat": 28.576923,
+          "lon": 77.210373
+        },
+        {
+          "id": "12973",
+          "name": "Siri Fort Road",
+          "lat": 28.55281904,
+          "lon": 77.22796341
+        },
+        {
+          "id": "11570",
+          "name": "Andrews Ganj",
+          "lat": 28.566027,
+          "lon": 77.229627
+        },
+        {
+          "id": "14716",
+          "name": "South Extension-2",
+          "lat": 28.568226,
+          "lon": 77.223228
+        },
+        {
+          "id": "14720",
+          "name": "Sarojini Nagar Market",
+          "lat": 28.57795,
+          "lon": 77.198959
+        },
+        {
+          "id": "10948",
+          "name": "IIT Gate",
+          "lat": 28.543571,
+          "lon": 77.20071
+        },
+        {
+          "id": "12497",
+          "name": "Panchsheel Club",
+          "lat": 28.544567,
+          "lon": 77.208833
+        },
+        {
+          "id": "12503",
+          "name": "Andrews Ganj Shiv Mandir / Ansal Plaza",
+          "lat": 28.56545,
+          "lon": 77.2245
+        },
+        {
+          "id": "13237",
+          "name": "IIT Gate",
+          "lat": 28.546098,
+          "lon": 77.195698
+        },
+        {
+          "id": "11667",
+          "name": "Sarojini Nagar Market",
+          "lat": 28.5776,
+          "lon": 77.198917
+        },
+        {
+          "id": "13622",
+          "name": "Hauz Khas Terminal",
+          "lat": 28.5433891,
+          "lon": 77.2075401
+        },
+        {
+          "id": "1811",
+          "name": "AB Block Sarojini Nagar",
+          "lat": 28.570583,
+          "lon": 77.199117
+        },
+        {
+          "id": "1812",
+          "name": "PS Sarojini Nagar",
+          "lat": 28.5752,
+          "lon": 77.199017
+        },
+        {
+          "id": "1813",
+          "name": "Sarojini Nagar Market",
+          "lat": 28.5776,
+          "lon": 77.198917
+        },
+        {
+          "id": "5076",
+          "name": "Sarojini Nagar Market (B H Singh Marg)",
+          "lat": 28.5795469,
+          "lon": 77.1964554
+        },
+        {
+          "id": "4589",
+          "name": "IIT Gate",
+          "lat": 28.5428,
+          "lon": 77.2006
+        },
+        {
+          "id": "4368",
+          "name": "IIT Gate",
+          "lat": 28.5439,
+          "lon": 77.2009
+        },
+        {
+          "id": "4744",
+          "name": "Safdarjung Terminal",
+          "lat": 28.57975,
+          "lon": 77.212833
+        },
+        {
+          "id": "4966",
+          "name": "Sarojini Nagar Market (B H Singh Marg)",
+          "lat": 28.5797924,
+          "lon": 77.1978464
+        },
+        {
+          "id": "2958",
+          "name": "Sarojini Nagar Market",
+          "lat": 28.577917,
+          "lon": 77.198967
+        },
+        {
+          "id": "4211",
+          "name": "Police Station Sarojini Nagar",
+          "lat": 28.575489,
+          "lon": 77.199081
+        },
+        {
+          "id": "4212",
+          "name": "AB Block Sarojini Nagar",
+          "lat": 28.57125,
+          "lon": 77.199283
+        },
+        {
+          "id": "13815",
+          "name": "Safdarjung Terminal",
+          "lat": 28.57975,
+          "lon": 77.212833
+        },
+        {
+          "id": "15763",
+          "name": "Moolchand Hospital",
+          "lat": 28.565117,
+          "lon": 77.235725
+        },
+        {
+          "id": "13856",
+          "name": "Siri Fort Road",
+          "lat": 28.554399,
+          "lon": 77.227097
+        },
+        {
+          "id": "13631",
+          "name": "IIT Gate",
+          "lat": 28.5439,
+          "lon": 77.2009
+        }
+      ]
+    },
+    {
+      "hub_id": 5,
+      "hub_name": "Vasant Kunj / Mehrauli",
+      "center": [
+        28.52576554967213,
+        77.15832178557378
+      ],
+      "radius": 3527,
+      "stop_count": 61,
+      "stops_assigned": [
+        "Mehrauli Terminal",
+        "Mehrauli Terminal",
+        "Vasant Kunj sec A pkt B/C",
+        "Vasant Kunj Sec-A ILBS",
+        "Vasant Kunj Sec-D/3-4",
+        "Vasant Kunj Sec-B165",
+        "Vasant Kunj Sec-C8",
+        "Sec E Pkt- 2 Vasant Kunj",
+        "SecE-2 Pkt 12 Vasant Kunj",
+        "Vasant Kunj Sec-C80",
+        "Kathuria Public School/Vasant Kunj D-7",
+        "Vasant Kunj Sec-B73",
+        "Vasant Kunj Sec-D/3-4",
+        "Vasant Kunj Sec-A",
+        "Vasant Kunj Sec-A  Pkt - B/C",
+        "Vasant Kunj Sec A Pkt B/C",
+        "Mehrauli",
+        "Mehrauli Terminal",
+        "Mehrauli",
+        "Mehrauli Terminal",
+        "Sec-A Vasant Kunj",
+        "Vasant Kunj Terminal",
+        "Vasant Kunj Sec-D/3-4",
+        "Vasant Kunj Sec-B165",
+        "Vasant Kunj Sec-C8",
+        "Vasant Kunj Sec-A ILBS",
+        "Vasant Kunj Sec-A",
+        "Vasant Kunj sec A pkt B/C",
+        "B 10/11 Vasant Kunj",
+        "B-8 Vasant Kunj",
+        "B-3 Vasant Kunj",
+        "B82 Vasant Kunj Kendriya Vidhyalaya",
+        "Vasant Kunj Sec-D/3-4",
+        "Vasant Kunj Sec-A",
+        "B 3 Vasant Kunj/Central School)",
+        "B 8 Vasant Kunj",
+        "C 9 Vasant Kunj",
+        "Vasant Kunj Sec-C80",
+        "Kathuria Public School/Vasant Kunj D-7",
+        "Vasant Kunj Sec-B73",
+        "Vasant Kunj Sec-A  Pkt - B/C",
+        "B- 8-9 (GOYANK SCHOOL) VASANT KUNJ",
+        "B-11 Sec vasant Kunj",
+        "Vasant Kunj Sec-C-8",
+        "SecE-2 Pkt 12 Vasant Kunj",
+        "Institutional Area Vasant Kunj",
+        "B-II Vasant Kunj",
+        "Vasant Kunj 8 - 7",
+        "B33 Vasant Kunj Kendriya Vidhyalaya",
+        "Vasant Kunj 8-7",
+        "Vasant Kunj Sec-B",
+        "Institutional Area Vasant Kunj",
+        "C-9 Vasant Kunj",
+        "Vasant Kunj Sec-B",
+        "Vasant Kunj 8 - 7",
+        "B33 Vasant Kunj Kendriya Vidhyalaya",
+        "B82 Vasant Kunj Kendriya Vidhyalaya",
+        "Vasant Kunj 8-7",
+        "C-9 Vasant Kunj",
+        "Vasant Kunj Enclave B Block",
+        "B-3 Vasant Kunj"
+      ],
+      "stops": [
+        {
+          "id": "3706",
+          "name": "Mehrauli Terminal",
+          "lat": 28.52182294,
+          "lon": 77.18341792
+        },
+        {
+          "id": "2828",
+          "name": "Mehrauli Terminal",
+          "lat": 28.52131611,
+          "lon": 77.18304673
+        },
+        {
+          "id": "2496",
+          "name": "Vasant Kunj sec A pkt B/C",
+          "lat": 28.510335,
+          "lon": 77.169761
+        },
+        {
+          "id": "2497",
+          "name": "Vasant Kunj Sec-A ILBS",
+          "lat": 28.511635,
+          "lon": 77.1666
+        },
+        {
+          "id": "2499",
+          "name": "Vasant Kunj Sec-D/3-4",
+          "lat": 28.516848,
+          "lon": 77.16131
+        },
+        {
+          "id": "2500",
+          "name": "Vasant Kunj Sec-B165",
+          "lat": 28.522156,
+          "lon": 77.157576
+        },
+        {
+          "id": "2505",
+          "name": "Vasant Kunj Sec-C8",
+          "lat": 28.536742,
+          "lon": 77.139956
+        },
+        {
+          "id": "4473",
+          "name": "Sec E Pkt- 2 Vasant Kunj",
+          "lat": 28.540831,
+          "lon": 77.130344
+        },
+        {
+          "id": "3689",
+          "name": "SecE-2 Pkt 12 Vasant Kunj",
+          "lat": 28.540177,
+          "lon": 77.131068
+        },
+        {
+          "id": "3691",
+          "name": "Vasant Kunj Sec-C80",
+          "lat": 28.53678,
+          "lon": 77.140106
+        },
+        {
+          "id": "3693",
+          "name": "Kathuria Public School/Vasant Kunj D-7",
+          "lat": 28.531059,
+          "lon": 77.146484
+        },
+        {
+          "id": "3695",
+          "name": "Vasant Kunj Sec-B73",
+          "lat": 28.522576,
+          "lon": 77.157398
+        },
+        {
+          "id": "3696",
+          "name": "Vasant Kunj Sec-D/3-4",
+          "lat": 28.5169,
+          "lon": 77.16152
+        },
+        {
+          "id": "3698",
+          "name": "Vasant Kunj Sec-A",
+          "lat": 28.511783,
+          "lon": 77.166724
+        },
+        {
+          "id": "3699",
+          "name": "Vasant Kunj Sec-A  Pkt - B/C",
+          "lat": 28.510465,
+          "lon": 77.166724
+        },
+        {
+          "id": "22545",
+          "name": "Vasant Kunj Sec A Pkt B/C",
+          "lat": 28.510465,
+          "lon": 77.170272
+        },
+        {
+          "id": "14153",
+          "name": "Mehrauli",
+          "lat": 28.526476,
+          "lon": 77.187485
+        },
+        {
+          "id": "13210",
+          "name": "Mehrauli Terminal",
+          "lat": 28.52182294,
+          "lon": 77.18341792
+        },
+        {
+          "id": "14545",
+          "name": "Mehrauli",
+          "lat": 28.526716,
+          "lon": 77.186378
+        },
+        {
+          "id": "12534",
+          "name": "Mehrauli Terminal",
+          "lat": 28.52131611,
+          "lon": 77.18304673
+        },
+        {
+          "id": "14678",
+          "name": "Sec-A Vasant Kunj",
+          "lat": 28.511425,
+          "lon": 77.166786
+        },
+        {
+          "id": "14679",
+          "name": "Vasant Kunj Terminal",
+          "lat": 28.51276,
+          "lon": 77.165657
+        },
+        {
+          "id": "12263",
+          "name": "Vasant Kunj Sec-D/3-4",
+          "lat": 28.516848,
+          "lon": 77.16131
+        },
+        {
+          "id": "12264",
+          "name": "Vasant Kunj Sec-B165",
+          "lat": 28.522156,
+          "lon": 77.157576
+        },
+        {
+          "id": "12269",
+          "name": "Vasant Kunj Sec-C8",
+          "lat": 28.536742,
+          "lon": 77.139956
+        },
+        {
+          "id": "12261",
+          "name": "Vasant Kunj Sec-A ILBS",
+          "lat": 28.511635,
+          "lon": 77.1666
+        },
+        {
+          "id": "14685",
+          "name": "Vasant Kunj Sec-A",
+          "lat": 28.511801,
+          "lon": 77.166679
+        },
+        {
+          "id": "12260",
+          "name": "Vasant Kunj sec A pkt B/C",
+          "lat": 28.510335,
+          "lon": 77.169761
+        },
+        {
+          "id": "14769",
+          "name": "B 10/11 Vasant Kunj",
+          "lat": 28.53256,
+          "lon": 77.150879
+        },
+        {
+          "id": "14055",
+          "name": "B-8 Vasant Kunj",
+          "lat": 28.5287,
+          "lon": 77.157402
+        },
+        {
+          "id": "22727",
+          "name": "B-3 Vasant Kunj",
+          "lat": 28.524799,
+          "lon": 77.1651
+        },
+        {
+          "id": "13912",
+          "name": "B82 Vasant Kunj Kendriya Vidhyalaya",
+          "lat": 28.52446,
+          "lon": 77.165662
+        },
+        {
+          "id": "13200",
+          "name": "Vasant Kunj Sec-D/3-4",
+          "lat": 28.5169,
+          "lon": 77.16152
+        },
+        {
+          "id": "13202",
+          "name": "Vasant Kunj Sec-A",
+          "lat": 28.511783,
+          "lon": 77.166724
+        },
+        {
+          "id": "14773",
+          "name": "B 3 Vasant Kunj/Central School)",
+          "lat": 28.524454,
+          "lon": 77.165298
+        },
+        {
+          "id": "14771",
+          "name": "B 8 Vasant Kunj",
+          "lat": 28.529015,
+          "lon": 77.157768
+        },
+        {
+          "id": "14781",
+          "name": "C 9 Vasant Kunj",
+          "lat": 28.53768,
+          "lon": 77.14296
+        },
+        {
+          "id": "13195",
+          "name": "Vasant Kunj Sec-C80",
+          "lat": 28.53678,
+          "lon": 77.140106
+        },
+        {
+          "id": "13197",
+          "name": "Kathuria Public School/Vasant Kunj D-7",
+          "lat": 28.531059,
+          "lon": 77.146484
+        },
+        {
+          "id": "13199",
+          "name": "Vasant Kunj Sec-B73",
+          "lat": 28.522576,
+          "lon": 77.157398
+        },
+        {
+          "id": "13203",
+          "name": "Vasant Kunj Sec-A  Pkt - B/C",
+          "lat": 28.510465,
+          "lon": 77.166724
+        },
+        {
+          "id": "15143",
+          "name": "B- 8-9 (GOYANK SCHOOL) VASANT KUNJ",
+          "lat": 28.530115,
+          "lon": 77.155731
+        },
+        {
+          "id": "15348",
+          "name": "B-11 Sec vasant Kunj",
+          "lat": 28.532644,
+          "lon": 77.150703
+        },
+        {
+          "id": "15370",
+          "name": "Vasant Kunj Sec-C-8",
+          "lat": 28.536734,
+          "lon": 77.140137
+        },
+        {
+          "id": "13193",
+          "name": "SecE-2 Pkt 12 Vasant Kunj",
+          "lat": 28.540177,
+          "lon": 77.131068
+        },
+        {
+          "id": "13894",
+          "name": "Institutional Area Vasant Kunj",
+          "lat": 28.541632,
+          "lon": 77.147911
+        },
+        {
+          "id": "13895",
+          "name": "B-II Vasant Kunj",
+          "lat": 28.533094,
+          "lon": 77.151962
+        },
+        {
+          "id": "13898",
+          "name": "Vasant Kunj 8 - 7",
+          "lat": 28.528725,
+          "lon": 77.157441
+        },
+        {
+          "id": "13900",
+          "name": "B33 Vasant Kunj Kendriya Vidhyalaya",
+          "lat": 28.524533,
+          "lon": 77.165667
+        },
+        {
+          "id": "13914",
+          "name": "Vasant Kunj 8-7",
+          "lat": 28.528836,
+          "lon": 77.157611
+        },
+        {
+          "id": "13917",
+          "name": "Vasant Kunj Sec-B",
+          "lat": 28.533083,
+          "lon": 77.15194
+        },
+        {
+          "id": "13918",
+          "name": "Institutional Area Vasant Kunj",
+          "lat": 28.541786,
+          "lon": 77.147537
+        },
+        {
+          "id": "22579",
+          "name": "C-9 Vasant Kunj",
+          "lat": 28.5377782,
+          "lon": 77.14306102
+        },
+        {
+          "id": "4981",
+          "name": "Vasant Kunj Sec-B",
+          "lat": 28.533083,
+          "lon": 77.15194
+        },
+        {
+          "id": "4952",
+          "name": "Vasant Kunj 8 - 7",
+          "lat": 28.528725,
+          "lon": 77.157441
+        },
+        {
+          "id": "4954",
+          "name": "B33 Vasant Kunj Kendriya Vidhyalaya",
+          "lat": 28.524533,
+          "lon": 77.165667
+        },
+        {
+          "id": "4976",
+          "name": "B82 Vasant Kunj Kendriya Vidhyalaya",
+          "lat": 28.52446,
+          "lon": 77.165662
+        },
+        {
+          "id": "4978",
+          "name": "Vasant Kunj 8-7",
+          "lat": 28.528836,
+          "lon": 77.157611
+        },
+        {
+          "id": "22672",
+          "name": "C-9 Vasant Kunj",
+          "lat": 28.53769823,
+          "lon": 77.1429036
+        },
+        {
+          "id": "16003",
+          "name": "Vasant Kunj Enclave B Block",
+          "lat": 28.537472,
+          "lon": 77.138947
+        },
+        {
+          "id": "14056",
+          "name": "B-3 Vasant Kunj",
+          "lat": 28.524599,
+          "lon": 77.165703
+        }
+      ]
+    },
+    {
+      "hub_id": 6,
+      "hub_name": "Okhla / Badarpur",
+      "center": [
+        28.526207773170732,
+        77.28991811707317
+      ],
+      "radius": 4133,
+      "stop_count": 41,
+      "stops_assigned": [
+        "Okhla Ph-I",
+        "ESI Hospital Okhla",
+        "Badarpur M B Road",
+        "Badarpur Border (T)",
+        "Okhla Extension (Abul Fazl Encalve)",
+        "Unani Hospital / Okhla Ext Thokar 3",
+        "Okhla Village",
+        "Okhla Village",
+        "Unani Hospital / Okhla Ext Thokar 3",
+        "Okhla Extension (Abul Fazl Encalve)",
+        "OKHLA DEPOT",
+        "Badarpur Village",
+        "Badarpur M B Road / Rajiv Gandhi Stadium",
+        "Okhla Phase 1",
+        "CRPF Camp Okhla Phase 1",
+        "Okhla Depot IV CWS II",
+        "Badarpur Village",
+        "CRPF Camp Okhla Phase 1",
+        "Badarpur Border (T)",
+        "Badarpur Village",
+        "Crown Plaza Okhla",
+        "Okhla More",
+        "Badarpur M B Road",
+        "ESI Hospital Okhla",
+        "Okhla Village",
+        "Unani Hospital / Okhla Ext Thokar 3",
+        "Okhla Extension (Abul Fazl Encalve)",
+        "Okhla Ext A Fe",
+        "Unani Hospital / Okhla Ext Thokar 3",
+        "Badarpur Village",
+        "D block Okhla Phase II",
+        "Okhla Ph-I",
+        "Okhla Extension (Abul Fazl Encalve)",
+        "Okhla Village",
+        "Badarpur M B Road / Rajiv Gandhi Stadium",
+        "okhla xing",
+        "CRPF Camp Okhla Phase 1",
+        "Okhla Phase 1",
+        "Badarpur Bordr",
+        "okhla crossing",
+        "Okhla more"
+      ],
+      "stops": [
+        {
+          "id": "474",
+          "name": "Okhla Ph-I",
+          "lat": 28.5203,
+          "lon": 77.2777
+        },
+        {
+          "id": "665",
+          "name": "ESI Hospital Okhla",
+          "lat": 28.51529,
+          "lon": 77.281062
+        },
+        {
+          "id": "481",
+          "name": "Badarpur M B Road",
+          "lat": 28.4995,
+          "lon": 77.299267
+        },
+        {
+          "id": "937",
+          "name": "Badarpur Border (T)",
+          "lat": 28.493092,
+          "lon": 77.303489
+        },
+        {
+          "id": "3322",
+          "name": "Okhla Extension (Abul Fazl Encalve)",
+          "lat": 28.5469,
+          "lon": 77.3066
+        },
+        {
+          "id": "1572",
+          "name": "Unani Hospital / Okhla Ext Thokar 3",
+          "lat": 28.558951,
+          "lon": 77.296058
+        },
+        {
+          "id": "1637",
+          "name": "Okhla Village",
+          "lat": 28.563423,
+          "lon": 77.291309
+        },
+        {
+          "id": "1799",
+          "name": "Okhla Village",
+          "lat": 28.563283,
+          "lon": 77.291386
+        },
+        {
+          "id": "1801",
+          "name": "Unani Hospital / Okhla Ext Thokar 3",
+          "lat": 28.55898,
+          "lon": 77.296216
+        },
+        {
+          "id": "2592",
+          "name": "Okhla Extension (Abul Fazl Encalve)",
+          "lat": 28.54651,
+          "lon": 77.307126
+        },
+        {
+          "id": "2112",
+          "name": "OKHLA DEPOT",
+          "lat": 28.5187038,
+          "lon": 77.2851174
+        },
+        {
+          "id": "2687",
+          "name": "Badarpur Village",
+          "lat": 28.502109,
+          "lon": 77.300236
+        },
+        {
+          "id": "939",
+          "name": "Badarpur M B Road / Rajiv Gandhi Stadium",
+          "lat": 28.499178,
+          "lon": 77.299004
+        },
+        {
+          "id": "2115",
+          "name": "Okhla Phase 1",
+          "lat": 28.520517,
+          "lon": 77.277267
+        },
+        {
+          "id": "2119",
+          "name": "CRPF Camp Okhla Phase 1",
+          "lat": 28.52855,
+          "lon": 77.270367
+        },
+        {
+          "id": "667",
+          "name": "Okhla Depot IV CWS II",
+          "lat": 28.5187039,
+          "lon": 77.2851174
+        },
+        {
+          "id": "2416",
+          "name": "Badarpur Village",
+          "lat": 28.502051,
+          "lon": 77.300104
+        },
+        {
+          "id": "1568",
+          "name": "CRPF Camp Okhla Phase 1",
+          "lat": 28.528783,
+          "lon": 77.270333
+        },
+        {
+          "id": "10875",
+          "name": "Badarpur Border (T)",
+          "lat": 28.493092,
+          "lon": 77.303489
+        },
+        {
+          "id": "12195",
+          "name": "Badarpur Village",
+          "lat": 28.502051,
+          "lon": 77.300104
+        },
+        {
+          "id": "14085",
+          "name": "Crown Plaza Okhla",
+          "lat": 28.529608,
+          "lon": 77.272423
+        },
+        {
+          "id": "14163",
+          "name": "Okhla More",
+          "lat": 28.5054,
+          "lon": 77.277122
+        },
+        {
+          "id": "10444",
+          "name": "Badarpur M B Road",
+          "lat": 28.4995,
+          "lon": 77.299267
+        },
+        {
+          "id": "10621",
+          "name": "ESI Hospital Okhla",
+          "lat": 28.51529,
+          "lon": 77.281062
+        },
+        {
+          "id": "11654",
+          "name": "Okhla Village",
+          "lat": 28.563283,
+          "lon": 77.291386
+        },
+        {
+          "id": "11452",
+          "name": "Unani Hospital / Okhla Ext Thokar 3",
+          "lat": 28.558951,
+          "lon": 77.296058
+        },
+        {
+          "id": "12339",
+          "name": "Okhla Extension (Abul Fazl Encalve)",
+          "lat": 28.54651,
+          "lon": 77.307126
+        },
+        {
+          "id": "14526",
+          "name": "Okhla Ext A Fe",
+          "lat": 28.546602,
+          "lon": 77.306915
+        },
+        {
+          "id": "11656",
+          "name": "Unani Hospital / Okhla Ext Thokar 3",
+          "lat": 28.55898,
+          "lon": 77.296216
+        },
+        {
+          "id": "12416",
+          "name": "Badarpur Village",
+          "lat": 28.502109,
+          "lon": 77.300236
+        },
+        {
+          "id": "14549",
+          "name": "D block Okhla Phase II",
+          "lat": 28.534008,
+          "lon": 77.275116
+        },
+        {
+          "id": "10438",
+          "name": "Okhla Ph-I",
+          "lat": 28.5203,
+          "lon": 77.2777
+        },
+        {
+          "id": "12917",
+          "name": "Okhla Extension (Abul Fazl Encalve)",
+          "lat": 28.5469,
+          "lon": 77.3066
+        },
+        {
+          "id": "11507",
+          "name": "Okhla Village",
+          "lat": 28.563423,
+          "lon": 77.291309
+        },
+        {
+          "id": "10877",
+          "name": "Badarpur M B Road / Rajiv Gandhi Stadium",
+          "lat": 28.499178,
+          "lon": 77.299004
+        },
+        {
+          "id": "14627",
+          "name": "okhla xing",
+          "lat": 28.507217,
+          "lon": 77.278915
+        },
+        {
+          "id": "11923",
+          "name": "CRPF Camp Okhla Phase 1",
+          "lat": 28.52855,
+          "lon": 77.270367
+        },
+        {
+          "id": "11919",
+          "name": "Okhla Phase 1",
+          "lat": 28.520517,
+          "lon": 77.277267
+        },
+        {
+          "id": "15186",
+          "name": "Badarpur Bordr",
+          "lat": 28.535963,
+          "lon": 77.284966
+        },
+        {
+          "id": "15301",
+          "name": "okhla crossing",
+          "lat": 28.507135,
+          "lon": 77.279121
+        },
+        {
+          "id": "15576",
+          "name": "Okhla more",
+          "lat": 28.505127,
+          "lon": 77.277115
+        }
+      ]
+    },
+    {
+      "hub_id": 7,
+      "hub_name": "Rewla Khanpur",
+      "center": [
+        28.573485912666666,
+        77.00260162866667
+      ],
+      "radius": 7274,
+      "stop_count": 15,
+      "stops_assigned": [
+        "Rewla Khanpur Crossing",
+        "Purani Basti Rewla Khanpur",
+        "Rewla Khanpur Depot",
+        "Munirka Flats (Dwarka)",
+        "Munirka Flats (Dwarka)",
+        "Rewla Khanpur Depot",
+        "Purani Basti Rewla Khanpur",
+        "Rewla Khanpur Crossing",
+        "Rewla Khanpur Village",
+        "Rewla Khanpur Village",
+        "Rewla Khanpur Crossing",
+        "Munirka Flats (Dwarka)",
+        "Munirka Flats (Dwarka)",
+        "Purani Basti Rewla Khanpur",
+        "Purani Basti Rewla Khanpur"
+      ],
+      "stops": [
+        {
+          "id": "3106",
+          "name": "Rewla Khanpur Crossing",
+          "lat": 28.572151,
+          "lon": 76.980825
+        },
+        {
+          "id": "571",
+          "name": "Purani Basti Rewla Khanpur",
+          "lat": 28.569584,
+          "lon": 76.977685
+        },
+        {
+          "id": "572",
+          "name": "Rewla Khanpur Depot",
+          "lat": 28.56867407,
+          "lon": 76.97671441
+        },
+        {
+          "id": "2656",
+          "name": "Munirka Flats (Dwarka)",
+          "lat": 28.58374,
+          "lon": 77.06733
+        },
+        {
+          "id": "611",
+          "name": "Munirka Flats (Dwarka)",
+          "lat": 28.58367,
+          "lon": 77.06701
+        },
+        {
+          "id": "1175",
+          "name": "Rewla Khanpur Depot",
+          "lat": 28.56890762,
+          "lon": 76.97642902
+        },
+        {
+          "id": "1965",
+          "name": "Purani Basti Rewla Khanpur",
+          "lat": 28.569594,
+          "lon": 76.977464
+        },
+        {
+          "id": "570",
+          "name": "Rewla Khanpur Crossing",
+          "lat": 28.572355,
+          "lon": 76.980956
+        },
+        {
+          "id": "2213",
+          "name": "Rewla Khanpur Village",
+          "lat": 28.567358,
+          "lon": 76.982136
+        },
+        {
+          "id": "3105",
+          "name": "Rewla Khanpur Village",
+          "lat": 28.567312,
+          "lon": 76.98203
+        },
+        {
+          "id": "10528",
+          "name": "Rewla Khanpur Crossing",
+          "lat": 28.572355,
+          "lon": 76.980956
+        },
+        {
+          "id": "10567",
+          "name": "Munirka Flats (Dwarka)",
+          "lat": 28.58367,
+          "lon": 77.06701
+        },
+        {
+          "id": "12388",
+          "name": "Munirka Flats (Dwarka)",
+          "lat": 28.58374,
+          "lon": 77.06733
+        },
+        {
+          "id": "11806",
+          "name": "Purani Basti Rewla Khanpur",
+          "lat": 28.569594,
+          "lon": 76.977464
+        },
+        {
+          "id": "10529",
+          "name": "Purani Basti Rewla Khanpur",
+          "lat": 28.569584,
+          "lon": 76.977685
+        }
+      ]
+    }
+  ],
+  "total_stops": 510,
+  "k": 7
+}

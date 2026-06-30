@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EAZYBUS — Smart Bus Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap" rel="stylesheet"/>
+  <style>* { font-family: 'Open Sans', sans-serif; font-weight: 600; }
+  .logo-row { width: 100%; max-width: 780px; display: flex; justify-content: flex-start; margin-bottom: 24px; }
+  .logo-row .logo-wrap { margin-bottom: 0; }
+  </style>
+  <link rel="stylesheet" href="/static/css/loginstyle.css"/>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <header class="header">
+    <div class="logo-row">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg>
+        </div>
+        <div class="logo-text">
+          <strong>EAZYBUS</strong>
+          <span>Delhi Transport Corporation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      System Online · South Delhi Network
+    </div>
+
+    <h1>Bus Management<br/><em>Command Center</em></h1>
+    <p class="subtitle">Automated bus scheduling and route management system</p>
+  </header>
+
+  <div class="cards">
+
+    <!-- Admin Card -->
+    <div class="card" id="adminCard" onclick="navigate('admin',event)">
+      <div class="card-ribbon"><span>Secure</span></div>
+      <div class="card-icon-wrap">
+        <div class="card-icon-bg"></div>
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4a3 3 0 110 6 3 3 0 010-6zm0 13c-2.5 0-4.71-1.28-6-3.22C6.03 13.36 9.13 12 12 12s5.97 1.36 6 2.78A7.32 7.32 0 0112 18z"/></svg>
+      </div>
+      <span class="card-tag">Administrator</span>
+      <h2>Admin Portal</h2>
+      <p>Full control over bus scheduling, route management, driver assignments, and system analytics.</p>
+      <div class="features">
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Duty Scheduling</div>
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Route Planning</div>
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Crew Management</div>
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>GIS Overlap</div>
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Analytics</div>
+      </div>
+      <button class="btn btn-primary">
+        <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 100 10A5 5 0 0012 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg>
+        Continue as Admin
+        <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <!-- User Card -->
+    <div class="card" id="userCard" onclick="navigate('user',event)">
+      <div class="card-icon-wrap">
+        <div class="card-icon-bg"></div>
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <span class="card-tag">Commuter</span>
+      <h2>User Portal</h2>
+      <p>Explore live bus routes, check schedules, find nearest stops, and plan your journey across South Delhi.</p>
+      <div class="features">
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Live Route Map</div>
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Stop Finder</div>
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Journey Planner</div>
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Bus Schedules</div>
+        <div class="feat-pill"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>Peak Hour Alerts</div>
+      </div>
+      <button class="btn btn-secondary">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+        Continue as User
+        <svg class="btn-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <div class="divider">
+    <span class="divider-line"></span>
+    <span class="divider-text">Secured Access</span>
+    <span class="divider-line"></span>
+  </div>
+
+  <p class="footer-note">EAZYBUS v1.0 &nbsp;·&nbsp; South Delhi Region &nbsp;·&nbsp; <a href="#">System Status</a></p>
+
+</div>
+
+<script src="/static/js/login.js"></script>
+</body>
+</html>

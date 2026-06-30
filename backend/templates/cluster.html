@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>South Delhi DTC — K-Means Live</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── THEME TOKENS ── */
+    :root {
+      --bg:        #E8E5DE;   /* warm beige page background — matches screenshot */
+      --surface:   #F0EDE6;   /* sidebar surface, slightly lighter */
+      --surface2:  #E2DED6;   /* depressed / input background */
+      --border:    rgba(60,50,40,0.12);
+      --border2:   rgba(60,50,40,0.20);
+      --text:      #1A1614;   /* near-black warm */
+      --text2:     #6B6259;   /* muted warm grey */
+      --text3:     #9C9088;   /* very muted */
+      --accent:    #D95B1A;   /* DTC orange — slightly darker for light bg */
+      --accent2:   #B84810;
+      --accentBg:  rgba(217,91,26,0.10);
+      --accentBdr: rgba(217,91,26,0.25);
+      --font:      'Open Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100vh; overflow: hidden; font-family: var(--font); background: var(--bg); color: var(--text); }
+    #layout { display: flex; height: 100vh; }
+
+    #sidebar {
+      width: 300px; min-width: 300px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      overflow: hidden; z-index: 10;
+      box-shadow: 2px 0 12px rgba(60,50,40,0.08);
+    }
+    .sidebar-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface);
+    }
+    .logo-box {
+      width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg,#D95B1A,#F07840);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(217,91,26,0.30);
+    }
+    .logo-box svg { width: 20px; height: 20px; fill:#fff; }
+    .hdr-title { font-family: var(--font); font-size:14px; font-weight:700; color: var(--text); }
+    .hdr-sub   { font-size:10px; color: var(--text2); letter-spacing:1px; text-transform:uppercase; margin-top:1px; }
+
+    .algo-badge {
+      margin: 12px 14px 0;
+      display:flex; align-items:center; gap:8px;
+      background: var(--accentBg); border:1px solid var(--accentBdr);
+      border-radius:8px; padding:8px 12px;
+    }
+    .algo-dot { width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 6px var(--accent);animation:pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+    .algo-label { font-size:11px; color:var(--accent); font-weight:600; }
+    .algo-k { margin-left:auto; font-family: var(--font); font-size:12px; font-weight:700; color:var(--accent); }
+
+    .controls { padding:12px 14px; border-bottom:1px solid var(--border); }
+    .ctrl-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+    .ctrl-label { font-size:11px; color:var(--text2); min-width:80px; font-weight:600; }
+    #k-slider { flex:1; accent-color:var(--accent); }
+    #k-val { font-family: var(--font); font-size:13px; font-weight:700; color:var(--accent); min-width:18px; }
+    .ctrl-row-btns { display:flex; gap:6px; }
+    .btn-ctrl {
+      flex:1; padding:9px 0; border-radius:9px; border:none; cursor:pointer;
+      font-family: var(--font); font-size:12px; font-weight:600; transition:all .2s;
+    }
+    .btn-run   { background:linear-gradient(135deg,#D95B1A,#B84810); color:#fff; box-shadow:0 4px 14px rgba(217,91,26,.30); }
+    .btn-run:hover   { box-shadow:0 6px 20px rgba(217,91,26,.45); transform:translateY(-1px); }
+    .btn-run:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .btn-reset { background: var(--surface2); border:1px solid var(--border2); color:var(--text2); }
+    .btn-reset:hover { color:var(--text); border-color:var(--accent); }
+    .btn-stops { background: var(--accentBg); border:1px solid var(--accentBdr); color:var(--accent); font-size:11px; font-weight:600; }
+    .btn-stops.on { background:rgba(217,91,26,.18); border-color:var(--accent); }
+
+    .speed-row { display:flex; align-items:center; gap:6px; margin-top:6px; }
+    .speed-label { font-size:10px; color:var(--text2); min-width:44px; font-weight:600; }
+    .speed-btn { padding:3px 10px; border-radius:6px; border:1px solid var(--border2); background:var(--surface2); color:var(--text2); font-size:10px; cursor:pointer; transition:all .15s; font-family: var(--font); font-weight:600; }
+    .speed-btn.active { background: var(--accentBg); border-color:var(--accent); color:var(--accent); }
+
+    .iter-section { padding:12px 14px; border-bottom:1px solid var(--border); }
+    .iter-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .iter-title { font-size:10px; color:var(--text2); text-transform:uppercase; letter-spacing:1px; font-weight:600; }
+    .iter-counter { font-family: var(--font); font-size:13px; font-weight:700; color:var(--accent); }
+    .iter-track { display:flex; gap:4px; }
+    .iter-dot { flex:1; height:4px; border-radius:2px; background: var(--border2); transition:background .3s; }
+    .iter-dot.done   { background:var(--accent); }
+    .iter-dot.active { background:#F07840; animation:iterPulse .6s ease-in-out infinite; }
+    @keyframes iterPulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+    .status-text { font-size:11px; color:var(--text2); margin-top:8px; min-height:16px; font-weight:600; }
+    .status-text.converged { color:#1A7A4A; }
+    .status-text.error { color:#C0392B; }
+
+    .hub-section { padding:10px 14px 6px; }
+    .hub-section-title { font-size:10px; color:var(--text2); text-transform:uppercase; letter-spacing:1.2px; margin-bottom:8px; font-weight:600; }
+    #hub-list { overflow-y:auto; flex:1; padding:0 14px 12px; }
+    #hub-list::-webkit-scrollbar { width:3px; }
+    #hub-list::-webkit-scrollbar-thumb { background: var(--border2); border-radius:2px; }
+
+    .hub-card {
+      padding:12px 14px; border-radius:12px; margin-bottom:7px;
+      background: #fff; border:1px solid var(--border);
+      transition:all .2s; cursor:pointer;
+      box-shadow: 0 1px 4px rgba(60,50,40,0.06);
+    }
+    .hub-card:hover { background:#FDF8F4; border-color:var(--accentBdr); transform:translateX(2px); box-shadow:0 3px 10px rgba(217,91,26,.10); }
+    .hub-top { display:flex; align-items:center; gap:8px; margin-bottom:7px; }
+    .hub-color-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+    .hub-rank {
+      font-family: var(--font); font-size:10px; font-weight:700;
+      width:20px; height:20px; border-radius:5px; display:flex; align-items:center;
+      justify-content:center; flex-shrink:0;
+    }
+    .hub-name { font-size:12px; font-weight:600; color:var(--text); flex:1; }
+    .hub-bar-wrap { height:4px; background: var(--surface2); border-radius:2px; overflow:hidden; margin-bottom:5px; }
+    .hub-bar { height:100%; border-radius:2px; transition:width .6s cubic-bezier(0.22,1,0.36,1); }
+    .hub-footer { display:flex; justify-content:space-between; align-items:center; }
+    .hub-count { font-size:11px; color:var(--text2); font-weight:600; }
+    .hub-rank-label { font-size:9px; color:var(--text3); font-weight:600; }
+
+    .sidebar-footer { padding:10px 14px; border-top:1px solid var(--border); font-size:10px; color:var(--text3); display:flex; justify-content:space-between; font-weight:600; }
+
+    #map { flex:1; }
+
+    .leaflet-popup-content-wrapper {
+      background:#fff !important; border:1px solid var(--accentBdr) !important;
+      border-radius:10px !important; color:var(--text) !important; box-shadow:0 8px 24px rgba(60,50,40,0.18) !important;
+    }
+    .leaflet-popup-tip { background:#fff !important; }
+    .leaflet-popup-content { margin:10px 14px !important; font-size:12px !important; line-height:1.6 !important; font-family: var(--font) !important; }
+    .popup-hub-rank { font-family: var(--font); font-size:18px; font-weight:700; }
+    .popup-hub-name { font-size:12px; font-weight:600; margin:2px 0; color:var(--text); }
+    .popup-meta { font-size:10px; color:var(--text2); }
+    .centroid-label { background:transparent !important; border:none !important; font-family: var(--font); font-size:13px; font-weight:700; white-space:nowrap; }
+  </style>
+</head>
+<body>
+<div id="layout">
+
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-box">
+        <svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg>
+      </div>
+      <div>
+        <div class="hdr-title">South Delhi DTC</div>
+        <div class="hdr-sub">Transit Intelligence</div>
+      </div>
+    </div>
+
+    <div class="algo-badge">
+      <div class="algo-dot"></div>
+      <span class="algo-label">K-Means Active</span>
+      <span class="algo-k">K= <span id="k-display">7</span></span>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-row-btns">
+        <button class="btn-ctrl btn-run"   id="btn-run"   onclick="runAnimation()">▶ Run K-Means</button>
+        <button class="btn-ctrl btn-reset" id="btn-reset" onclick="resetAll()">↺ Reset</button>
+      </div>
+      <div class="ctrl-row-btns" style="margin-top:6px;">
+        <button class="btn-ctrl btn-stops" id="btn-stops" onclick="toggleStops()">⬤ Show All Stops</button>
+      </div>
+      <div class="speed-row">
+        <span class="speed-label">Speed:</span>
+        <button class="speed-btn active" data-speed="1200" onclick="setSpeed(this)">Slow</button>
+        <button class="speed-btn"        data-speed="700"  onclick="setSpeed(this)">Normal</button>
+        <button class="speed-btn"        data-speed="250"  onclick="setSpeed(this)">Fast</button>
+      </div>
+    </div>
+
+    <div class="iter-section">
+      <div class="iter-header">
+        <span class="iter-title">Iterations</span>
+        <span class="iter-counter"><span id="iter-cur">0</span> / <span id="iter-total">—</span></span>
+      </div>
+      <div class="iter-track" id="iter-track"></div>
+      <div class="status-text" id="status-text">Loading data…</div>
+    </div>
+
+    <div class="hub-section">
+      <div class="hub-section-title">Hub Statistics · ranked by stops</div>
+    </div>
+    <div id="hub-list"></div>
+
+    <div class="sidebar-footer">
+      <span id="total-stops-label">— stops indexed</span>
+      <span>South Delhi · DTC</span>
+    </div>
+  </aside>
+
+  <div id="map"></div>
+</div>
+
+<script>
+const map = L.map('map', { zoomControl: true }).setView([28.545, 77.21], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap contributors', maxZoom: 19
+}).addTo(map);
+
+const COLORS = [
+  '#FF5C1A','#3B82F6','#10B981','#F59E0B','#8B5CF6',
+  '#EF4444','#06B6D4','#EC4899','#84CC16','#F97316',
+  '#14B8A6','#6366F1','#FB7185','#A3E635','#38BDF8'
+];
+
+// Hub names loaded from /api/clusters (sorted by stop count, #1 = most)
+let HUB_NAMES = [];
+let kmData       = null;
+let stopDots     = [];
+let centroidMarkers = [];
+let animating    = false;
+let stepDelay    = 1200;
+let stopsVisible = false;
+
+// Load hub names first, then animation data
+Promise.all([
+  fetch('/api/clusters').then(r => r.ok ? r.json() : null),
+  fetch('/api/kmeans-steps').then(r => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}: ${r.statusText}`);
+    return r.json();
+  })
+]).then(([clustersData, stepsData]) => {
+  // Extract hub names in sorted order (#1 first)
+  if (clustersData && clustersData.clusters) {
+    HUB_NAMES = clustersData.clusters
+      .sort((a, b) => a.hub_id - b.hub_id)
+      .map(c => c.hub_name);
+  }
+  kmData = stepsData;
+  document.getElementById('total-stops-label').textContent = `${stepsData.stops.length} stops indexed`;
+  document.getElementById('iter-total').textContent = stepsData.steps.length;
+  buildIterDots(stepsData.steps.length);
+  placePlainStops(stepsData.stops);
+  setStatus('Press "Run K-Means" to animate the algorithm');
+  document.getElementById('btn-run').disabled = false;
+}).catch(e => {
+  setStatus('Error loading data: ' + e.message, false, true);
+  console.error(e);
+});
+
+function placePlainStops(stops) {
+  stopDots.forEach(m => map.removeLayer(m));
+  stopDots = [];
+  stops.forEach(s => {
+    const m = L.circleMarker([s.lat, s.lon], {
+      radius: 4, fillColor: '#8DA4BC', fillOpacity: 0.35, weight: 0
+    }).addTo(map).bindPopup(`<b>${s.name}</b>`);
+    stopDots.push(m);
+  });
+}
+
+function buildIterDots(n) {
+  const track = document.getElementById('iter-track');
+  track.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div');
+    d.className = 'iter-dot'; d.id = `idot-${i}`;
+    track.appendChild(d);
+  }
+}
+
+async function runAnimation() {
+  if (animating || !kmData) return;
+  animating = true;
+  document.getElementById('btn-run').disabled = true;
+  document.getElementById('btn-run').textContent = '⏳ Running…';
+
+  stopDots.forEach(m => m.setStyle({ fillColor: '#8DA4BC', fillOpacity: 0.35, radius: 4 }));
+  clearCentroids();
+
+  // Step 0 — initial centroids
+  setStatus('Step 0: Placing initial centroids (K-Means++ init)…');
+  kmData.initial_centers.forEach((c, i) => drawCentroid(c[0], c[1], i, '?'));
+  await sleep(stepDelay);
+
+  for (let si = 0; si < kmData.steps.length; si++) {
+    const step = kmData.steps[si];
+    document.getElementById(`idot-${si}`)?.classList.add('active');
+    document.getElementById('iter-cur').textContent = si + 1;
+    setStatus(`Iteration ${si + 1}: Assigning ${kmData.stops.length} stops to nearest centroid…`);
+
+    await animateAssignment(step.labels);
+    await sleep(stepDelay * 0.3);
+
+    setStatus(`Iteration ${si + 1}: Recomputing centroid positions…`);
+    clearCentroids();
+    step.centers.forEach((c, i) => drawCentroid(c[0], c[1], i, i + 1));
+
+    const counts = new Array(kmData.k).fill(0);
+    step.labels.forEach(l => { if (l < counts.length) counts[l]++; });
+    updateHubList(step.centers, counts);
+
+    document.getElementById(`idot-${si}`)?.classList.remove('active');
+    document.getElementById(`idot-${si}`)?.classList.add('done');
+    await sleep(stepDelay);
+  }
+
+  setStatus('✓ K-Means converged! Hub #1 has the most stops, Hub #' + kmData.k + ' the fewest.', true);
+  document.getElementById('btn-run').disabled = false;
+  document.getElementById('btn-run').textContent = '▶ Run Again';
+  animating = false;
+}
+
+async function animateAssignment(labels) {
+  const batchSize = 50;
+  for (let i = 0; i < stopDots.length; i += batchSize) {
+    for (let j = i; j < Math.min(i + batchSize, stopDots.length); j++) {
+      const color = COLORS[labels[j] % COLORS.length];
+      stopDots[j].setStyle({ fillColor: color, fillOpacity: 0.82, radius: 5 });
+    }
+    await sleep(18);
+  }
+}
+
+// ── Draw centroid — WIDER circles ────────────────────────────
+function drawCentroid(lat, lon, i, label) {
+  const color    = COLORS[i % COLORS.length];
+  const hubName  = typeof label === 'number' ? (HUB_NAMES[i] || `Hub ${label}`) : '?';
+  const rankText = typeof label === 'number' ? `#${label}` : '?';
+
+  // Outermost halo — wide and soft
+  const halo = L.circleMarker([lat, lon], {
+    radius: 48, color, fillColor: color, fillOpacity: 0.04,
+    weight: 1, dashArray: '3 8'
+  }).addTo(map);
+
+  // Middle ring
+  const ring = L.circleMarker([lat, lon], {
+    radius: 30, color, fillColor: color, fillOpacity: 0.09,
+    weight: 1.5, dashArray: '6 4'
+  }).addTo(map);
+
+  // Inner solid dot
+  const dot = L.circleMarker([lat, lon], {
+    radius: 13, color, fillColor: color, fillOpacity: 0.92, weight: 3
+  }).addTo(map).bindPopup(`
+    <div class="popup-hub-rank" style="color:${color}">Hub ${rankText}</div>
+    <div class="popup-hub-name">${hubName}</div>
+    <div class="popup-meta">[${lat.toFixed(4)}, ${lon.toFixed(4)}]</div>
+  `);
+
+  // Rank label centred on dot
+  const lbl = L.marker([lat, lon], {
+    icon: L.divIcon({
+      className: 'centroid-label',
+      html: `<span style="color:#fff;font-size:12px;font-weight:800;text-shadow:0 0 6px rgba(0,0,0,1),0 0 12px ${color}">${rankText}</span>`,
+      iconAnchor: [7, 7]
+    }),
+    interactive: false
+  }).addTo(map);
+
+  centroidMarkers.push(halo, ring, dot, lbl);
+}
+
+function clearCentroids() {
+  centroidMarkers.forEach(m => map.removeLayer(m));
+  centroidMarkers = [];
+}
+
+function updateHubList(centers, counts) {
+  const maxCount = Math.max(...counts, 1);
+  const totalStops = counts.reduce((a, b) => a + b, 0);
+  const list = document.getElementById('hub-list');
+  list.innerHTML = '';
+
+  counts.forEach((cnt, i) => {
+    const color   = COLORS[i % COLORS.length];
+    const pct     = Math.round(cnt / maxCount * 100);
+    const rank    = i + 1;
+    const name    = HUB_NAMES[i] || `Hub ${rank}`;
+    const sharePct = totalStops ? Math.round(cnt / totalStops * 100) : 0;
+
+    const card = document.createElement('div');
+    card.className = 'hub-card';
+    card.innerHTML = `
+      <div class="hub-top">
+        <div class="hub-rank" style="background:${color}22;color:${color}">#${rank}</div>
+        <div class="hub-color-dot" style="background:${color}"></div>
+        <div class="hub-name">${name}</div>
+      </div>
+      <div class="hub-bar-wrap">
+        <div class="hub-bar" style="width:${pct}%;background:${color}"></div>
+      </div>
+      <div class="hub-footer">
+        <span class="hub-count">${cnt} stops</span>
+        <span class="hub-rank-label">${sharePct}% of network</span>
+      </div>
+    `;
+    card.onclick = () => map.flyTo(centers[i], 14, { duration: 0.8 });
+    list.appendChild(card);
+  });
+}
+
+function toggleStops() {
+  stopsVisible = !stopsVisible;
+  const btn = document.getElementById('btn-stops');
+  stopDots.forEach(m => stopsVisible ? m.addTo(map) : map.removeLayer(m));
+  btn.classList.toggle('on', stopsVisible);
+  btn.textContent = stopsVisible ? '⬤ Hide All Stops' : '⬤ Show All Stops';
+}
+
+function resetAll() {
+  if (animating) return;
+  clearCentroids();
+  stopDots.forEach(m => m.setStyle({ fillColor: '#8DA4BC', fillOpacity: 0.35, radius: 4 }));
+  document.getElementById('hub-list').innerHTML = '';
+  document.getElementById('iter-cur').textContent = '0';
+  document.getElementById('btn-run').textContent = '▶ Run K-Means';
+  document.getElementById('btn-run').disabled = false;
+  if (kmData) buildIterDots(kmData.steps.length);
+  setStatus('Press "Run K-Means" to animate the algorithm');
+}
+
+document.getElementById('k-slider').addEventListener('input', e => {
+  document.getElementById('k-val').textContent     = e.target.value;
+  document.getElementById('k-display').textContent = e.target.value;
+});
+
+function setSpeed(btn) {
+  document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  stepDelay = parseInt(btn.dataset.speed);
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function setStatus(msg, converged=false, isError=false) {
+  const el = document.getElementById('status-text');
+  el.textContent = msg;
+  el.className = 'status-text' + (converged?' converged':'') + (isError?' error':'');
+}
+</script>
+</body>
+</html>

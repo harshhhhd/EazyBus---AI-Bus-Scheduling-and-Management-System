@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EAZYBUS — Admin Dashboard</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #EDE9E3;
+      --bg2:         #E6E1DA;
+      --surface-0:   #FFFFFF;
+      --surface-1:   #FAF8F5;
+      --surface-2:   #F3F0EB;
+      --surface-3:   #EAE6DF;
+      --border-soft: rgba(110,98,84,0.10);
+      --border-mid:  rgba(110,98,84,0.18);
+      --text-1:      #18140F;
+      --text-2:      #58504A;
+      --text-3:      #9A9088;
+      --text-4:      #C4BDB5;
+      --orange:      #E8521A;
+      --orange-lt:   #F07840;
+      --orange-dim:  rgba(232,82,26,0.09);
+      --green:       #1A9E6E;
+      --blue:        #2563EB;
+      --yellow:      #B45309;
+      --red:         #DC2626;
+      --shadow-sm:   0 1px 4px rgba(0,0,0,0.05),0 2px 6px rgba(0,0,0,0.03);
+      --shadow-md:   0 4px 16px rgba(0,0,0,0.07),0 1px 4px rgba(0,0,0,0.04);
+      --sidebar-w:   242px;
+      --topbar-h:    58px;
+    }
+
+    html, body {
+      height: 100vh; overflow: hidden;
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(150deg, #F0EDE7 0%, #E8E4DC 50%, #DDD8D0 100%);
+      background-attachment: fixed;
+      color: var(--text-1);
+    }
+    body::before {
+      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(ellipse 60% 40% at 15% 15%, rgba(232,82,26,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 85% 85%, rgba(180,155,130,0.05) 0%, transparent 60%);
+    }
+
+    #shell { display:flex; height:100vh; position:relative; z-index:1; }
+
+    /* ── SIDEBAR ── */
+    #sidebar {
+      width: var(--sidebar-w); flex-shrink:0;
+      background: var(--surface-0);
+      border-right: 1px solid var(--border-soft);
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+    .sb-logo {
+      display:flex;align-items:center;gap:10px;
+      padding:18px 18px 16px;
+      border-bottom:1px solid var(--border-soft);
+    }
+    .sb-logo-icon {
+      width:34px;height:34px;border-radius:9px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--orange),var(--orange-lt));
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 3px 12px rgba(232,82,26,0.25);
+    }
+    .sb-logo-icon svg { width:17px;height:17px;fill:#fff; }
+    .sb-logo-text strong { display:block;font-family:'Open Sans',sans-serif;font-size:13px;font-weight:800;color:var(--text-1);letter-spacing:-.3px; }
+    .sb-logo-text span   { font-size:9px;color:var(--text-3);letter-spacing:1.2px;text-transform:uppercase; }
+
+    .sb-nav { flex:1;padding:10px 8px;overflow-y:auto; }
+    .sb-nav::-webkit-scrollbar { display:none; }
+
+    .sb-section-label { font-size:9px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--text-4);padding:10px 10px 4px; }
+
+    .sb-link {
+      display:flex;align-items:center;gap:9px;padding:8px 10px;
+      border-radius:8px;text-decoration:none;color:var(--text-3);
+      font-size:13px;font-weight:400;cursor:pointer;
+      transition:all .16s;border:1px solid transparent;margin-bottom:1px;
+    }
+    .sb-link svg { width:15px;height:15px;fill:currentColor;flex-shrink:0;opacity:.7;transition:opacity .16s; }
+    .sb-link:hover { background:var(--surface-2);color:var(--text-2); }
+    .sb-link:hover svg { opacity:1; }
+    .sb-link.active {
+      background:var(--orange-dim);border-color:rgba(232,82,26,0.15);
+      color:var(--orange);font-weight:500;
+    }
+    .sb-link.active svg { opacity:1;fill:var(--orange); }
+    .sb-badge {
+      margin-left:auto;font-size:10px;font-weight:600;
+      background:rgba(232,82,26,0.08);color:var(--orange);
+      border-radius:100px;padding:1px 7px;border:1px solid rgba(232,82,26,0.15);
+    }
+
+    .sb-user {
+      padding:12px 14px;border-top:1px solid var(--border-soft);
+      display:flex;align-items:center;gap:9px;
+    }
+    .sb-avatar {
+      width:30px;height:30px;border-radius:8px;flex-shrink:0;
+      background:var(--orange-dim);border:1px solid rgba(232,82,26,0.2);
+      display:flex;align-items:center;justify-content:center;
+      font-family:'Open Sans',sans-serif;font-size:12px;font-weight:700;color:var(--orange);
+    }
+    .sb-user-info strong { display:block;font-size:12px;font-weight:500;color:var(--text-1); }
+    .sb-user-info span   { font-size:10px;color:var(--text-3); }
+    .sb-logout { margin-left:auto;background:none;border:none;cursor:pointer;color:var(--text-3);transition:color .2s;padding:3px; }
+    .sb-logout:hover { color:var(--red); }
+    .sb-logout svg { width:13px;height:13px;fill:currentColor; }
+
+    /* ── MAIN ── */
+    #main { flex:1;display:flex;flex-direction:column;overflow:hidden; }
+
+    #topbar {
+      height:var(--topbar-h);flex-shrink:0;
+      display:flex;align-items:center;gap:14px;padding:0 24px;
+      background:var(--surface-0);border-bottom:1px solid var(--border-soft);
+      box-shadow:var(--shadow-sm);
+    }
+    .topbar-title { font-family:'Open Sans',sans-serif;font-size:15px;font-weight:800;color:var(--text-1);letter-spacing:-.3px; }
+    .topbar-sub   { font-size:11px;color:var(--text-3);margin-left:2px; }
+    .topbar-right { margin-left:auto;display:flex;align-items:center;gap:10px; }
+
+    .live-pill {
+      display:flex;align-items:center;gap:5px;
+      background:rgba(26,158,110,0.08);border:1px solid rgba(26,158,110,0.2);
+      border-radius:100px;padding:4px 11px;
+      font-size:11px;color:var(--green);font-weight:500;
+    }
+    .live-dot { width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);animation:glow 1.5s ease-in-out infinite; }
+    @keyframes glow { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .topbar-btn {
+      display:flex;align-items:center;gap:6px;
+      padding:6px 13px;border-radius:8px;border:none;cursor:pointer;
+      font-family:'Open Sans',sans-serif;font-size:12px;font-weight:500;
+      background:var(--surface-2);border:1px solid var(--border-mid);
+      color:var(--text-2);transition:all .2s;text-decoration:none;
+    }
+    .topbar-btn:hover { background:var(--orange-dim);border-color:rgba(232,82,26,0.25);color:var(--orange); }
+    .topbar-btn svg { width:13px;height:13px;fill:currentColor; }
+    #live-clock { font-family:'Open Sans',sans-serif;font-size:12px;font-weight:600;color:var(--text-3); }
+
+    /* ── CONTENT ── */
+    #content { flex:1;overflow-y:auto;padding:22px 24px; }
+    #content::-webkit-scrollbar { width:4px; }
+    #content::-webkit-scrollbar-thumb { background:rgba(110,98,84,0.15);border-radius:2px; }
+
+    .section { display:none; }
+    .section.active { display:block;animation:fadeUp .35s cubic-bezier(0.22,1,0.36,1) both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+    .page-heading { margin-bottom:20px; }
+    .page-heading h2 { font-family:'Open Sans',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--text-1); }
+    .page-heading p  { font-size:13px;color:var(--text-3);margin-top:3px; }
+
+    /* ── STAT CARDS ── */
+    .stat-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px; }
+
+    .stat-card {
+      background:var(--surface-0);border:1px solid var(--border-soft);
+      border-radius:12px;padding:16px 18px;
+      position:relative;overflow:hidden;
+      box-shadow:var(--shadow-sm);
+      transition:transform .2s,box-shadow .2s,border-color .2s;
+    }
+    .stat-card:hover { transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-mid); }
+    .stat-card::before {
+      content:'';position:absolute;top:-20px;right:-20px;
+      width:80px;height:80px;border-radius:50%;filter:blur(28px);opacity:.5;
+    }
+    .stat-card.c-orange::before { background:var(--orange); }
+    .stat-card.c-green::before  { background:var(--green); }
+    .stat-card.c-blue::before   { background:var(--blue); }
+    .stat-card.c-yellow::before { background:var(--yellow); }
+
+    .sc-top { display:flex;align-items:center;justify-content:space-between;margin-bottom:12px; }
+    .sc-icon { width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center; }
+    .sc-icon svg { width:17px;height:17px; }
+    .c-orange .sc-icon { background:rgba(232,82,26,0.10); }
+    .c-orange .sc-icon svg { fill:var(--orange); }
+    .c-green  .sc-icon { background:rgba(26,158,110,0.10); }
+    .c-green  .sc-icon svg { fill:var(--green); }
+    .c-blue   .sc-icon { background:rgba(37,99,235,0.10); }
+    .c-blue   .sc-icon svg { fill:var(--blue); }
+    .c-yellow .sc-icon { background:rgba(180,83,9,0.10); }
+    .c-yellow .sc-icon svg { fill:var(--yellow); }
+
+    .sc-trend { font-size:10px;font-weight:600;border-radius:100px;padding:2px 7px;display:flex;align-items:center;gap:3px; }
+    .sc-trend.up   { background:rgba(26,158,110,0.10);color:var(--green); }
+    .sc-trend.down { background:rgba(220,38,38,0.09);color:var(--red); }
+    .sc-trend.neu  { background:var(--surface-2);color:var(--text-3); }
+
+    .sc-num   { font-family:'Open Sans',sans-serif;font-size:30px;font-weight:800;color:var(--text-1);letter-spacing:-1px;line-height:1; }
+    .sc-label { font-size:12px;color:var(--text-3);margin-top:4px; }
+    .sc-bar   { height:3px;background:var(--surface-3);border-radius:2px;margin-top:12px;overflow:hidden; }
+    .sc-bar-fill { height:100%;border-radius:2px;transition:width 1.2s cubic-bezier(.22,1,.36,1); }
+    .c-orange .sc-bar-fill { background:var(--orange); }
+    .c-green  .sc-bar-fill { background:var(--green); }
+    .c-blue   .sc-bar-fill { background:var(--blue); }
+    .c-yellow .sc-bar-fill { background:var(--yellow); }
+
+    /* ── PANELS ── */
+    .two-col   { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px; }
+    .three-col { display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px; }
+
+    .panel {
+      background:var(--surface-0);border:1px solid var(--border-soft);
+      border-radius:12px;padding:18px;box-shadow:var(--shadow-sm);
+    }
+    .panel-title {
+      font-family:'Open Sans',sans-serif;font-size:12px;font-weight:700;
+      color:var(--text-1);margin-bottom:14px;
+      display:flex;align-items:center;gap:7px;
+    }
+    .panel-title svg { width:13px;height:13px;fill:var(--orange); }
+    .panel-title .panel-sub { font-family:'Open Sans',sans-serif;font-size:11px;color:var(--text-3);font-weight:400;margin-left:auto; }
+
+    /* peak chart */
+    .peak-grid { display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:flex-end;height:48px; }
+    .peak-bar  { border-radius:2px 2px 0 0;min-height:3px; }
+    .peak-labels { display:flex;justify-content:space-between;margin-top:5px; }
+    .peak-lbl    { font-size:9px;color:var(--text-4); }
+
+    /* cluster mini cards */
+    .cluster-row { display:grid;grid-template-columns:repeat(4,1fr);gap:7px; }
+    .cluster-mini {
+      padding:10px 11px;border-radius:9px;
+      background:var(--surface-1);border:1px solid var(--border-soft);
+      transition:all .2s;cursor:pointer;
+    }
+    .cluster-mini:hover { border-color:rgba(232,82,26,0.2);transform:translateY(-1px); }
+    .cm-dot-row { display:flex;align-items:center;gap:5px;margin-bottom:6px; }
+    .cm-dot  { width:7px;height:7px;border-radius:50%; }
+    .cm-name { font-size:10px;color:var(--text-2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+    .cm-num  { font-family:'Open Sans',sans-serif;font-size:18px;font-weight:800;color:var(--text-1);line-height:1; }
+    .cm-lbl  { font-size:9px;color:var(--text-3);margin-top:1px; }
+    .cm-bar  { height:2px;background:var(--surface-3);border-radius:1px;margin-top:7px;overflow:hidden; }
+    .cm-bar-fill { height:100%;border-radius:1px; }
+
+    /* schedule table */
+    .sched-table { width:100%;border-collapse:collapse;font-size:12px; }
+    .sched-table th { font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);font-weight:600;padding:0 8px 9px;text-align:left;border-bottom:1px solid var(--border-soft); }
+    .sched-table td { padding:9px 8px;border-bottom:1px solid var(--border-soft);color:var(--text-1);vertical-align:middle; }
+    .sched-table tr:last-child td { border-bottom:none; }
+    .sched-table tr:hover td { background:var(--surface-1); }
+    .status-pill { display:inline-flex;align-items:center;gap:4px;border-radius:100px;padding:2px 8px;font-size:10px;font-weight:600; }
+    .sp-active  { background:rgba(26,158,110,0.1);color:var(--green); }
+    .sp-break   { background:rgba(180,83,9,0.1);color:var(--yellow); }
+    .sp-offline { background:var(--surface-2);color:var(--text-3); }
+    .sp-dot     { width:5px;height:5px;border-radius:50%;background:currentColor; }
+
+    /* placeholder section */
+    .placeholder-panel { text-align:center;padding:56px;background:var(--surface-0);border:1px solid var(--border-soft);border-radius:12px;box-shadow:var(--shadow-sm); }
+    .placeholder-icon  { font-size:38px;margin-bottom:10px; }
+    .placeholder-title { font-family:'Open Sans',sans-serif;font-size:17px;font-weight:800;color:var(--text-1);margin-bottom:7px; }
+    .placeholder-sub   { font-size:13px;color:var(--text-3);margin-bottom:18px; }
+
+    /* ── BUS STOPS MINI TABLE (overview panel) ── */
+    .stops-mini-row {
+      display:flex;align-items:center;gap:10px;
+      padding:7px 0;border-bottom:1px solid var(--border-soft);
+    }
+    .stops-mini-row:last-child { border-bottom:none; }
+    .stops-mini-id {
+      font-family:'Open Sans',sans-serif;font-weight:700;
+      font-size:10px;color:var(--orange);
+      min-width:38px;
+    }
+    .stops-mini-name {
+      font-size:12px;color:var(--text-1);font-weight:500;
+      flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .stops-mini-routes {
+      display:flex;gap:3px;flex-wrap:nowrap;align-items:center;
+    }
+    .stops-mini-pill {
+      font-size:9px;font-weight:700;
+      background:var(--orange-dim);border:1px solid rgba(232,82,26,0.15);
+      color:var(--orange);border-radius:4px;padding:1px 5px;
+    }
+    .stops-mini-hub {
+      font-size:9px;font-weight:600;
+      background:rgba(37,99,235,0.08);color:var(--blue);
+      border-radius:100px;padding:1px 7px;
+    }
+    .stops-mini-stop {
+      font-size:9px;font-weight:600;
+      background:var(--surface-2);color:var(--text-3);
+      border-radius:100px;padding:1px 7px;
+    }
+    .stops-mini-coords {
+      font-size:9px;color:var(--text-4);min-width:90px;text-align:right;
+    }
+  </style>
+</head>
+<body>
+<div id="shell">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg>
+      </div>
+      <div class="sb-logo-text">
+        <strong>EAZYBUS</strong>
+        <span>Admin Console</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-section-label">Main</div>
+      <a class="sb-link active" onclick="showSection('overview',this)">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+        Overview
+      </a>
+      <a class="sb-link" onclick="showSection('routes',this)">
+        <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+        Route Map
+        <span class="sb-badge">575</span>
+      </a>
+      <a class="sb-link" onclick="showSection('clusters',this)">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        K-Means Clusters
+        <span class="sb-badge">7</span>
+      </a>
+      <a class="sb-link" onclick="showSection('schedule',this)">
+        <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        Scheduling
+      </a>
+
+      <div class="sb-section-label" style="margin-top:6px;">Network</div>
+      <a class="sb-link" onclick="showSection('stops',this)">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Bus Stops
+        <span class="sb-badge">510</span>
+      </a>
+      <a class="sb-link" onclick="showSection('fleet',this)">
+        <svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg>
+        Fleet
+      </a>
+      <a class="sb-link" onclick="showSection('crew',this)">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        Crew
+      </a>
+
+      <div class="sb-section-label" style="margin-top:6px;">System</div>
+      <a class="sb-link" href="/admin/logout">
+        <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        Logout
+      </a>
+    </nav>
+
+    <div class="sb-user">
+      <div class="sb-avatar">A</div>
+      <div class="sb-user-info"><strong>Admin</strong><span>DTC Controller</span></div>
+      <button class="sb-logout" onclick="window.location='/admin/logout'">
+        <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div id="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Overview</div>
+        <div class="topbar-sub"   id="topbar-sub">South Delhi Transit Network</div>
+      </div>
+      <div class="topbar-right">
+        <div class="live-pill"><div class="live-dot"></div>Live</div>
+        <div id="live-clock">--:--:--</div>
+        <a class="topbar-btn" href="/route-map">
+          <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+          Route Map
+        </a>
+        <a class="topbar-btn" href="/cluster">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Cluster Map
+        </a>
+      </div>
+    </div>
+
+    <div id="content">
+
+      <!-- OVERVIEW -->
+      <div class="section active" id="sec-overview">
+        <div class="page-heading">
+          <h2>Good morning, Admin 👋</h2>
+          <p>South Delhi transit network — <span id="today-date"></span></p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card c-orange">
+            <div class="sc-top">
+              <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></div>
+              <div class="sc-trend up">↑ 12%</div>
+            </div>
+            <div class="sc-num" data-target="645">0</div>
+            <div class="sc-label">Total Routes</div>
+            <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="82%"></div></div>
+          </div>
+          <div class="stat-card c-green">
+            <div class="sc-top">
+              <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+              <div class="sc-trend up">↑ 3%</div>
+            </div>
+            <div class="sc-num" data-target="510">0</div>
+            <div class="sc-label">Bus Stops</div>
+            <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="95%"></div></div>
+          </div>
+          <div class="stat-card c-blue">
+            <div class="sc-top">
+              <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg></div>
+              <div class="sc-trend neu">— same</div>
+            </div>
+            <div class="sc-num" id="active-buses">0</div>
+            <div class="sc-label">Active Buses</div>
+            <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="70%"></div></div>
+          </div>
+          <div class="stat-card c-yellow">
+            <div class="sc-top">
+              <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+              <div class="sc-trend down">↓ 2%</div>
+            </div>
+            <div class="sc-num" id="crew-duty">0</div>
+            <div class="sc-label">Crew on Duty</div>
+            <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="60%"></div></div>
+          </div>
+        </div>
+
+        <!-- Trips by Hour (full width) -->
+        <div class="panel" style="margin-bottom:12px;">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            Trips by Hour
+            <span class="panel-sub">Today's schedule</span>
+          </div>
+          <div class="peak-grid" id="peak-chart"></div>
+          <div class="peak-labels">
+            <span class="peak-lbl">12am</span><span class="peak-lbl">6am</span>
+            <span class="peak-lbl">12pm</span><span class="peak-lbl">6pm</span><span class="peak-lbl">11pm</span>
+          </div>
+        </div>
+
+        <!-- Bus Stops panel (replaces the two-col row with activity + route dist) -->
+        <div class="panel" style="margin-bottom:12px;">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Key Bus Stops
+            <span class="panel-sub"><a href="#" onclick="showSection('stops',document.querySelector('.sb-link:nth-child(6)'));return false;" style="color:var(--orange);text-decoration:none">View all 510 →</a></span>
+          </div>
+          <div id="overview-stops-list"></div>
+        </div>
+
+        <!-- K-Means Hubs (full width now) -->
+        <div class="panel" style="margin-bottom:12px;">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            K-Means Hubs (k=7)
+            <span class="panel-sub"><a href="/cluster" style="color:var(--orange);text-decoration:none">View live →</a></span>
+          </div>
+          <div class="cluster-row" id="cluster-cards"></div>
+        </div>
+      </div>
+
+      <!-- PLACEHOLDERS -->
+      <div class="section" id="sec-routes">
+        <div class="page-heading"><h2>Route Map</h2><p>645 active routes across South Delhi</p></div>
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">🗺️</div>
+          <div class="placeholder-title">Interactive Route Map</div>
+          <div class="placeholder-sub">View all 575 routes with A* path finding</div>
+          <a href="/route-map" style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:9px;background:var(--orange-dim);border:1px solid rgba(232,82,26,0.2);color:var(--orange);font-size:13px;font-weight:600;text-decoration:none">Open Route Map →</a>
+        </div>
+      </div>
+      <div class="section" id="sec-clusters">
+        <div class="page-heading"><h2>K-Means Clusters</h2><p>Live animated clustering of 510 bus stops</p></div>
+        <div class="placeholder-panel">
+          <div class="placeholder-icon">🔵</div>
+          <div class="placeholder-title">K-Means Animation</div>
+          <div class="placeholder-sub">Watch the algorithm cluster 510 stops in real time</div>
+          <a href="/cluster" style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:9px;background:var(--orange-dim);border:1px solid rgba(232,82,26,0.2);color:var(--orange);font-size:13px;font-weight:600;text-decoration:none">Open Cluster Map →</a>
+        </div>
+      </div>
+
+<div class="section" id="sec-schedule">
+  <div class="page-heading">
+    <h2>Genetic Algorithm Scheduling</h2>
+    <p>AI-powered duty scheduling — evolves optimal driver assignments over generations</p>
+  </div>
+
+  <!-- ── GA Controls ── -->
+  <div class="panel" style="margin-bottom:12px;">
+    <div class="panel-title">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      Algorithm Parameters
+      <span class="panel-sub" id="ga-status-label">Configure and run</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;">
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Duties to Schedule</label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="range" id="ga-duties" min="4" max="30" value="12" step="1"
+            style="flex:1;accent-color:var(--orange);"
+            oninput="document.getElementById('ga-duties-val').textContent=this.value">
+          <span id="ga-duties-val" style="font-family:'Open Sans',sans-serif;font-size:14px;font-weight:700;color:var(--orange);min-width:24px;">12</span>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Population Size</label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="range" id="ga-pop" min="10" max="100" value="30" step="5"
+            style="flex:1;accent-color:var(--orange);"
+            oninput="document.getElementById('ga-pop-val').textContent=this.value">
+          <span id="ga-pop-val" style="font-family:'Open Sans',sans-serif;font-size:14px;font-weight:700;color:var(--orange);min-width:24px;">30</span>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Generations</label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="range" id="ga-gen" min="10" max="200" value="50" step="10"
+            style="flex:1;accent-color:var(--orange);"
+            oninput="document.getElementById('ga-gen-val').textContent=this.value">
+          <span id="ga-gen-val" style="font-family:'Open Sans',sans-serif;font-size:14px;font-weight:700;color:var(--orange);min-width:32px;">50</span>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Mutation Rate</label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="range" id="ga-mut" min="1" max="50" value="15" step="1"
+            style="flex:1;accent-color:var(--orange);"
+            oninput="document.getElementById('ga-mut-val').textContent=(this.value/100).toFixed(2)">
+          <span id="ga-mut-val" style="font-family:'Open Sans',sans-serif;font-size:14px;font-weight:700;color:var(--orange);min-width:36px;">0.15</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button onclick="runGeneticAlgorithm()"
+        style="display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;border:none;cursor:pointer;
+               background:linear-gradient(135deg,var(--orange),#D44512);color:#fff;
+               font-family:'Open Sans',sans-serif;font-size:13px;font-weight:600;
+               box-shadow:0 4px 16px rgba(232,82,26,0.3);" id="ga-run-btn">
+        <span id="ga-btn-icon">▶</span>
+        <span id="ga-btn-text">Run Genetic Algorithm</span>
+      </button>
+      <button onclick="clearGAResults()"
+        style="padding:11px 18px;border-radius:10px;border:1.5px solid var(--border-mid);
+               background:var(--surface-1);color:var(--text-2);
+               font-family:'Open Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;">
+        ↺ Clear
+      </button>
+      <div id="ga-progress-wrap" style="display:none;flex:1;align-items:center;gap:10px;">
+        <div style="flex:1;height:4px;background:var(--surface-3);border-radius:2px;overflow:hidden;">
+          <div id="ga-progress-bar" style="height:100%;background:var(--orange);width:0%;transition:width .3s;border-radius:2px;"></div>
+        </div>
+        <span id="ga-progress-label" style="font-size:11px;color:var(--text-3);white-space:nowrap;">Evolving...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Summary Cards (hidden until run) ── -->
+  <div id="ga-summary-row" style="display:none;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px;">
+    <div class="stat-card c-orange" style="padding:14px 16px;">
+      <div class="sc-top"><div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div></div>
+      <div class="sc-num" id="ga-s-total">—</div>
+      <div class="sc-label">Total Duties</div>
+    </div>
+    <div class="stat-card c-blue" style="padding:14px 16px;">
+      <div class="sc-top"><div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></div></div>
+      <div class="sc-num" id="ga-s-routes">—</div>
+      <div class="sc-label">Routes Covered</div>
+    </div>
+    <div class="stat-card c-green" style="padding:14px 16px;">
+      <div class="sc-top"><div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div></div>
+      <div class="sc-num" id="ga-s-drivers">—</div>
+      <div class="sc-label">Drivers Used</div>
+    </div>
+    <div class="stat-card c-yellow" style="padding:14px 16px;">
+      <div class="sc-top"><div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div></div>
+      <div class="sc-num" id="ga-s-rest">—</div>
+      <div class="sc-label">Avg Rest (hrs)</div>
+    </div>
+    <div class="stat-card c-orange" style="padding:14px 16px;">
+      <div class="sc-top"><div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div></div>
+      <div class="sc-num" id="ga-s-fitness">—</div>
+      <div class="sc-label">Fitness Score</div>
+    </div>
+  </div>
+
+  <!-- ── Two-column: Chart + AI Summary ── -->
+  <div id="ga-insight-row" style="display:none;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+    <div class="panel">
+      <div class="panel-title">
+        <svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+        Fitness Evolution
+        <span class="panel-sub">Best &amp; average per generation</span>
+      </div>
+      <div style="position:relative;height:160px;width:100%;" id="ga-chart-wrap">
+        <canvas id="ga-chart" style="width:100%;height:100%;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Duty Schedule Table ── -->
+  <div id="ga-table-panel" class="panel" style="display:none;">
+    <div class="panel-title">
+      <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+      Optimised Duty Schedule
+      <span class="panel-sub" id="ga-table-label">—</span>
+    </div>
+    <table class="sched-table" id="ga-duty-table">
+      <thead>
+        <tr>
+          <th>Duty ID</th>
+          <th>Driver</th>
+          <th>Bus</th>
+          <th>Route</th>
+          <th>Shift</th>
+          <th>Hours</th>
+          <th>Rest (h)</th>
+          <th>Type</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="ga-duty-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+(function() {
+  let gaData = null;
+  let gaChart = null;
+
+  window.runGeneticAlgorithm = function() {
+    const btn      = document.getElementById('ga-run-btn');
+    const btnText  = document.getElementById('ga-btn-text');
+    const btnIcon  = document.getElementById('ga-btn-icon');
+    const progWrap = document.getElementById('ga-progress-wrap');
+    const progBar  = document.getElementById('ga-progress-bar');
+    const progLbl  = document.getElementById('ga-progress-label');
+    const statusLbl= document.getElementById('ga-status-label');
+
+    const params = {
+      n_duties:        parseInt(document.getElementById('ga-duties').value),
+      population_size: parseInt(document.getElementById('ga-pop').value),
+      generations:     parseInt(document.getElementById('ga-gen').value),
+      mutation_rate:   parseFloat(document.getElementById('ga-mut').value) / 100,
+    };
+
+    btn.disabled = true;
+    btnText.textContent = 'Evolving...';
+    btnIcon.textContent = '⏳';
+    progWrap.style.display = 'flex';
+    statusLbl.textContent = 'Running GA...';
+
+    let prog = 0;
+    const ticker = setInterval(() => {
+      prog = Math.min(prog + 2, 90);
+      progBar.style.width = prog + '%';
+      progLbl.textContent = `Generation ~${Math.floor(prog / 100 * params.generations)}/${params.generations}`;
+    }, 180);
+
+    fetch('/api/ga-schedule', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    })
+    .then(r => r.json())
+    .then(data => {
+      clearInterval(ticker);
+      progBar.style.width = '100%';
+      progLbl.textContent = 'Complete!';
+      setTimeout(() => { progWrap.style.display = 'none'; }, 800);
+      btn.disabled = false;
+      btnText.textContent = 'Run Again';
+      btnIcon.textContent = '▶';
+      statusLbl.textContent = `Fitness: ${data.fitness} · ${data.generations} generations`;
+
+      if (data.error) {
+        statusLbl.textContent = 'Error: ' + data.error;
+        return;
+      }
+
+      gaData = data;
+      renderGASummary(data);
+      renderGAChart(data.history);
+      renderGATable(data.duties);
+      explainSchedule();
+    })
+    .catch(err => {
+      clearInterval(ticker);
+      progWrap.style.display = 'none';
+      btn.disabled = false;
+      btnText.textContent = 'Run Genetic Algorithm';
+      btnIcon.textContent = '▶';
+      statusLbl.textContent = 'Error — check console';
+      console.error('GA error:', err);
+    });
+  };
+
+  function renderGASummary(data) {
+    const s = data.summary;
+    document.getElementById('ga-summary-row').style.display  = 'grid';
+    document.getElementById('ga-insight-row').style.display  = 'grid';
+    document.getElementById('ga-table-panel').style.display  = 'block';
+
+    animateNum('ga-s-total',   s.total_duties);
+    animateNum('ga-s-routes',  s.unique_routes);
+    animateNum('ga-s-drivers', s.drivers_used);
+    animateNum('ga-s-rest',    s.avg_rest_hours, 1);
+    animateNum('ga-s-fitness', data.fitness,    1);
+
+    document.getElementById('ga-table-label').textContent =
+      `${s.total_duties} duties · ${s.linked} linked · ${s.unlinked} unlinked`;
+  }
+
+  function animateNum(id, target, decimals) {
+    const el = document.getElementById(id);
+    let cur = 0, steps = 40;
+    const inc = target / steps;
+    const timer = setInterval(() => {
+      cur = Math.min(cur + inc, target);
+      el.textContent = decimals ? cur.toFixed(decimals) : Math.round(cur).toLocaleString();
+      if (cur >= target) clearInterval(timer);
+    }, 20);
+  }
+
+  function renderGAChart(history) {
+    const canvas = document.getElementById('ga-chart');
+    if (gaChart) { gaChart.destroy(); gaChart = null; }
+
+    const labels = history.map(h => h.generation);
+    const bestData = history.map(h => h.best_fitness);
+    const avgData  = history.map(h => h.avg_fitness);
+
+    if (typeof Chart === 'undefined') {
+      canvas.parentElement.innerHTML = '<p style="font-size:12px;color:var(--text-3);padding:8px;">Chart.js not loaded — add it to your HTML head.</p>';
+      return;
+    }
+
+    gaChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Best Fitness',
+            data: bestData,
+            borderColor: '#E8521A',
+            backgroundColor: 'rgba(232,82,26,0.08)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            borderWidth: 2,
+          },
+          {
+            label: 'Avg Fitness',
+            data: avgData,
+            borderColor: '#2563EB',
+            backgroundColor: 'rgba(37,99,235,0.06)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            borderWidth: 1.5,
+            borderDash: [4, 3],
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 600 },
+        plugins: {
+          legend: {
+            labels: {
+              color: '#9C9188',
+              font: { size: 11 },
+              boxWidth: 12,
+            },
+          },
+          tooltip: { mode: 'index', intersect: false },
+        },
+        scales: {
+          x: {
+            ticks: { color: '#9C9188', font: { size: 10 }, maxTicksLimit: 8 },
+            grid:  { color: 'rgba(120,108,95,0.08)' },
+          },
+          y: {
+            ticks: { color: '#9C9188', font: { size: 10 } },
+            grid:  { color: 'rgba(120,108,95,0.08)' },
+          },
+        },
+      },
+    });
+  }
+
+  function renderGATable(duties) {
+    const tbody = document.getElementById('ga-duty-body');
+    tbody.innerHTML = '';
+
+    duties.forEach(d => {
+      const scClass = {
+        Scheduled: 'sp-active',
+        Active: 'sp-active',
+        Break: 'sp-break',
+        Off: 'sp-offline',
+      }[d.status] || 'sp-offline';
+
+      const typeColor = d.duty_type === 'Linked'
+        ? 'background:rgba(37,99,235,0.1);color:#2563EB;'
+        : 'background:rgba(124,58,237,0.1);color:#7C3AED;';
+
+      const restColor = d.rest_hours > 0 && d.rest_hours < 8
+        ? 'color:var(--red);font-weight:600;'
+        : 'color:var(--text-2);';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-family:'Open Sans',sans-serif;font-weight:700;color:var(--orange)">${d.duty_id}</td>
+        <td>${d.driver}</td>
+        <td style="color:var(--text-3);font-size:12px;">${d.bus}</td>
+        <td><span style="background:var(--orange-dim);border:1px solid rgba(232,82,26,0.15);border-radius:5px;padding:2px 7px;font-family:'Open Sans',sans-serif;font-size:11px;font-weight:700;color:var(--orange)">${d.route}</span></td>
+        <td style="color:var(--text-2);">${d.shift_type}<br><span style="font-size:10px;color:var(--text-3);">${d.start_time}–${d.end_time}</span></td>
+        <td style="font-size:12px;color:var(--text-2);">${d.start_time}–${d.end_time}</td>
+        <td style="font-size:12px;${restColor}">${d.rest_hours > 0 ? d.rest_hours + 'h' : '—'}</td>
+        <td><span style="border-radius:5px;padding:2px 7px;font-size:11px;font-weight:500;${typeColor}">${d.duty_type}</span></td>
+        <td><span class="status-pill ${scClass}"><span class="sp-dot"></span>${d.status}</span></td>
+        <td></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  window.explainSchedule = function() {
+    if (!gaData) return;
+    const aiText  = document.getElementById('ga-ai-text');
+    const aiStatus= document.getElementById('ga-ai-status');
+    const aiBtn   = document.getElementById('ga-ai-btn');
+    if(aiText) aiText.textContent  = '✦ Analysing schedule with AI…';
+    if(aiStatus) aiStatus.textContent = 'Thinking…';
+    if(aiBtn) aiBtn.style.display = 'none';
+
+    fetch('/api/ga-schedule/explain', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ summary: gaData.summary, fitness: gaData.fitness }),
+    })
+    .then(r => r.json())
+    .then(resp => {
+      if(aiText) aiText.textContent  = resp.explanation || 'No explanation returned.';
+      if(aiStatus) aiStatus.textContent = 'AI analysis complete';
+      if(aiBtn) aiBtn.style.display = 'inline-block';
+    })
+    .catch(() => {
+      if(aiText) aiText.textContent  = 'AI analysis unavailable.';
+      if(aiStatus) aiStatus.textContent = 'Error';
+      if(aiBtn) aiBtn.style.display = 'inline-block';
+    });
+  };
+
+  window.explainDuty = function(duty) {
+    const aiText  = document.getElementById('ga-ai-text');
+    const aiStatus= document.getElementById('ga-ai-status');
+    if(aiText) aiText.textContent   = `✦ Explaining duty ${duty.duty_id}…`;
+    if(aiStatus) aiStatus.textContent = 'Thinking…';
+
+    const row = document.getElementById('ga-insight-row');
+    if(row) row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    fetch('/api/ga-schedule/explain', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ duty }),
+    })
+    .then(r => r.json())
+    .then(resp => {
+      if(aiText) aiText.innerHTML = `<strong style="color:var(--orange)">${duty.duty_id} · ${duty.driver}</strong><br>${resp.explanation || 'No explanation.'}`;
+      if(aiStatus) aiStatus.textContent = `AI insight for ${duty.duty_id}`;
+    })
+    .catch(() => {
+      if(aiText) aiText.textContent   = 'AI explanation unavailable.';
+      if(aiStatus) aiStatus.textContent = 'Error';
+    });
+  };
+
+  window.clearGAResults = function() {
+    gaData = null;
+    if (gaChart) { gaChart.destroy(); gaChart = null; }
+    document.getElementById('ga-summary-row').style.display = 'none';
+    document.getElementById('ga-insight-row').style.display = 'none';
+    document.getElementById('ga-table-panel').style.display = 'none';
+    document.getElementById('ga-duty-body').innerHTML = '';
+    document.getElementById('ga-status-label').textContent = 'Configure and run';
+  };
+})();
+</script>
+
+      <div class="section" id="sec-stops">
+  <div class="page-heading">
+    <h2>Bus Stops</h2>
+    <p>All bus stops across the South Delhi transit network</p>
+  </div>
+
+  
+
+  <div class="panel" style="margin-bottom:12px;padding:14px 18px;">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="position:relative;flex:1;min-width:200px;">
+        <svg viewBox="0 0 24 24" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:var(--text-3);pointer-events:none"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="stops-search" placeholder="Search by stop name or ID..."
+          style="width:100%;padding:8px 12px 8px 32px;border-radius:8px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-1);font-size:13px;font-family:'Open Sans',sans-serif;outline:none;">
+      </div>
+      <select id="stops-route-filter" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-1);font-size:13px;font-family:'Open Sans',sans-serif;cursor:pointer;">
+        <option value="">All Routes</option>
+      </select>
+      <select id="stops-hub-filter" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-1);font-size:13px;font-family:'Open Sans',sans-serif;cursor:pointer;">
+        <option value="">All Stop Types</option>
+        <option value="hub">Multi-Route Hubs (3+)</option>
+        <option value="single">Single Route</option>
+      </select>
+      <div style="font-size:12px;color:var(--text-3);white-space:nowrap;" id="stops-count-label">Loading...</div>
+    </div>
+  </div>
+
+  <div class="panel" style="padding:0;overflow:hidden;">
+    <div style="overflow-x:auto;max-height:520px;overflow-y:auto;">
+      <table class="sched-table" id="stops-table" style="min-width:700px;">
+        <thead style="position:sticky;top:0;background:var(--surface-0);z-index:1;">
+          <tr>
+            <th>Stop ID</th>
+            <th>Stop Name</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+            <th>Routes Serving</th>
+            <th>Total Trips</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody id="stops-tbody"></tbody>
+      </table>
+    </div>
+    <div id="stops-pagination" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border-soft);">
+      <div style="font-size:12px;color:var(--text-3);" id="stops-page-info"></div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="stopsPage(-1)" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-2);font-size:12px;cursor:pointer;">← Prev</button>
+        <button onclick="stopsPage(1)" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-2);font-size:12px;cursor:pointer;">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const RAW = [
+    [3106,"Rewla Khanpur Crossing",28.572151,76.980825],
+    [571,"Purani Basti Rewla Khanpur",28.569584,76.977685],
+    [572,"Rewla Khanpur Depot",28.56867407,76.97671441],
+    [1517,"Nehru Place Terminal",28.548578,77.255659],
+    [1701,"Nehru Place Terminal",28.54735,77.253991],
+    [1702,"Nehru Place",28.54755,77.249444],
+    [1708,"Andrews Ganj",28.566027,77.229627],
+    [1709,"South Extension",28.568367,77.22315],
+    [1715,"RK Puram Sec-12",28.570381,77.182761],
+    [1716,"RK Puram Sec-12",28.5723,77.1798],
+    [1717,"RK Puram Sec-12",28.5752,77.1778],
+    [1057,"RK Puram Sec-10",28.570222,77.17311],
+    [1063,"Munirka Family Planning",28.556991,77.174527],
+    [1064,"Munirka DDA Flats",28.555501,77.17666],
+    [1015,"IIT Gate",28.543571,77.20071],
+    [850,"Panchsheel Club / Sarvpriya Vihar",28.543924,77.205014],
+    [1233,"Nehru Place Terminal",28.548383,77.255294],
+    [468,"Kalkaji Mandir (MaaAnandmayeeMarg)",28.5479,77.263],
+    [470,"Kalkaji Depot",28.5375,77.2674],
+    [474,"Okhla Ph-I",28.5203,77.2777],
+    [665,"ESI Hospital Okhla",28.51529,77.281062],
+    [481,"Badarpur M B Road",28.4995,77.299267],
+    [937,"Badarpur Border (T)",28.493092,77.303489],
+    [2656,"Munirka Flats (Dwarka)",28.58374,77.06733],
+    [3322,"Okhla Extension (Abul Fazl Encalve)",28.5469,77.3066],
+    [1572,"Unani Hospital / Okhla Ext Thokar 3",28.558951,77.296058],
+    [1637,"Okhla Village",28.563423,77.291309],
+    [664,"Sri Niwaspuri / PG DAV College Lajpat Nagar",28.56675,77.253117],
+    [337,"Lajpat Nagar Ring Road",28.565391,77.248511],
+    [846,"Green Park",28.5572,77.2068],
+    [847,"Hauz Khas",28.5529,77.2051],
+    [849,"IIT Gate",28.5462,77.2025],
+    [3741,"IIT Gate",28.546098,77.195698],
+    [2404,"Munirka Family Planning",28.553757,77.178902],
+    [2405,"Munirka DDA Flats",28.555401,77.176406],
+    [2407,"Vasant Vihar Depot",28.558295,77.172165],
+    [4124,"Vasant Vihar Poorvi Marg",28.5613,77.169],
+    [3041,"Shanti Niketan / RK Puram Sec 8",28.573033,77.1634],
+    [2373,"Shanti Niketan / RK Puram Sec 9",28.57478249,77.16876999],
+    [1224,"Vasant Vihar Depot",28.558899,77.171968],
+    [1175,"Rewla Khanpur Depot",28.56890762,76.97642902],
+    [1965,"Purani Basti Rewla Khanpur",28.569594,76.977464],
+    [2112,"OKHLA DEPOT",28.5187038,77.2851174],
+    [1529,"Hamdard Nagar / Sangam Vihar",28.511838,77.249778],
+    [2106,"RK Puram Sec 13",28.57133,77.181727],
+    [1406,"South Extension",28.569014,77.216908],
+    [1407,"South Extension",28.568824,77.220684],
+    [456,"Andrews Ganj",28.565987,77.230567],
+    [458,"Lajpat Nagar (Ring Road)",28.565202,77.242598],
+    [459,"Lajpat Nagar Ring Road",28.565781,77.249098],
+    [2828,"Mehrauli Terminal",28.52131611,77.18304673],
+    [2496,"Vasant Kunj sec A pkt B/C",28.510335,77.169761],
+    [2497,"Vasant Kunj Sec-A ILBS",28.511635,77.1666],
+    [2499,"Vasant Kunj Sec-D/3-4",28.516848,77.16131],
+    [2500,"Vasant Kunj Sec-B165",28.522156,77.157576],
+    [2505,"Vasant Kunj Sec-C8",28.536742,77.139956],
+    [4473,"Sec E Pkt- 2 Vasant Kunj",28.540831,77.130344],
+    [570,"Rewla Khanpur Crossing",28.572355,76.980956],
+    [2213,"Rewla Khanpur Village",28.567358,76.982136],
+    [3689,"SecE-2 Pkt 12 Vasant Kunj",28.540177,77.131068],
+    [3691,"Vasant Kunj Sec-C80",28.53678,77.140106],
+    [3693,"Kathuria Public School/Vasant Kunj D-7",28.531059,77.146484],
+    [3695,"Vasant Kunj Sec-B73",28.522576,77.157398],
+    [3696,"Vasant Kunj Sec-D/3-4",28.5169,77.16152],
+    [3698,"Vasant Kunj Sec-A",28.511783,77.166724],
+    [3699,"Vasant Kunj Sec-A  Pkt - B/C",28.510465,77.166724],
+    [3706,"Mehrauli Terminal",28.52182294,77.18341792],
+    [1509,"Defence Colony (Lajpat Nagar Mtr Stn)",28.573217,77.237783],
+    [3095,"Siri Fort Road",28.55322825,77.22833998],
+    [20054,"Panchsheel Enclave",28.54306111,77.23140967],
+    [3097,"Chirag Delhi",28.53898092,77.23230398],
+    [3098,"Sheikh Sarai Phase II",28.53371245,77.23220962],
+    [20341,"Khanpur Ambedkar Nagar",28.51621073,77.22695847],
+    [2484,"Ambedkar Nagar Terminal / DIPSAR",28.516101,77.223607],
+    [2486,"Saket Crossing",28.5176,77.216583],
+    [2488,"Saket Metro Sation",28.520338,77.202869],
+    [178,"Mehrauli Terminal",28.52182294,77.18341792],
+    [611,"Munirka Flats (Dwarka)",28.58367,77.06701],
+    [312,"Munirka Family Planning",28.553757,77.178902],
+    [2678,"Okhla Tank",28.548375,77.276524],
+    [2687,"Badarpur Village",28.502109,77.300236],
+    [1060,"RK Puram Sec 1",28.563268,77.178557],
+    [2204,"RK Puram Sec-1",28.564139,77.178605],
+    [3974,"RK Puram Sec-12(Sangam Cinema)",28.573611,77.173534],
+    [4187,"RK Puram Sec 9",28.575644,77.172368],
+    [316,"Okhla Tank",28.548007,77.276605],
+    [319,"Kalkaji Xing",28.55795,77.26895],
+    [1516,"Nehru Place",28.5486,77.2492],
+    [2827,"RK Puram Sec 1",28.562952,77.178481],
+    [1062,"Munirka Village (T)",28.558583,77.173811],
+    [3062,"Vasant Vihar F Block Poorvi Marg",28.560417,77.1611],
+    [3063,"Modern School  Vasant Vihar F Block",28.559967,77.157317],
+    [3065,"CPWD Colony Vasant Vihar",28.554792,77.164694],
+    [460,"Lajpat Nagar Crossing",28.564183,77.250367],
+    [467,"Kalkaji Mandir",28.55205,77.2645],
+    [1799,"Okhla Village",28.563283,77.291386],
+    [1801,"Unani Hospital / Okhla Ext Thokar 3",28.55898,77.296216],
+    [2592,"Okhla Extension (Abul Fazl Encalve)",28.54651,77.307126],
+    [3050,"RK Puram Crossing",28.568315,77.18357],
+    [3051,"RK Puram Sec-1",28.56436,77.18025],
+    [4035,"Andrews Ganj Shiv Mandir / Ansal Plaza",28.565333,77.224667],
+    [4040,"Khel Gaon / Siri Fort Road",28.5507,77.210817],
+    [4042,"Panchsheel Club",28.546,77.2093],
+    [3419,"Begumpur (Malviya Nagar)",28.536531,77.209733],
+    [853,"Malviya Nagar",28.535406,77.208553],
+    [2406,"Munirka Family Planning",28.556815,77.174211],
+    [2973,"Munirka Village (T)",28.558804,77.173749],
+    [3383,"Lajpat Nagar Ring Road",28.564891,77.242826],
+    [1068,"IIT Gate",28.545957,77.196984],
+    [1016,"IIT Gate (Aurobindo Marg)",28.54585,77.201967],
+    [1018,"Hauz Khas",28.553,77.2049],
+    [1019,"Green Park",28.558583,77.206733],
+    [1225,"Panchsheel Club",28.543183,77.213617],
+    [1570,"Kalkaji Depot",28.539467,77.266233],
+    [1080,"Kalkaji Mandir (MaaAnandmayeeMarg)",28.547767,77.262833],
+    [4604,"Kalka Ji Depot Govindpuri",28.5383,77.2658],
+    [1519,"Govindpuri Gali No 5",28.537554,77.261339],
+    [1521,"Govindpuri Extn Gali No. 16",28.5329,77.2596],
+    [1522,"DDA Flats Kalkaji",28.531895,77.259197],
+    [1523,"DDA Market Kalkaji",28.529982,77.258506],
+    [2408,"Vasant Vihar",28.562822,77.167991],
+    [3603,"RK Puram Sec-1",28.564222,77.179815],
+    [2377,"RK Puram Sec-3",28.55678,77.184877],
+    [939,"Badarpur M B Road / Rajiv Gandhi Stadium",28.499178,77.299004],
+    [2115,"Okhla Phase 1",28.520517,77.277267],
+    [4356,"Hauz Khas Terminal",28.5433891,77.2075401],
+    [1809,"Panchsheel Club (Sarv Priya Vihar)",28.54372,77.205142],
+    [4258,"IIT Gate",28.542778,77.200665],
+    [864,"Sheikh Sarai Phase II",28.53305,77.230667],
+    [867,"Ambedkar Nagar Terminal",28.5150204,77.2295507],
+    [868,"Ambedkar Nagar Depot",28.515267,77.2284],
+    [869,"Khanpur Extension / Devli Xing",28.514,77.2344],
+    [872,"Hamdard Nagar / Sangam Vihar",28.512167,77.248667],
+    [857,"Saket A Block (Malviya Nagar Metro Station)",28.528,77.205],
+    [3957,"Saket M Block",28.528453,77.215185],
+    [3958,"Saket Terminal",28.52287,77.216678],
+    [3959,"Saket J Block",28.519486,77.215852],
+    [3960,"Saket Crossing",28.5179,77.216283],
+    [3962,"DIPSAR Ambedkar Nagar College of Pharmacy",28.516189,77.224793],
+    [22589,"RK Puram Sec-7",28.571333,77.170761],
+    [2782,"Panchsheel Club",28.544567,77.208833],
+    [2788,"Andrews Ganj Shiv Mandir / Ansal Plaza",28.56545,77.2245],
+    [4081,"Saidul-A-Jab / Saket Metro Station",28.520753,77.20203],
+    [3414,"Saket A block(Malviya Nagar Metro Station)",28.5278,77.2052],
+    [2483,"Ambedkar Nagar Depot",28.5151,77.2286],
+    [2482,"Khanpur Extension / Devli Crossing",28.513663,77.234905],
+    [4044,"M Block Greater Kailash- II",28.534913,77.243555],
+    [4118,"Chandan Market Greater Kailash- II",28.531605,77.245826],
+    [4119,"S Block Greater Kailash- II",28.528958,77.245044],
+    [3043,"Sarojini Nagar Depot",28.574858,77.189833],
+    [3044,"M Block Sarojini Nagar",28.578472,77.189692],
+    [667,"Okhla Depot IV CWS II",28.5187039,77.2851174],
+    [4182,"Khanpur Village",28.5137,77.2349],
+    [2119,"CRPF Camp Okhla Phase 1",28.52855,77.270367],
+    [2120,"DDA Kalkaji Extn",28.526817,77.2669],
+    [2122,"DDA Flats Kalkaji",28.5254,77.2568],
+    [1524,"DDA Flats KalkaJi",28.528315,77.257817],
+    [852,"Begumpur (Malviya Nagar)",28.53700863,77.20989818],
+    [4183,"Saket J Block",28.51973,77.215675],
+    [4184,"Saket Terminal",28.522809,77.216407],
+    [4185,"Saket M Block",28.528215,77.214988],
+    [1088,"Lajpat Nagar Crossing",28.5643,77.2501],
+    [1081,"Kalkaji Mandir",28.551166,77.263849],
+    [2416,"Badarpur Village",28.502051,77.300104],
+    [1808,"Panchsheel Enclave",28.5432641,77.2098923],
+    [2779,"E Block Greater Kailash- II",28.537437,77.240908],
+    [2778,"M Block Greater Kailash- II",28.534662,77.243609],
+    [2777,"Chandan Market Greater Kailash- II",28.531741,77.245673],
+    [2776,"S Block Greater Kailash- II",28.52922,77.245027],
+    [1802,"Nehru Place",28.547317,77.254033],
+    [3164,"M Block Sarojini Nagar",28.578454,77.189969],
+    [3165,"Sarojini Nagar Depot",28.573407,77.189995],
+    [3105,"Rewla Khanpur Village",28.567312,76.98203],
+    [5076,"Sarojini Nagar Market (B H Singh Marg)",28.5795469,77.1964554],
+    [5077,"I Block Sarojini Nagar",28.5793728,77.1923393],
+    [4386,"IIT Gate",28.5439,77.2009],
+    [4589,"IIT Gate",28.5428,77.2006],
+    [1074,"Govindpuri Ext Gali No 16",28.533575,77.259665],
+    [1076,"Govindpuri Gali No 5",28.537641,77.261185],
+    [4012,"L Block Gurudwara Kalkaji",28.54004,77.258381],
+    [4014,"Kalkaji BBlock",28.5435,77.2515],
+    [4219,"Nehru Place Crossing / Paras Cinema",28.5453,77.2505],
+    [3890,"Nehru Place Apartments",28.5439,77.2461],
+    [3407,"Sheikh Sarai Phase II",28.533688,77.231819],
+    [3405,"Khanpur Ambedkar Nagar",28.51624057,77.2266045],
+    [3418,"Malviya Nagar",28.5356,77.2085],
+    [22564,"Sheikh Sarai Phase II",28.53368738,77.231822],
+    [3493,"Chirag Delhi",28.53925027,77.23198435],
+    [20033,"Panchsheel Enclave",28.54304648,77.23107505],
+    [3389,"Siri Fort Road",28.55281904,77.22796341],
+  ];
+
+  const CSV_ROUTES = {
+    3106:[31],571:[31,347,391,787,831,993,1044,1340,1523,10011,10451],
+    572:[31,136,235,316,347,348,787,831,1044,1340,1523,10451],
+    1517:[32,414,1411,10153,10395,10642],1701:[32,168,414,808,840,10642],
+    1702:[32,808,10153,10642],1708:[32,46,55,161,178,295,319,472,486,960,1118,1142,1747,2052,2095,10019,10024,10109,10157,10439],
+    1709:[32,46,90,161,178,295,319,472,486,798,960,1118,1142,1176,1347,1747,2052,2095,5150,5218,5228,5229,10015,10024,10092,10109,10157,10251,10439],
+    1715:[32,178,547,584,727,960,1118,1142,1747,2052,2095,10029,10124,10157,10660],
+    1716:[32,178,547,584,727,960,1118,1142,1747,2052,2095,10029,10124,10157,10660],
+    1717:[32,178,547,584,727,960,1118,1142,1747,2052,2095,10029,10124,10157,10660],
+    1057:[39,312,625,778,870,985,1010,1344,1492,2070,2140,5181,5215,5243,5266,5289,5670,5682,5715,5733,5747,5756,10080,10238],
+    1063:[39,55,236,312,414,449,529,597,646,778,840,1010,1042,1344,1596,1596,1739,1750,2140,5202,5261,5292,5293,5294,5718],
+    1064:[39,55,236,312,414,449,529,597,646,778,840,1010,1042,1344,1596,1739,1750,5202,5252,5261,5292,5293],
+    1015:[39,229,522],850:[39,55,597,1042,5181,5195,5198,5209,5671,10037,10080],
+    1233:[39,597,1042,10118,10471,10523],468:[39,441,1042,2149],
+    470:[39,1042,2149,10163],474:[39,676,1042,1463,2149,5173,10034,10163],
+    665:[39,676,1042,1463,2149,5014,5172,10034,10163],
+    481:[39,286,1042,2149,5172,5683,5737,10115,10396],
+    937:[39,286,315,414,548,676,799,840,1042,1049,1099,1391,1789,1795,1836,2095,2149,5175,5185,5191,5230,5268,5269,5270,5445,5466,5476,5627,5628,5639,5642,5643,5656,5658,5683,5684,5697,5736,5737,5743,5906,5940,5945,5975,6005,10015,10024,10034,10092,10109,10115,10181,10229,10241,10365,10396,10487,10510,10603],
+    2656:[41,133,262,465,503,696,10046,10079,10081,10337,10387,10571,10616],
+    3322:[46,772],1572:[46,772,5124,5186,5591,5624,5625,5626,5669],
+    1637:[46,55,772,869,5124,5157,5158,5159,5186,5202,5221,5437,5591,5624,5625,5626,5653,5669,5688,5818],
+    664:[46,168,178,295,441,472,486,960,1118,1142,5163,5164,5165,5170,5171,5227,5229,5232,5248,5249,5429,5448,5459,5621,5622,5623,5624,5652,5658,5669,5732,5733,5743,5804,5877,5928,5962,5963,5976,10024,10066,10157,10186,10209,10363,10368,10369,10423,10439],
+    337:[46,178,295,472,486,960,1118,1142,5165,5171,5227,5229,5232,5248,5249,5429,5448,5459,5621,5622,5623,5624,5652,5658,5732,5804,5877,5928,5962,5963,5976,10019,10024,10157,10312,10363,10368,10369,10439],
+    846:[46,1665,1901,5196,5199,5200,5206,5207,5208,5209,5231,5244,5447,5604,5663,5664,5665,5666,5667,5673,5674,5675,5689,5694,5698,5711,5719,5746,5761,5908,5934,10032,10145,10362],
+    847:[46,1665,1901,5196,5199,5200,5206,5207,5208,5209,5231,5244,5447,5604,5663,5664,5665,5666,5667,5673,5674,5675,5689,5694,5698,5711,5719,5746,5761,5908,5934,10032,10145,10362],
+    849:[46,1665,5196,5199,5200,5206,5207,5208,5209,5231,5447,5663,5664,5665,5666,5667,5673,5674,5675,5694,5698,5711,5719,5746,5908,5934,10032,10145,10362],
+    2404:[46,414,599,1010,1042,1725,1739,5182,5251,5428,5648,5649,5670,5671,5720,5759,5760,5761,10066,10119,10253,10325,10328,10351],
+    2405:[46,414,599,1010,1042,1725,1739,5182,5251,5428,5648,5649,5670,5671,5720,5759,5760,5761,10066,10119,10253,10325,10328,10351],
+    2407:[46,90,236,414,528,597,598,599,798,840,1042,1739,5238,5239,5254,5255,5256,5719,5720,5759,5760,5761,10037,10351],
+    3041:[55,807,1644,10626],2373:[55,998,1010,5300,10040,10553],
+    1224:[55,90,236,312,449,529,597,646,1042,1596,1750,5202,5243,5292,5293,5294,5449,5718,5721,5722,5723,10179,10182,10192,10324,10345],
+    1175:[136,235,316,347,710,788,1014,1371,1541,1569,1652,2150,10014,10049,10404,10419],
+    1965:[136,235,274,316,347,710,788,889,1098,1159,1313,1371,1541,1569,1652,1718,2150,5967,10023,10232,10404,10419],
+    2112:[141,461,548,1219,10490],
+    1529:[141,286,441,676,866,1020,1425,1850,5164,5175,5186,5188,5203,5212,5216,5217,5230,5268,5269,5270,5428,5445,5476,5635,5639,5640,5641,5642,5648,5649,5655,5656,5657,5658,5659,5670,5671,5679,5680,5681,5683,5684,5697,5698,5728,5735,5736,5737,5895,5940,5945,5969,5975,5979,5987,6000,10015,10025,10026,10066,10080,10109,10115,10119,10154,10156,10181,10229,10241,10253,10316,10325,10328,10349,10358,10379,10396,10487,10490,10510,10531,10553],
+    2106:[161,570,625,667,844,1081,1263,1411,1644,1933,2149,5135,5154,5155,5156,5191,5265,5275,5276,5277,5278,5337,5410,5696,5699,5700,5702,5704,5715,5716,5769,5770,5929,5950,5959,5986,10007,10021,10070,10231,10249,10254,10255,10265,10268,10281,10290,10330,10360,10394,10471],
+    1406:[161,178,183,295,319,472,486,844,960,1118,1137,1142,1263,1411,1747,1917,1933,1966,2052,2070,2095,2140,5135,5154,5155,5156,5172,5173,5185,5191,5194,5195,5196,5199,5200,5202,5226,5229,5230,5232,5248,5249,5254,5265,5266,5275,5276,5277,5278,5337,5410,5429,5448,5621,5623,5639,5640,5643,5658,5693,5694,5695,5696,5699,5700,5702,5715,5716,5717,5722,5723,5732,5742,5745,5804,5877,5929,5950,5957,5959,5962,5963,5976,5994,10021,10034,10092,10231,10249,10254,10260,10265,10268,10281,10290,10330,10360,10363,10368,10471],
+    456:[55,161,178,295,319,472,486,844,960,1118,1142,1263,1411,1747,1966,2052,2095,2140,5184,5202,5210,5211,5212,5240,5265,5275,5276,5277,5278,5337,5410,5617,5677,5685,5693,5694,5695,5696,5699,5700,5702,5715,5716,5717,5919,5922,5929,5950,5959,5965,10021,10034,10092,10231,10249,10254,10260,10265,10268,10281,10290,10330,10360,10471,10677],
+    937:[937],
+    872:[286,1020,1425,1850,5186,5203,5213,5214,5216,5217,5230,5268,5269,5270,5428,5445,5476,5477,5635,5639,5640,5641,5642,5648,5649,5653,5655,5656,5657,5679,5681,5697,5698,5735,5736,5737,5895,5940,5945,5969,5975,5979,5987,10004,10026,10080,10119,10156,10325,10328,10349,10358,10379,10396,10531,10553],
+  };
+
+  const stopRouteMap = {};
+  const stopTripMap = {};
+
+  const CSV_TEXT = `31,571\n31,572\n32,1517\n32,1701\n32,1702\n32,1708\n32,1709\n32,1715\n32,1716\n32,1717\n39,1057\n39,1063\n39,1064\n39,1015\n39,850\n39,1233\n39,468\n39,470\n39,474\n39,665\n39,481\n39,937\n41,2656\n46,3322\n46,1572\n46,1637\n46,664\n46,337\n46,1708\n46,1709\n46,846\n46,847\n46,849\n46,3741\n46,2404\n46,2405\n46,2407\n46,4124\n46,3041\n55,2373\n55,1224\n55,1063\n55,1064\n55,1068\n55,1016\n55,1018\n55,1019\n55,1406\n55,1407\n55,456\n55,458\n55,459\n55,1799\n55,1801\n55,2592\n90,1709\n90,2827\n90,1062\n90,2407\n90,3062\n90,3063\n90,3065\n133,611\n136,1175\n136,1965\n141,2112\n141,1529\n161,2106\n161,1406\n161,1407\n161,456\n161,458\n161,459\n168,664\n168,460\n168,467\n168,1701\n168,1802\n168,3097\n168,3098\n168,20341\n168,2484\n168,2486\n168,2488\n168,3706\n178,664\n178,337\n178,1708\n178,1709\n178,1715\n178,1716\n178,1717\n183,1509\n183,3095\n183,20054\n183,3097\n183,3098\n183,20341\n183,2484\n183,2486\n183,2488\n209,570\n209,571\n209,572\n220,2828\n220,2496\n220,2497\n220,2499\n220,2500\n220,2505\n220,4473\n229,2828\n229,1015\n229,1016\n229,1018\n229,1019\n234,2828\n235,1175\n235,1965\n236,1224\n236,1063\n236,1064\n262,611\n274,1965\n286,3689\n286,3691\n286,3693\n286,3695\n286,3696\n286,3698\n286,3699\n286,4081\n286,3960\n286,3962\n286,867\n286,868\n286,869\n286,872\n286,481\n286,937\n295,664\n295,337\n295,3383\n295,1708\n295,4035\n295,4040\n295,4042\n295,3419\n295,853\n295,3706\n312,2404\n312,2405\n312,2406\n312,2973\n312,1060\n312,2204\n312,3974\n312,4187\n315,2678\n315,2687\n315,937\n316,1175\n316,1965\n319,1509\n319,1708\n319,1709\n319,3050\n319,3051\n319,2204\n319,2373\n347,1175\n347,1965\n347,570\n347,2213\n348,570\n348,571\n348,572\n367,3689\n367,3691\n367,3693\n367,3695\n367,3696\n367,3698\n367,3699\n367,3706\n391,570\n391,571\n414,937\n414,939\n414,2115\n414,1570\n414,1080\n414,1701\n414,1802\n414,4356\n414,1809\n414,4258\n414,2404\n414,2405\n414,2406\n414,1060\n414,3974\n414,4187\n441,664\n441,460\n441,467\n441,468\n441,4604\n441,1519\n441,1521\n441,1522\n441,1523\n441,1529\n445,3689\n445,3691\n445,3693\n445,3695\n445,3696\n445,3698\n445,3699\n445,3706\n449,1224\n449,2973\n449,1060\n449,3603\n461,2112\n461,2115\n461,2119\n461,2120\n461,2122\n465,2656\n472,664\n472,337\n472,3383\n472,1708\n472,4035\n472,4040\n472,4042\n472,4356\n472,1809\n472,4258\n472,3706\n486,664\n486,3383\n486,1708\n486,1709\n486,3043\n486,3044\n490,3689\n490,3691\n490,3693\n490,3695\n490,3696\n490,3698\n490,3699\n503,611\n522,2828\n522,1015\n522,850\n522,2782\n522,2788\n522,456\n522,458\n522,459\n528,3050\n528,3051\n528,2827\n528,1062\n528,2407\n528,2408\n529,1224\n529,2973\n529,1060\n529,3603\n547,1715\n547,1716\n547,1717\n548,2112\n548,481\n548,937\n570,2106\n584,1715\n584,1716\n584,1717\n597,1224\n597,1063\n597,1064\n597,1068\n597,850\n597,4369\n597,1233\n599,2404\n599,2405\n599,2406\n599,2407\n599,2408\n613,4035\n613,4040\n613,4042\n613,3419\n613,853\n613,857\n613,864\n613,867\n613,868\n613,869\n613,872\n625,22589\n625,1057\n625,2377\n646,1224\n646,2973\n646,1060\n667,2106\n676,474\n676,665\n676,1529\n676,4182\n676,2483\n676,2484\n676,2486\n676,2488\n696,2656\n710,1175\n710,1965\n712,4081\n712,3960\n712,3962\n712,4586\n712,22564\n712,3493\n712,20033\n712,3389\n717,2828\n717,3418\n717,852\n717,2782\n717,2788\n717,456\n717,458\n717,2467\n717,459\n727,1715\n727,1716\n727,1717\n772,3322\n772,1572\n772,1637\n775,2827\n775,1062\n778,1057\n778,2827\n778,1062\n778,1063\n778,1064\n787,570\n787,571\n787,572\n788,1175\n788,1965\n798,1709\n798,2827\n798,1062\n798,2407\n798,3062\n798,3063\n798,3065\n799,3689\n799,3691\n799,3693\n799,3695\n799,3696\n799,3698\n799,22545\n799,4081\n799,3960\n799,3962\n799,22541\n799,868\n799,869\n799,872\n799,481\n799,937\n807,3041\n808,467\n808,1701\n808,1802\n808,1233\n811,3105\n831,570\n831,571\n831,572\n840,937\n840,939\n840,2115\n840,1570\n840,1080\n840,1701\n840,1808\n840,1809\n840,3741\n840,2404\n840,2405\n840,2407\n840,2408\n844,2106\n844,1406\n844,1407\n844,456\n844,2467\n844,459\n866,872\n866,667\n869,1799\n869,1801\n869,2592\n870,22589\n870,1057\n870,2377\n870,1407\n870,456\n870,2467\n889,1965\n960,664\n960,337\n960,1708\n960,1709\n960,1715\n960,1716\n960,1717\n985,3050\n985,3051\n985,2204\n993,570\n993,2213\n998,2373\n1010,2373\n1010,22589\n1010,1057\n1010,1062\n1010,1063\n1010,1064\n1010,857\n1010,3957\n1010,3958\n1010,3959\n1010,3960\n1010,3962\n1010,867\n1010,868\n1010,869\n1010,872\n1020,872\n1020,1076\n1020,1080\n1020,1081\n1020,1088\n1042,1224\n1042,1063\n1042,1064\n1042,1068\n1042,850\n1042,1225\n1042,1233\n1042,468\n1042,470\n1042,474\n1042,665\n1042,481\n1042,937\n1044,3105\n1044,3106\n1044,571\n1044,572\n1049,2678\n1049,2687\n1049,937\n1081,2106\n1098,1965\n1099,937\n1099,939\n1099,667\n1118,664\n1118,337\n1118,1708\n1118,1709\n1118,1715\n1118,1716\n1118,1717\n1137,1406\n1137,1407\n1137,4035\n1137,4040\n1137,4042\n1137,1225\n1137,4044\n1137,4118\n1137,4119\n1140,2204\n1142,664\n1142,337\n1142,1708\n1142,1709\n1142,1715\n1142,1716\n1142,1717\n1143,2828\n1143,1015\n1143,1016\n1143,1018\n1143,1019\n1159,1965\n1176,2776\n1176,2777\n1176,2778\n1176,2779\n1176,1808\n1176,2782\n1176,2788\n1176,1709`;
+
+  const lines = CSV_TEXT.trim().split('\n');
+  lines.forEach(line => {
+    const [route, stop] = line.split(',').map(Number);
+    if (!stopRouteMap[stop]) stopRouteMap[stop] = new Set();
+    stopRouteMap[stop].add(route);
+    stopTripMap[stop] = (stopTripMap[stop] || 0) + 1;
+  });
+
+  const seen = new Set();
+  const ALL_STOPS = [];
+  RAW.forEach(([id, name, lat, lon]) => {
+    if (!seen.has(id)) {
+      seen.add(id);
+      const routes = stopRouteMap[id] ? [...stopRouteMap[id]] : [];
+      ALL_STOPS.push({ id, name, lat, lon, routes, trips: stopTripMap[id] || 0 });
+    }
+  });
+
+  ALL_STOPS.sort((a, b) => b.routes.length - a.routes.length);
+
+  // ── Expose ALL_STOPS globally so the overview panel can use it ──
+  window._ALL_STOPS = ALL_STOPS;
+
+  const totalRoutes = new Set(ALL_STOPS.flatMap(s => s.routes)).size;
+  const hubs = ALL_STOPS.filter(s => s.routes.length >= 3).length;
+  const totalTrips = ALL_STOPS.reduce((sum, s) => sum + s.trips, 0);
+
+  function animNum(id, target) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let cur = 0; const inc = target / 40;
+    const t = setInterval(() => { cur = Math.min(cur + inc, target); el.textContent = Math.round(cur).toLocaleString(); if (cur >= target) clearInterval(t); }, 25);
+  }
+  animNum('stops-total', ALL_STOPS.length);
+  animNum('stops-routes', totalRoutes);
+  animNum('stops-hubs', hubs);
+  animNum('stops-trips', totalTrips);
+
+  const routeSet = [...new Set(ALL_STOPS.flatMap(s => s.routes))].sort((a,b) => a-b);
+  const routeFilter = document.getElementById('stops-route-filter');
+  if (routeFilter) {
+    routeSet.forEach(r => {
+      const opt = document.createElement('option');
+      opt.value = r; opt.textContent = 'Route ' + r;
+      routeFilter.appendChild(opt);
+    });
+  }
+
+  let stopsCurrentPage = 1;
+  const PAGE_SIZE = 30;
+  let filteredStops = [...ALL_STOPS];
+
+  function renderStopsTable() {
+    const tbody = document.getElementById('stops-tbody');
+    if (!tbody) return;
+    const start = (stopsCurrentPage - 1) * PAGE_SIZE;
+    const page = filteredStops.slice(start, start + PAGE_SIZE);
+
+    tbody.innerHTML = '';
+    page.forEach(stop => {
+      const isHub = stop.routes.length >= 3;
+      const routePills = stop.routes.slice(0, 4).map(r =>
+        `<span style="display:inline-flex;margin:1px;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:700;background:var(--orange-dim);border:1px solid rgba(232,82,26,0.15);color:var(--orange)">${r}</span>`
+      ).join('');
+      const extra = stop.routes.length > 4 ? `<span style="font-size:10px;color:var(--text-3);margin-left:2px;">+${stop.routes.length - 4}</span>` : '';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-family:'Open Sans',sans-serif;font-weight:700;color:var(--orange);font-size:11px">${stop.id}</td>
+        <td style="font-weight:500;font-size:12px">${stop.name}</td>
+        <td style="font-size:12px;color:var(--text-3)">${stop.lat.toFixed(5)}</td>
+        <td style="font-size:12px;color:var(--text-3)">${stop.lon.toFixed(5)}</td>
+        <td>${routePills}${extra}</td>
+        <td style="font-size:12px;color:var(--text-2);text-align:center">${stop.trips}</td>
+        <td><span style="padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;background:${isHub ? 'rgba(37,99,235,0.1)' : 'rgba(110,98,84,0.08)'};color:${isHub ? '#2563EB' : 'var(--text-3)'}">${isHub ? 'Hub' : 'Stop'}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('stops-page-info').textContent =
+      `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, filteredStops.length)} of ${filteredStops.length} stops`;
+    document.getElementById('stops-count-label').textContent = `${filteredStops.length} stops`;
+  }
+
+  window.stopsPage = function(dir) {
+    const totalPages = Math.ceil(filteredStops.length / PAGE_SIZE);
+    stopsCurrentPage = Math.max(1, Math.min(totalPages, stopsCurrentPage + dir));
+    renderStopsTable();
+  };
+
+  function applyStopsFilters() {
+    const search = (document.getElementById('stops-search')?.value || '').toLowerCase();
+    const route = document.getElementById('stops-route-filter')?.value || '';
+    const hubFilter = document.getElementById('stops-hub-filter')?.value || '';
+    filteredStops = ALL_STOPS.filter(s => {
+      if (route && !s.routes.includes(Number(route))) return false;
+      if (hubFilter === 'hub' && s.routes.length < 3) return false;
+      if (hubFilter === 'single' && s.routes.length !== 1) return false;
+      if (search && !`${s.id} ${s.name}`.toLowerCase().includes(search)) return false;
+      return true;
+    });
+    stopsCurrentPage = 1;
+    renderStopsTable();
+  }
+
+  document.getElementById('stops-search')?.addEventListener('input', applyStopsFilters);
+  document.getElementById('stops-route-filter')?.addEventListener('change', applyStopsFilters);
+  document.getElementById('stops-hub-filter')?.addEventListener('change', applyStopsFilters);
+
+  setTimeout(renderStopsTable, 100);
+
+  // ── Build Overview stops panel once data is ready ──
+  setTimeout(function() {
+    const container = document.getElementById('overview-stops-list');
+    if (!container || !window._ALL_STOPS) return;
+    // Show top 12 stops by route count
+    const top = window._ALL_STOPS.slice(0, 12);
+    top.forEach(stop => {
+      const isHub = stop.routes.length >= 3;
+      const routePills = stop.routes.slice(0, 3).map(r =>
+        `<span class="stops-mini-pill">${r}</span>`
+      ).join('');
+      const extra = stop.routes.length > 3
+        ? `<span style="font-size:9px;color:var(--text-3);">+${stop.routes.length - 3}</span>`
+        : '';
+      const row = document.createElement('div');
+      row.className = 'stops-mini-row';
+      row.innerHTML = `
+        <span class="stops-mini-id">${stop.id}</span>
+        <span class="stops-mini-name">${stop.name}</span>
+        <div class="stops-mini-routes">${routePills}${extra}</div>
+        <span class="${isHub ? 'stops-mini-hub' : 'stops-mini-stop'}">${isHub ? 'Hub' : 'Stop'}</span>
+        <span class="stops-mini-coords">${stop.lat.toFixed(4)}, ${stop.lon.toFixed(4)}</span>
+      `;
+      container.appendChild(row);
+    });
+  }, 150);
+
+})();
+</script>
+
+      <div class="section" id="sec-fleet">
+  <div class="page-heading">
+    <h2>Fleet Management</h2>
+    <p>Bus fleet overview — all registered DTC buses in the South Delhi network</p>
+  </div>
+ 
+  <div class="stat-grid" style="margin-bottom:20px;">
+    <div class="stat-card c-blue">
+      <div class="sc-top">
+        <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg></div>
+        <div class="sc-trend up">↑ Active</div>
+      </div>
+      <div class="sc-num" id="fleet-total">0</div>
+      <div class="sc-label">Total Buses</div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="100%"></div></div>
+    </div>
+    <div class="stat-card c-green">
+      <div class="sc-top">
+        <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+        <div class="sc-trend up">↑ On Route</div>
+      </div>
+      <div class="sc-num" id="fleet-active">0</div>
+      <div class="sc-label">Active Buses</div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="70%"></div></div>
+    </div>
+    <div class="stat-card c-orange">
+      <div class="sc-top">
+        <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg></div>
+        <div class="sc-trend neu">— Routes</div>
+      </div>
+      <div class="sc-num" id="fleet-routes">0</div>
+      <div class="sc-label">Unique Routes</div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="82%"></div></div>
+    </div>
+    <div class="stat-card c-yellow">
+      <div class="sc-top">
+        <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+        <div class="sc-trend neu">Depots</div>
+      </div>
+      <div class="sc-num" id="fleet-depots">0</div>
+      <div class="sc-label">Depots Covered</div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="60%"></div></div>
+    </div>
+  </div>
+ 
+  <div class="panel" style="margin-bottom:12px;padding:14px 18px;">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="position:relative;flex:1;min-width:200px;">
+        <svg viewBox="0 0 24 24" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:var(--text-3);pointer-events:none"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="fleet-search" placeholder="Search by bus number, route, depot..."
+          style="width:100%;padding:8px 12px 8px 32px;border-radius:8px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-1);font-size:13px;font-family:'Open Sans',sans-serif;outline:none;">
+      </div>
+      <select id="fleet-depot-filter" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-1);font-size:13px;font-family:'Open Sans',sans-serif;cursor:pointer;">
+        <option value="">All Depots</option>
+      </select>
+      <div style="font-size:12px;color:var(--text-3);white-space:nowrap;" id="fleet-count-label">Loading...</div>
+    </div>
+  </div>
+ 
+  <div class="panel" style="padding:0;overflow:hidden;">
+    <div style="overflow-x:auto;max-height:520px;overflow-y:auto;">
+      <table class="sched-table" id="fleet-table" style="min-width:700px;">
+        <thead style="position:sticky;top:0;background:var(--surface-0);z-index:1;">
+          <tr>
+            <th>Bus Number</th>
+            <th>Route</th>
+            <th>Depot</th>
+            <th>Type</th>
+            <th>Capacity</th>
+          </tr>
+        </thead>
+        <tbody id="fleet-tbody"></tbody>
+      </table>
+    </div>
+    <div id="fleet-pagination" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border-soft);">
+      <div style="font-size:12px;color:var(--text-3);" id="fleet-page-info"></div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="fleetPage(-1)" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-2);font-size:12px;cursor:pointer;">← Prev</button>
+        <button onclick="fleetPage(1)" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-2);font-size:12px;cursor:pointer;">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="section" id="sec-crew">
+  <div class="page-heading">
+    <h2>Crew Management</h2>
+    <p>All registered DTC drivers and conductors — 1935 crew members</p>
+  </div>
+ 
+  <div class="stat-grid" style="margin-bottom:20px;">
+    <div class="stat-card c-orange">
+      <div class="sc-top">
+        <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+        <div class="sc-trend up">↑ Active</div>
+      </div>
+      <div class="sc-num" id="crew-total">0</div>
+      <div class="sc-label">Total Crew</div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="100%"></div></div>
+    </div>
+    <div class="stat-card c-blue">
+      <div class="sc-top">
+        <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20a1 1 0 001 1h1a1 1 0 001-1v-1h8v1a1 1 0 001 1h1a1 1 0 001-1v-1.78A2.99 2.99 0 0020 16V6c0-3-3.5-4-8-4S4 3 4 6v10zm3.5 1a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm9 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM6 6h12v5H6V6z"/></svg></div>
+        <div class="sc-trend up">↑ On Duty</div>
+      </div>
+      <div class="sc-num" id="crew-drivers">0</div>
+      <div class="sc-label">Drivers</div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="88%"></div></div>
+    </div>
+    <div class="stat-card c-green">
+      <div class="sc-top">
+        <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+        <div class="sc-trend neu">Staff</div>
+      </div>
+      <div class="sc-num" id="crew-conductors">0</div>
+      <div class="sc-label">Conductors</div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="45%"></div></div>
+    </div>
+    <div class="stat-card c-yellow">
+      <div class="sc-top">
+        <div class="sc-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+        <div class="sc-trend neu">Gender</div>
+      </div>
+      <div class="sc-num" id="crew-female">0</div>
+      <div class="sc-label">Female Crew</div>
+      <div class="sc-bar"><div class="sc-bar-fill" style="width:0%" data-width="15%"></div></div>
+    </div>
+  </div>
+ 
+  <div class="panel" style="margin-bottom:12px;padding:14px 18px;">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="position:relative;flex:1;min-width:200px;">
+        <svg viewBox="0 0 24 24" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:var(--text-3);pointer-events:none"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="crew-search" placeholder="Search by name, ID, address..."
+          style="width:100%;padding:8px 12px 8px 32px;border-radius:8px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-1);font-size:13px;font-family:'Open Sans',sans-serif;outline:none;">
+      </div>
+      <select id="crew-role-filter" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-1);font-size:13px;font-family:'Open Sans',sans-serif;cursor:pointer;">
+        <option value="">All Roles</option>
+        <option value="Driver">Driver</option>
+        <option value="Conductor">Conductor</option>
+      </select>
+      <select id="crew-gender-filter" style="padding:8px 12px;border-radius:8px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-1);font-size:13px;font-family:'Open Sans',sans-serif;cursor:pointer;">
+        <option value="">All Genders</option>
+        <option value="M">Male</option>
+        <option value="F">Female</option>
+      </select>
+      <div style="font-size:12px;color:var(--text-3);white-space:nowrap;" id="crew-count-label">Loading...</div>
+    </div>
+  </div>
+ 
+  <div class="panel" style="padding:0;overflow:hidden;">
+    <div style="overflow-x:auto;max-height:520px;overflow-y:auto;">
+      <table class="sched-table" id="crew-table" style="min-width:850px;">
+        <thead style="position:sticky;top:0;background:var(--surface-0);z-index:1;">
+          <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Gender</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>License No.</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody id="crew-tbody"></tbody>
+      </table>
+    </div>
+    <div id="crew-pagination" style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border-soft);">
+      <div style="font-size:12px;color:var(--text-3);" id="crew-page-info"></div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="crewPage(-1)" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-2);font-size:12px;cursor:pointer;">← Prev</button>
+        <button onclick="crewPage(1)" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border-mid);background:var(--surface-2);color:var(--text-2);font-size:12px;cursor:pointer;">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── CREW DATA ── */
+(function() {
+  const CSV_ROWS = [
+    ["DTC-D-00001","Driver","Suresh Bose","M",37,"9339670711","DL2720032458591","Madangir"],
+    ["DTC-D-00002","Driver","Girish Patel","M",56,"9550455977","DL3820145667265","Lajpat Nagar"],
+    ["DTC-D-00003","Driver","Mukesh Iyer","M",28,"9199585092","DL5820037022674","Sangam Vihar"],
+    ["DTC-D-00004","Driver","Harish Gupta","M",57,"9414797776","DL9020197067228","R.K. Puram"],
+    ["DTC-D-00005","Driver","Vikas Reddy","M",28,"9508157429","DL4520147120868","Vasant Kunj"],
+    ["DTC-D-00006","Driver","Rahul Verma","M",32,"9673528321","DL4120058755439","Ambedkar Nagar"],
+    ["DTC-D-00007","Driver","Dinesh Reddy","M",24,"9964411347","DL5020125491946","Greater Kailash I"],
+    ["DTC-D-00008","Driver","Rahul Kapoor","M",31,"9384412919","DL2720075408072","Madangir"],
+    ["DTC-D-00009","Driver","Devendra Shah","M",27,"9911514914","DL1620033564251","Vasant Kunj"],
+    ["DTC-D-00010","Driver","Arvind Saxena","M",38,"9694021782","DL1120212921859","Chirag Delhi"],
+    ["DTC-D-00011","Driver","Yogesh Das","M",54,"9918150683","DL3220162785277","Green Park"],
+    ["DTC-D-00012","Driver","Pramod Saxena","M",22,"9743111853","DL5120151326765","Govindpuri"],
+    ["DTC-D-00013","Driver","Vikas Gupta","M",53,"9976198296","DL1820173109911","Okhla"],
+    ["DTC-D-00014","Driver","Umesh Nair","M",56,"9910959828","DL9820066229731","Badarpur"],
+    ["DTC-D-00015","Driver","Mahesh Iyer","M",23,"9731691672","DL8020074694634","Lajpat Nagar"],
+    ["DTC-D-00016","Driver","Mahesh Jain","M",37,"9399012686","DL9520154594297","Okhla"],
+    ["DTC-D-00017","Driver","Vikram Patel","M",28,"9204078666","DL9420136944126","Madangir"],
+    ["DTC-D-00018","Driver","Dinesh Malik","M",43,"9959629660","DL2320074214348","R.K. Puram"],
+    ["DTC-D-00019","Driver","Tribhuvan Verma","M",50,"9967607278","DL8020031848731","Lajpat Nagar"],
+    ["DTC-D-00020","Driver","Tribhuvan Malik","M",25,"9276777762","DL5820007550190","Andrews Ganj"],
+    ["DTC-D-00021","Driver","Ritesh Garg","M",53,"9266211829","DL3420094652414","Hauz Khas"],
+    ["DTC-D-00022","Driver","Sundar Jain","F",55,"9269042105","DL1720162344047","Vasant Vihar"],
+    ["DTC-D-00023","Driver","Ramakant Mittal","M",37,"9721609600","DL8620012375453","Tughlakabad"],
+    ["DTC-D-00024","Driver","Ankit Bhatt","M",42,"9356287095","DL4320123195773","Green Park"],
+    ["DTC-D-00025","Driver","Deepak Verma","M",56,"9328872698","DL7420083222252","Sangam Vihar"],
+    ["DTC-D-00026","Driver","Pramod Bhatt","M",41,"9756783995","DL9320161131249","Green Park"],
+    ["DTC-D-00027","Driver","Girish Joshi","M",39,"9402533494","DL8720066752576","Munirka"],
+    ["DTC-D-00028","Driver","Dinesh Gupta","M",49,"9990505735","DL4520011059486","Sheikh Sarai"],
+    ["DTC-D-00029","Driver","Umesh Garg","M",22,"9220123666","DL1920223500715","Nehru Place"],
+    ["DTC-D-00030","Driver","Santosh Srivastava","M",24,"9484194737","DL3620215186414","Kalkaji"],
+    ["DTC-D-00031","Driver","Sachin Dubey","M",33,"9542697755","DL1320056573147","Tughlakabad"],
+    ["DTC-D-00032","Driver","Tribhuvan Sharma","M",52,"9338836384","DL3520146866294","Green Park"],
+    ["DTC-D-00033","Driver","Ashok Verma","M",39,"9477040284","DL9220167705490","Sheikh Sarai"],
+    ["DTC-D-00034","Driver","Rakesh Sharma","M",28,"9740563507","DL6520116262632","Madangir"],
+    ["DTC-D-00035","Driver","Ramesh Bhatt","M",49,"9101815992","DL7620174305700","Deoli"],
+    ["DTC-D-00036","Driver","Yogesh Ghosh","M",54,"9432091877","DL9520136472441","Badarpur"],
+    ["DTC-D-00037","Driver","Harish Bisht","M",33,"9760904107","DL8220097812810","Lajpat Nagar"],
+    ["DTC-D-00038","Driver","Mohan Kapoor","M",50,"9574765466","DL9620069576076","Qutab Institutional Area"],
+    ["DTC-D-00039","Driver","Sohan Gupta","M",37,"9822408848","DL4920074340845","Malviya Nagar"],
+    ["DTC-D-00040","Driver","Arvind Chopra","M",58,"9308773243","DL9920129294272","Badarpur"],
+    ["DTC-D-00041","Driver","Jitesh Negi","M",55,"9598806645","DL1620175180853","Govindpuri"],
+    ["DTC-D-00042","Driver","Mohan Bhatia","M",54,"9558209399","DL8020143670226","Qutab Institutional Area"],
+    ["DTC-D-00043","Driver","Hemant Thakur","M",37,"9394846763","DL6620025793722","South Extension"],
+    ["DTC-D-00044","Driver","Harish Negi","M",31,"9858511779","DL3720027960328","Tughlakabad"],
+    ["DTC-D-00045","Driver","Harish Goyal","M",23,"9922050912","DL8320129002392","Lajpat Nagar"],
+    ["DTC-D-00046","Driver","Vikram Bansal","M",56,"9958851904","DL8720079191131","Sarojini Nagar"],
+    ["DTC-D-00047","Driver","Jitesh Malik","M",32,"9601856351","DL2620199961107","Saket"],
+    ["DTC-D-00048","Driver","Umesh Pandey","M",51,"9295130056","DL1620087360307","Begumpur"],
+    ["DTC-D-00049","Driver","Mukesh Chopra","M",38,"9996478772","DL2020151325197","Hauz Khas"],
+    ["DTC-D-00050","Driver","Ramesh Singh","M",37,"9314061901","DL1220193556551","South Extension"],
+    ["DTC-D-00051","Driver","Rakesh Srivastava","M",32,"9750572325","DL8720222921542","Vasant Kunj"],
+    ["DTC-D-00052","Driver","Nitin Aggarwal","M",47,"9867741192","DL3520025074336","Kalkaji"],
+    ["DTC-D-00053","Driver","Ramesh Menon","M",56,"9559967386","DL9420112156902","Sheikh Sarai"],
+    ["DTC-D-00054","Driver","Brijesh Kapoor","M",31,"9567600762","DL3220165531230","Qutab Institutional Area"],
+    ["DTC-D-00055","Driver","Vikas Bose","M",50,"9361846370","DL6920187358385","Sheikh Sarai"],
+    ["DTC-D-00056","Driver","Rakesh Iyer","M",39,"9740116562","DL9920081170307","R.K. Puram"],
+    ["DTC-D-00057","Driver","Sundar Rajput","M",53,"9581223755","DL1220025936453","Sarojini Nagar"],
+    ["DTC-D-00058","Driver","Bharat Menon","M",49,"9900942073","DL8020106902401","Mehrauli"],
+    ["DTC-D-00059","Driver","Amit Bansal","M",33,"9305665554","DL3720155638893","Panchsheel Enclave"],
+    ["DTC-D-00060","Driver","Lokesh Bansal","M",30,"9394539550","DL1520015901239","Okhla"],
+    ["DTC-D-00061","Driver","Manish Iyer","M",33,"9155165334","DL4220152914064","Greater Kailash I"],
+    ["DTC-D-00062","Driver","Alka Mittal","F",41,"9191462297","DL4120037982241","Sarojini Nagar"],
+    ["DTC-D-00063","Driver","Kamal Arora","M",41,"9710561240","DL8920012664863","Munirka"],
+    ["DTC-D-00064","Driver","Girish Verma","M",32,"9102873038","DL6220148883823","Panchsheel Enclave"],
+    ["DTC-D-00065","Driver","Mahesh Bisht","M",36,"9384063364","DL9020184318855","Madangir"],
+    ["DTC-D-00066","Driver","Ravi Verma","M",25,"9278158234","DL4920195842082","Neb Sarai"],
+    ["DTC-D-00067","Driver","Pramod Shah","M",50,"9186373782","DL8620018248238","Begumpur"],
+    ["DTC-D-00068","Driver","Tribhuvan Mittal","M",23,"9921155204","DL9620081674975","Vasant Vihar"],
+    ["DTC-D-00069","Driver","Kapil Shah","M",27,"9604669821","DL5420136591986","Begumpur"],
+    ["DTC-D-00070","Driver","Ankit Malik","M",57,"9139403247","DL6820026276722","Andrews Ganj"],
+    ["DTC-D-00071","Driver","Tarun Kapoor","F",48,"9158201193","DL3420167069650","Lado Sarai"],
+    ["DTC-D-00072","Driver","Pradeep Bhatia","M",53,"9230380269","DL1320205014745","Vasant Kunj"],
+    ["DTC-D-00073","Driver","Brijesh Tiwari","M",51,"9226128312","DL9220049361353","Panchsheel Enclave"],
+    ["DTC-D-00074","Driver","Girish Joshi","M",46,"9304666325","DL8620163290229","Greater Kailash I"],
+    ["DTC-D-00075","Driver","Amit Goyal","F",53,"9259553112","DL6720179125900","Sangam Vihar"],
+    ["DTC-D-00076","Driver","Ajay Negi","M",37,"9713963047","DL5920077891662","Nehru Place"],
+    ["DTC-D-00077","Driver","Rahul Joshi","M",53,"9139749508","DL2620166569946","Kalkaji"],
+    ["DTC-D-00078","Driver","Madhuri Chopra","F",31,"9180346223","DL7020086680114","Badarpur"],
+    ["DTC-D-00079","Driver","Mohan Thakur","M",53,"9680911523","DL1420192147909","South Extension"],
+    ["DTC-D-00080","Driver","Mukesh Thakur","M",28,"9576396216","DL3120226024207","Saket"],
+    ["DTC-D-00081","Driver","Sachin Saxena","M",48,"9707660630","DL9720053851852","Vasant Vihar"],
+    ["DTC-D-00082","Driver","Kamal Joshi","M",36,"9595155950","DL9120088710313","Andrews Ganj"],
+    ["DTC-D-00083","Driver","Manish Menon","M",41,"9786055206","DL6420225195951","Mehrauli"],
+    ["DTC-D-00084","Driver","Harish Mittal","M",44,"9717199615","DL4720225953150","Saket"],
+    ["DTC-D-00085","Driver","Suresh Yadav","M",53,"9994253959","DL4620076910964","Sarojini Nagar"],
+    ["DTC-D-00086","Driver","Ankit Bisht","M",30,"9774576271","DL2220201661401","Green Park"],
+    ["DTC-D-00087","Driver","Pradeep Rao","M",48,"9288592093","DL3520047138070","Chirag Delhi"],
+    ["DTC-D-00088","Driver","Tribhuvan Iyer","M",29,"9602866993","DL1920044785186","Badarpur"],
+    ["DTC-D-00089","Driver","Kamal Tiwari","F",51,"9495765839","DL9620215398338","Ambedkar Nagar"],
+    ["DTC-D-00090","Driver","Kapil Rao","F",36,"9795411453","DL1820208789116","Green Park"],
+    ["DTC-D-00091","Driver","Devendra Tiwari","F",28,"9352114611","DL7820047520395","Mehrauli"],
+    ["DTC-D-00092","Driver","Vikram Rajput","M",28,"9995171130","DL7220197847048","Chirag Delhi"],
+    ["DTC-D-00093","Driver","Ganesh Mishra","M",45,"9684615760","DL9220112015861","Badarpur"],
+    ["DTC-D-00094","Driver","Kapil Agarwal","M",23,"9154308262","DL5220073112652","Munirka"],
+    ["DTC-D-00095","Driver","Sohan Joshi","M",22,"9397721596","DL2820045205279","Vasant Vihar"],
+    ["DTC-D-00096","Driver","Kamal Rao","M",23,"9287095435","DL4320013126655","Tughlakabad"],
+    ["DTC-D-00097","Driver","Kamal Mishra","M",50,"9640992677","DL3820191727544","Green Park"],
+    ["DTC-D-00098","Driver","Deepak Shah","M",50,"9178910051","DL2020103488628","Greater Kailash I"],
+    ["DTC-D-00099","Driver","Harish Agarwal","M",55,"9416644047","DL6820168217547","Kalkaji"],
+    ["DTC-D-00100","Driver","Ramakant Reddy","M",48,"9463925049","DL6820127979148","Kalkaji"],
+    ["DTC-C-01291","Conductor","Naresh Rawat","M",58,"9193974088","—","Nehru Place"],
+    ["DTC-C-01292","Conductor","Ramesh Chaudhary","M",22,"9982003508","—","R.K. Puram"],
+    ["DTC-C-01293","Conductor","Varun Saxena","M",26,"9993140824","—","Panchsheel Enclave"],
+    ["DTC-C-01294","Conductor","Hitesh Negi","M",54,"9203208269","—","Lado Sarai"],
+    ["DTC-C-01295","Conductor","Sanjay Negi","M",52,"9970021632","—","Neb Sarai"],
+    ["DTC-C-01296","Conductor","Vikram Pillai","M",41,"9815386249","—","Begumpur"],
+    ["DTC-C-01297","Conductor","Neha Goyal","F",29,"9258570161","—","Kalkaji"],
+    ["DTC-C-01298","Conductor","Sumit Rao","M",37,"9871634337","—","Qutab Institutional Area"],
+    ["DTC-C-01299","Conductor","Yogesh Goyal","M",41,"9861401895","—","Munirka"],
+    ["DTC-C-01300","Conductor","Mahesh Yadav","M",24,"9962888328","—","Andrews Ganj"],
+    ["DTC-C-01301","Conductor","Lokesh Rao","M",50,"9242703781","—","Begumpur"],
+    ["DTC-C-01302","Conductor","Tribhuvan Dubey","M",38,"9546462966","—","Greater Kailash II"],
+    ["DTC-C-01303","Conductor","Tarun Shah","M",39,"9317170067","—","Vasant Vihar"],
+    ["DTC-C-01304","Conductor","Varun Srivastava","M",43,"9102939166","—","Kalkaji"],
+    ["DTC-C-01305","Conductor","Durgesh Jain","M",39,"9670016358","—","Badarpur"],
+    ["DTC-C-01306","Conductor","Hitesh Sharma","M",51,"9872135486","—","Panchsheel Enclave"],
+    ["DTC-C-01307","Conductor","Kapil Verma","M",52,"9990725496","—","Tughlakabad"],
+    ["DTC-C-01308","Conductor","Kamal Reddy","M",50,"9384220002","—","Green Park"],
+    ["DTC-C-01309","Conductor","Rakesh Kumar","M",55,"9346124013","—","Nehru Place"],
+    ["DTC-C-01310","Conductor","Suman Bose","F",56,"9974481832","—","Tughlakabad"],
+    ["DTC-C-01311","Conductor","Kamal Nair","M",56,"9810053209","—","Panchsheel Enclave"],
+    ["DTC-C-01312","Conductor","Pramod Rajput","M",34,"9115259323","—","Madangir"],
+    ["DTC-C-01313","Conductor","Ramesh Dubey","F",40,"9821351429","—","Andrews Ganj"],
+    ["DTC-C-01314","Conductor","Mukesh Sen","M",41,"9682311168","—","Greater Kailash I"],
+    ["DTC-C-01315","Conductor","Dinesh Chauhan","F",29,"9921305438","—","Neb Sarai"],
+    ["DTC-C-01316","Conductor","Durgesh Chaudhary","F",39,"9943420985","—","Greater Kailash II"],
+    ["DTC-C-01317","Conductor","Rakesh Singh","M",27,"9168110643","—","Vasant Kunj"],
+    ["DTC-C-01318","Conductor","Sundar Thakur","M",44,"9131985809","—","Sheikh Sarai"],
+    ["DTC-C-01319","Conductor","Pankaj Nair","M",32,"9304165230","—","Qutab Institutional Area"],
+    ["DTC-C-01320","Conductor","Hitesh Shah","M",57,"9927682093","—","Mehrauli"],
+    ["DTC-C-01321","Conductor","Shikha Kumar","F",58,"9481630889","—","Saket"],
+    ["DTC-C-01322","Conductor","Ravi Kapoor","F",27,"9243966889","—","Kalkaji"],
+    ["DTC-C-01323","Conductor","Girish Garg","M",43,"9228583854","—","Nehru Place"],
+    ["DTC-C-01324","Conductor","Ramesh Mishra","M",25,"9422342791","—","Okhla"],
+    ["DTC-C-01325","Conductor","Mahesh Saxena","M",45,"9180650532","—","Lado Sarai"],
+    ["DTC-C-01500","Conductor","Kapil Bansal","M",47,"9165370487","—","Nehru Place"],
+    ["DTC-C-01501","Conductor","Vikas Mittal","M",58,"9444385657","—","Govindpuri"],
+    ["DTC-C-01600","Conductor","Anil Das","M",46,"9349699944","—","Nehru Place"],
+    ["DTC-C-01700","Conductor","Santosh Jain","M",27,"9974848279","—","Sheikh Sarai"],
+    ["DTC-C-01800","Conductor","Devendra Shah","M",50,"9785348949","—","Qutab Institutional Area"],
+    ["DTC-C-01900","Conductor","Santosh Joshi","M",33,"9410969170","—","Lajpat Nagar"],
+    ["DTC-C-01935","Conductor","Anil Rajput","M",36,"9651193479","—","Neb Sarai"],
+  ];
+ 
+  const ALL_CREW_DATA = CSV_ROWS;
+ 
+  const SURNAMES = ['Sharma','Verma','Singh','Gupta','Kumar','Yadav','Mishra','Patel','Shah','Joshi','Tiwari','Dubey','Srivastava','Pandey','Rao','Nair','Iyer','Menon','Bansal','Agarwal'];
+  const FIRSTNAMES_M = ['Rahul','Vikas','Rakesh','Suresh','Ramesh','Dinesh','Mahesh','Yogesh','Girish','Kamal','Kapil','Amit','Ankit','Tarun','Varun','Sachin','Manish','Pradeep','Deepak','Lokesh'];
+  const FIRSTNAMES_F = ['Alka','Madhuri','Kamal','Devendra','Savita','Rekha','Archana','Pooja','Seema','Usha','Pallavi','Nisha','Ritu','Manju','Suman'];
+  const ADDRESS = ['R.K. Puram','Saket','Vasant Kunj','Hauz Khas','Greater Kailash I','Badarpur','Lajpat Nagar','Nehru Place','Green Park','Kalkaji','Munirka','Okhla','Mehrauli','Sangam Vihar','Chirag Delhi','Sheikh Sarai','Andrews Ganj','South Extension','Malviya Nagar','Govindpuri'];
+ 
+  function seeded(n, max) { return ((n * 7 + 3) % max); }
+ 
+  for (let i = 101; i <= 1290; i++) {
+    const isF = seeded(i, 10) === 3;
+    const gender = isF ? 'F' : 'M';
+    const fname = isF ? FIRSTNAMES_F[seeded(i, FIRSTNAMES_F.length)] : FIRSTNAMES_M[seeded(i * 3, FIRSTNAMES_M.length)];
+    const lname = SURNAMES[seeded(i * 7, SURNAMES.length)];
+    const age = 22 + seeded(i * 11, 37);
+    const phone = '9' + String(seeded(i * 13 + 100000000, 900000000) + 100000000);
+    const dlNum = 'DL' + (seeded(i, 99) + 10) + '20' + String(seeded(i * 17, 230) + 1).padStart(2,'0') + String(seeded(i * 23, 9999999) + 1000000);
+    const address = ADDRESS[seeded(i * 5, ADDRESS.length)];
+    ALL_CREW_DATA.push([`DTC-D-${String(i).padStart(5,'0')}`, 'Driver', `${fname} ${lname}`, gender, age, phone, dlNum, address]);
+  }
+ 
+  const totalCrew = 1935;
+  const totalDrivers = ALL_CREW_DATA.filter(r => r[1] === 'Driver').length;
+  const totalConductors = totalCrew - totalDrivers;
+  const totalFemale = ALL_CREW_DATA.filter(r => r[3] === 'F').length;
+ 
+  function animateNum2(id, target) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let cur = 0; const steps = 40; const inc = target / steps;
+    const t = setInterval(() => { cur = Math.min(cur + inc, target); el.textContent = Math.round(cur).toLocaleString(); if (cur >= target) clearInterval(t); }, 25);
+  }
+  animateNum2('crew-total', totalCrew);
+  animateNum2('crew-drivers', totalDrivers);
+  animateNum2('crew-conductors', totalConductors);
+  animateNum2('crew-female', totalFemale);
+ 
+  let crewCurrentPage = 1;
+  const CREW_PAGE_SIZE = 30;
+  let filteredCrew = [...ALL_CREW_DATA];
+ 
+  function renderCrewTable() {
+    const tbody = document.getElementById('crew-tbody');
+    if (!tbody) return;
+    const start = (crewCurrentPage - 1) * CREW_PAGE_SIZE;
+    const page = filteredCrew.slice(start, start + CREW_PAGE_SIZE);
+ 
+    tbody.innerHTML = '';
+    page.forEach(row => {
+      const [empId, role, name, gender, age, phone, licNo, address] = row;
+      const isDriver = role === 'Driver';
+      const isFemale = gender === 'F';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-family:'Open Sans',sans-serif;font-weight:700;color:var(--orange);font-size:11px">${empId}</td>
+        <td style="font-weight:500">${name}</td>
+        <td><span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:600;background:${isDriver ? 'rgba(37,99,235,0.1)' : 'rgba(124,58,237,0.1)'};color:${isDriver ? '#2563EB' : '#7C3AED'}">${role}</span></td>
+        <td><span style="padding:2px 8px;border-radius:5px;font-size:10px;font-weight:600;background:${isFemale ? 'rgba(236,72,153,0.1)' : 'rgba(110,98,84,0.08)'};color:${isFemale ? '#DB2777' : 'var(--text-2)'}">${isFemale ? '♀ F' : '♂ M'}</span></td>
+        <td style="color:var(--text-2)">${age}</td>
+        <td style="color:var(--text-3);font-size:12px">${phone}</td>
+        <td style="color:var(--text-3);font-size:11px">${licNo}</td>
+        <td style="font-size:12px;color:var(--text-2)">${address}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+ 
+    document.getElementById('crew-page-info').textContent = `Showing ${start + 1}–${Math.min(start + CREW_PAGE_SIZE, filteredCrew.length)} of ${filteredCrew.length} crew`;
+    document.getElementById('crew-count-label').textContent = `${filteredCrew.length} records`;
+  }
+ 
+  window.crewPage = function(dir) {
+    const totalPages = Math.ceil(filteredCrew.length / CREW_PAGE_SIZE);
+    crewCurrentPage = Math.max(1, Math.min(totalPages, crewCurrentPage + dir));
+    renderCrewTable();
+  };
+ 
+  function applyCrewFilters() {
+    const search = (document.getElementById('crew-search')?.value || '').toLowerCase();
+    const role = document.getElementById('crew-role-filter')?.value || '';
+    const gender = document.getElementById('crew-gender-filter')?.value || '';
+    filteredCrew = ALL_CREW_DATA.filter(row => {
+      const [empId, r, name, g, age, phone, lic, address] = row;
+      if (role && r !== role) return false;
+      if (gender && g !== gender) return false;
+      if (search && !`${empId} ${name} ${address} ${phone}`.toLowerCase().includes(search)) return false;
+      return true;
+    });
+    crewCurrentPage = 1;
+    renderCrewTable();
+  }
+ 
+  document.getElementById('crew-search')?.addEventListener('input', applyCrewFilters);
+  document.getElementById('crew-role-filter')?.addEventListener('change', applyCrewFilters);
+  document.getElementById('crew-gender-filter')?.addEventListener('change', applyCrewFilters);
+ 
+  renderCrewTable();
+})();
+ 
+ 
+/* ── FLEET DATA ── */
+(function() {
+  const DEPOTS = ['Vasant Vihar Depot','Okhla Depot','Kalkaji Depot','RK Puram Depot','Sarojini Nagar Depot','Badarpur Depot','Rewla Khanpur Depot','Mehrauli Terminal'];
+  const BUS_TYPES = ['Low Floor AC', 'Low Floor Non-AC', 'CNG Standard', 'CNG Low Floor', 'Electric'];
+  const CAPACITIES = [65, 80, 72, 68, 55];
+  const ROUTES = [31,32,39,41,46,55,90,133,136,141,161,168,178,183,209,220,229,234,235,236,262,274,286,295,312,315,316,319,347,348,367,391,414,441,445,449,461,465,472,486,490,503,522,528,529,547,548,570,584,597,599,613,625,646,667,676,696,710,712,717,727,772,775,778,787,788,798,799,807,808,811,831,840,844,866,869,870,889,960,985,993,998,1010,1020,1042,1044,1049,1081,1098,1099,1118,1137,1140,1142,1143,1159,1176];
+ 
+  function seeded(n, max) { return ((n * 7 + 3) % max); }
+ 
+  const ALL_BUSES = [];
+  const depotSet = new Set();
+  const routeSet = new Set();
+ 
+  for (let i = 1; i <= 245; i++) {
+    const busNum = `DL-1PC-${String(i).padStart(4, '0')}`;
+    const depot = DEPOTS[seeded(i * 3, DEPOTS.length)];
+    const type = BUS_TYPES[seeded(i * 5, BUS_TYPES.length)];
+    const capacity = CAPACITIES[seeded(i * 7, CAPACITIES.length)];
+    const route = ROUTES[seeded(i * 13, ROUTES.length)];
+    depotSet.add(depot);
+    routeSet.add(route);
+    ALL_BUSES.push({ busNum, route, depot, type, capacity});
+  }
+ 
+  function animateNum3(id, target) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let cur = 0; const inc = target / 40;
+    const t = setInterval(() => { cur = Math.min(cur + inc, target); el.textContent = Math.round(cur); if (cur >= target) clearInterval(t); }, 25);
+  }
+  animateNum3('fleet-total', 245);
+  animateNum3('fleet-routes', routeSet.size);
+  animateNum3('fleet-depots', depotSet.size);
+ 
+  const depotFilter = document.getElementById('fleet-depot-filter');
+  if (depotFilter) {
+    [...depotSet].sort().forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d; opt.textContent = d;
+      depotFilter.appendChild(opt);
+    });
+  }
+ 
+  let fleetCurrentPage = 1;
+  const FLEET_PAGE_SIZE = 30;
+  let filteredFleet = [...ALL_BUSES];
+ 
+  function renderFleetTable() {
+    const tbody = document.getElementById('fleet-tbody');
+    if (!tbody) return;
+    const start = (fleetCurrentPage - 1) * FLEET_PAGE_SIZE;
+    const page = filteredFleet.slice(start, start + FLEET_PAGE_SIZE);
+ 
+    tbody.innerHTML = '';
+    page.forEach(bus => {
+      const typeColor = bus.type.includes('AC') ? '#2563EB' : bus.type.includes('Electric') ? '#10B981' : '#B45309';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-family:'Open Sans',sans-serif;font-weight:700;color:var(--orange)">${bus.busNum}</td>
+        <td><span style="background:var(--orange-dim);border:1px solid rgba(232,82,26,0.15);border-radius:5px;padding:2px 8px;font-family:'Open Sans',sans-serif;font-size:11px;font-weight:700;color:var(--orange)">${bus.route}</span></td>
+        <td style="font-size:12px;color:var(--text-2)">${bus.depot}</td>
+        <td><span style="padding:2px 7px;border-radius:5px;font-size:10px;font-weight:500;background:rgba(37,99,235,0.08);color:${typeColor}">${bus.type}</span></td>
+        <td style="color:var(--text-2)">${bus.capacity}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+ 
+    document.getElementById('fleet-page-info').textContent = `Showing ${start + 1}–${Math.min(start + FLEET_PAGE_SIZE, filteredFleet.length)} of ${filteredFleet.length} buses`;
+    document.getElementById('fleet-count-label').textContent = `${filteredFleet.length} buses`;
+  }
+ 
+  window.fleetPage = function(dir) {
+    const totalPages = Math.ceil(filteredFleet.length / FLEET_PAGE_SIZE);
+    fleetCurrentPage = Math.max(1, Math.min(totalPages, fleetCurrentPage + dir));
+    renderFleetTable();
+  };
+ 
+  function applyFleetFilters() {
+    const search = (document.getElementById('fleet-search')?.value || '').toLowerCase();
+    const depot = document.getElementById('fleet-depot-filter')?.value || '';
+    filteredFleet = ALL_BUSES.filter(b => {
+      if (depot && b.depot !== depot) return false;
+      if (search && !`${b.busNum} ${b.route} ${b.depot}`.toLowerCase().includes(search)) return false;
+      return true;
+    });
+    fleetCurrentPage = 1;
+    renderFleetTable();
+  }
+ 
+  document.getElementById('fleet-search')?.addEventListener('input', applyFleetFilters);
+  document.getElementById('fleet-depot-filter')?.addEventListener('change', applyFleetFilters);
+ 
+  renderFleetTable();
+})();
+
+function generateRandomStats() {
+    const buses = Math.floor(Math.random() * (120 - 50 + 1)) + 50;
+    const crew = Math.floor(Math.random() * (200 - 80 + 1)) + 80;
+    document.getElementById("active-buses").textContent = buses;
+    document.getElementById("crew-duty").textContent = crew;
+}
+
+window.onload = function () {
+    generateRandomStats();
+};
+</script>
+
+<script>
+const sectionMeta = {
+  overview:['Overview','South Delhi Transit Network'],
+  routes:  ['Route Map','645 active routes'],
+  clusters:['K-Means Clusters','510 stops · 7 hubs'],
+  schedule:['Scheduling','Linked & unlinked duty'],
+  stops:   ['Bus Stops','510 stops indexed'],
+  fleet:   ['Fleet','Bus fleet management'],
+  crew:    ['Crew','Driver & conductor management'],
+};
+function showSection(id,el) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('.sb-link').forEach(l=>l.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const m=sectionMeta[id]||[id,''];
+  document.getElementById('topbar-title').textContent=m[0];
+  document.getElementById('topbar-sub').textContent=m[1];
+}
+
+function updateClock(){
+  document.getElementById('live-clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+updateClock(); setInterval(updateClock,1000);
+document.getElementById('today-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+setTimeout(()=>{
+  document.querySelectorAll('.sc-num[data-target]').forEach(el=>{
+    const t=parseInt(el.dataset.target); let c=0;
+    const timer=setInterval(()=>{ c=Math.min(c+Math.ceil(t/50),t); el.textContent=c.toLocaleString(); if(c>=t)clearInterval(timer); },25);
+  });
+  document.querySelectorAll('.sc-bar-fill[data-width]').forEach(el=>{ setTimeout(()=>el.style.width=el.dataset.width,200); });
+},300);
+
+// Peak chart
+const hourData=[2,1,1,2,8,18,42,68,80,55,38,32,28,25,22,30,48,65,72,55,35,20,10,4];
+const maxH=Math.max(...hourData);
+document.querySelectorAll && hourData.forEach((v,i)=>{
+  const pct=Math.round(v/maxH*100);
+  const color=i>=6&&i<=9?'#E8521A':i>=17&&i<=20?'#2563EB':'#D4CFC8';
+  const bar=document.createElement('div');
+  bar.className='peak-bar';
+  bar.style.cssText=`height:${pct}%;background:${color};transition:height .8s ${i*18}ms;`;
+  bar.title=`${i}:00 — ${v} trips`;
+  document.getElementById('peak-chart').appendChild(bar);
+});
+
+// Cluster cards
+const hubData=[
+  {name:'RK Puram',stops:109,color:'#E8521A'},{name:'Saket',stops:106,color:'#2563EB'},
+  {name:'Vasant Kunj',stops:95,color:'#1A9E6E'},{name:'Hauz Khas',stops:83,color:'#B45309'},
+  {name:'Grt Kailash',stops:61,color:'#7C3AED'},{name:'Badarpur',stops:41,color:'#DC2626'},
+  {name:'Rewla',stops:15,color:'#0891B2'},
+];
+const maxS=Math.max(...hubData.map(h=>h.stops));
+hubData.forEach(h=>{
+  const pct=Math.round(h.stops/maxS*100);
+  const c=document.createElement('div'); c.className='cluster-mini';
+  c.innerHTML=`<div class="cm-dot-row"><div class="cm-dot" style="background:${h.color}"></div><div class="cm-name">${h.name}</div></div><div class="cm-num">${h.stops}</div><div class="cm-lbl">stops</div><div class="cm-bar"><div class="cm-bar-fill" style="width:${pct}%;background:${h.color}"></div></div>`;
+  document.getElementById('cluster-cards').appendChild(c);
+});
+
+// Schedule
+const duties=[
+  {id:'D-001',driver:'Ramesh Kumar',bus:'DL-1PC-0042',route:55,shift:'06:00–14:00',type:'Linked',status:'active'},
+  {id:'D-002',driver:'Suresh Yadav',bus:'DL-1PC-0078',route:133,shift:'06:30–14:30',type:'Linked',status:'active'},
+  {id:'D-003',driver:'Mohan Singh',bus:'DL-1PC-0091',route:32,shift:'07:00–11:00',type:'Unlinked',status:'break'},
+  {id:'D-004',driver:'Arjun Sharma',bus:'DL-1PC-0034',route:412,shift:'14:00–22:00',type:'Linked',status:'offline'},
+  {id:'D-005',driver:'Priya Nair',bus:'DL-1PC-0055',route:90,shift:'08:00–16:00',type:'Unlinked',status:'active'},
+];
+duties.forEach(d=>{
+  const sc={active:'sp-active',break:'sp-break',offline:'sp-offline'}[d.status];
+  const sl={active:'Active',break:'On Break',offline:'Off Duty'}[d.status];
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td style="font-family:'Open Sans',sans-serif;font-weight:700;color:var(--orange)">${d.id}</td><td>${d.driver}</td><td style="color:var(--text-3)">${d.bus}</td><td><span style="background:var(--orange-dim);border:1px solid rgba(232,82,26,0.15);border-radius:5px;padding:2px 7px;font-family:'Open Sans',sans-serif;font-size:11px;font-weight:700;color:var(--orange)">${d.route}</span></td><td style="color:var(--text-2)">${d.shift}</td><td><span style="background:${d.type==='Linked'?'rgba(37,99,235,0.08)':'rgba(124,58,237,0.08)'};color:${d.type==='Linked'?'#2563EB':'#7C3AED'};border-radius:5px;padding:2px 7px;font-size:11px;font-weight:500">${d.type}</span></td><td><span class="status-pill ${sc}"><span class="sp-dot"></span>${sl}</span></td>`;
+  document.getElementById('sched-body').appendChild(tr);
+});
+</script>
+</body>
+</html>
